@@ -1,0 +1,8 @@
+((a*b + c)**2).relu().sum()  [lab expression]
+   fwd 0.00e+00 | engine-vs-torch 0.00e+00 | engine-vs-numeric 1.97e-10 | torch-vs-numeric 1.97e-10 | PASS=True
+((a*b + c).relu()**2).sum()  [active/inactive ReLU]
+   fwd 4.44e-16 | engine-vs-torch 0.00e+00 | engine-vs-numeric 3.07e-11 | torch-vs-numeric 3.07e-11 | PASS=True
+(a*a + a*b + b).sum()  [node reuse / accumulation]
+   fwd 2.22e-16 | engine-vs-torch 2.22e-16 | engine-vs-numeric 3.56e-11 | torch-vs-numeric 3.56e-11 | PASS=True
+
+All checks passed (max abs difference < 1e-06). Saved /Users/hopemiyagi/ml-systems-labs/lab05/results/gradient_check.csv

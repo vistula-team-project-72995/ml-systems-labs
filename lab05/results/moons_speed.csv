@@ -1,0 +1,3 @@
+framework,median_train_s,ms_per_epoch,final_train_loss,test_accuracy,speed_vs_torch
+own scalar autograd engine,50.9389,509.389,0.173435,0.975,2961x slower
+PyTorch (nn.Module + autograd),0.0172056,0.172056,0.173435,0.975,1x

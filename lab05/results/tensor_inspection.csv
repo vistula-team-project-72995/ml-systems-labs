@@ -1,0 +1,9 @@
+tensor,shape,dtype,stride,contiguous,requires_grad,device
+input batch x,"(32, 64)",float32,"(64, 1)",True,False,cpu
+layer0.weight,"(256, 64)",float32,"(64, 1)",True,True,cpu
+layer0.bias,"(256,)",float32,"(1,)",True,True,cpu
+model output,"(32, 10)",float32,"(10, 1)",True,True,cpu
+x.t()  (transpose view),"(64, 32)",float32,"(1, 64)",False,False,cpu
+"x[:, ::2]  (column-strided view)","(32, 32)",float32,"(64, 2)",False,False,cpu
+x[::2]  (row-strided view),"(16, 64)",float32,"(128, 1)",False,False,cpu
+x.t().contiguous()  (copy),"(64, 32)",float32,"(32, 1)",True,False,cpu

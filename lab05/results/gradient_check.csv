@@ -1,0 +1,4 @@
+expression,forward_abs_diff,engine_vs_torch,engine_vs_numeric,torch_vs_numeric,passed
+((a*b + c)**2).relu().sum()  [lab expression],0.000e+00,0.000e+00,1.973e-10,1.973e-10,True
+((a*b + c).relu()**2).sum()  [active/inactive ReLU],4.441e-16,0.000e+00,3.070e-11,3.070e-11,True
+(a*a + a*b + b).sum()  [node reuse / accumulation],2.220e-16,2.220e-16,3.560e-11,3.560e-11,True

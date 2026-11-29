@@ -1,0 +1,12 @@
+
+##### contiguity #####
+{'view': 'x.t()  (transpose)', 'is_contiguous': False, 'op': 'add (view + tensor)', 'contiguous_ms': 3.758, 'view_ms': 28.049, 'slowdown': 7.46, 'copy_cost_ms': 28.82}
+{'view': 'x.t()  (transpose)', 'is_contiguous': False, 'op': 'exp', 'contiguous_ms': 5.806, 'view_ms': 5.856, 'slowdown': 1.01, 'copy_cost_ms': 28.82}
+{'view': 'x.t()  (transpose)', 'is_contiguous': False, 'op': 'sum (full reduction)', 'contiguous_ms': 0.681, 'view_ms': 0.679, 'slowdown': 1.0, 'copy_cost_ms': 28.82}
+{'view': 'x[:, ::2]  (stride 2 in inner dim)', 'is_contiguous': False, 'op': 'add (view + tensor)', 'contiguous_ms': 1.921, 'view_ms': 2.313, 'slowdown': 1.2, 'copy_cost_ms': 2.0}
+{'view': 'x[:, ::2]  (stride 2 in inner dim)', 'is_contiguous': False, 'op': 'exp', 'contiguous_ms': 2.93, 'view_ms': 3.221, 'slowdown': 1.1, 'copy_cost_ms': 2.0}
+{'view': 'x[:, ::2]  (stride 2 in inner dim)', 'is_contiguous': False, 'op': 'sum (full reduction)', 'contiguous_ms': 0.364, 'view_ms': 0.665, 'slowdown': 1.83, 'copy_cost_ms': 2.0}
+{'view': 'x[::2]  (every 2nd row, inner dim contiguous)', 'is_contiguous': False, 'op': 'add (view + tensor)', 'contiguous_ms': 1.905, 'view_ms': 2.009, 'slowdown': 1.05, 'copy_cost_ms': 1.778}
+{'view': 'x[::2]  (every 2nd row, inner dim contiguous)', 'is_contiguous': False, 'op': 'exp', 'contiguous_ms': 2.905, 'view_ms': 2.939, 'slowdown': 1.01, 'copy_cost_ms': 1.778}
+{'view': 'x[::2]  (every 2nd row, inner dim contiguous)', 'is_contiguous': False, 'op': 'sum (full reduction)', 'contiguous_ms': 0.368, 'view_ms': 0.549, 'slowdown': 1.49, 'copy_cost_ms': 1.778}
+{'view': 'a.t() @ b  (1024x1024 matmul)', 'is_contiguous': False, 'op': 'matmul', 'contiguous_ms': 1.704, 'view_ms': 2.049, 'slowdown': 1.2, 'copy_cost_ms': 0.0}

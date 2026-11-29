@@ -1,0 +1,38 @@
+
+##### graph #####
+=== 1. Autograd graph (backward graph built by the eager forward pass; read from the loss backwards) ===
+SumBackward0
+  AddmmBackward0
+    AccumulateGrad
+    ReluBackward0
+      AddmmBackward0
+        AccumulateGrad
+        ReluBackward0
+          AddmmBackward0
+            AccumulateGrad
+            TBackward0
+              AccumulateGrad
+        TBackward0
+          AccumulateGrad
+    TBackward0
+      AccumulateGrad
+
+=== 2. torch.fx symbolic trace (forward graph, one line per node) ===
+placeholder   input_1   target=input  args=()
+call_module   _0        target=0  args=(input_1,)
+call_module   _1        target=1  args=(_0,)
+call_module   _2        target=2  args=(_1,)
+call_module   _3        target=3  args=(_2,)
+call_module   _4        target=4  args=(_3,)
+output        output    target=output  args=(_4,) 
+...
+
+##### tensors #####
+{'tensor': 'input batch x', 'shape': (32, 64), 'dtype': 'float32', 'stride': (64, 1), 'contiguous': True, 'requires_grad': False, 'device': 'cpu'}
+{'tensor': 'layer0.weight', 'shape': (256, 64), 'dtype': 'float32', 'stride': (64, 1), 'contiguous': True, 'requires_grad': True, 'device': 'cpu'}
+{'tensor': 'layer0.bias', 'shape': (256,), 'dtype': 'float32', 'stride': (1,), 'contiguous': True, 'requires_grad': True, 'device': 'cpu'}
+{'tensor': 'model output', 'shape': (32, 10), 'dtype': 'float32', 'stride': (10, 1), 'contiguous': True, 'requires_grad': True, 'device': 'cpu'}
+{'tensor': 'x.t()  (transpose view)', 'shape': (64, 32), 'dtype': 'float32', 'stride': (1, 64), 'contiguous': False, 'requires_grad': False, 'device': 'cpu'}
+{'tensor': 'x[:, ::2]  (column-strided view)', 'shape': (32, 32), 'dtype': 'float32', 'stride': (64, 2), 'contiguous': False, 'requires_grad': False, 'device': 'cpu'}
+{'tensor': 'x[::2]  (row-strided view)', 'shape': (16, 64), 'dtype': 'float32', 'stride': (128, 1), 'contiguous': False, 'requires_grad': False, 'device': 'cpu'}
+{'tensor': 'x.t().contiguous()  (copy)', 'shape': (64, 32), 'dtype': 'float32', 'stride': (32, 1), 'contiguous': True, 'requires_grad': False, 'device': 'cpu'}

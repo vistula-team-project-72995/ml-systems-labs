@@ -1,0 +1,11 @@
+view,is_contiguous,op,contiguous_ms,view_ms,slowdown,copy_cost_ms
+x.t()  (transpose),False,add (view + tensor),3.758,28.049,7.46,28.82
+x.t()  (transpose),False,exp,5.806,5.856,1.01,28.82
+x.t()  (transpose),False,sum (full reduction),0.681,0.679,1.0,28.82
+"x[:, ::2]  (stride 2 in inner dim)",False,add (view + tensor),1.921,2.313,1.2,2.0
+"x[:, ::2]  (stride 2 in inner dim)",False,exp,2.93,3.221,1.1,2.0
+"x[:, ::2]  (stride 2 in inner dim)",False,sum (full reduction),0.364,0.665,1.83,2.0
+"x[::2]  (every 2nd row, inner dim contiguous)",False,add (view + tensor),1.905,2.009,1.05,1.778
+"x[::2]  (every 2nd row, inner dim contiguous)",False,exp,2.905,2.939,1.01,1.778
+"x[::2]  (every 2nd row, inner dim contiguous)",False,sum (full reduction),0.368,0.549,1.49,1.778
+a.t() @ b  (1024x1024 matmul),False,matmul,1.704,2.049,1.2,0.0

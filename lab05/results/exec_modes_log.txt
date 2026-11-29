@@ -1,0 +1,15 @@
+
+##### exec #####
+torch.compile backend: inductor | threads: 6
+{'case': 'MLP 64-256-256-10, batch 1', 'mode': 'eager', 'median_ms_per_call': 0.0213, 'speedup_vs_eager': 1.0, 'setup_or_compile_s': 0.0}
+{'case': 'MLP 64-256-256-10, batch 1', 'mode': 'jit.trace', 'median_ms_per_call': 0.0158, 'speedup_vs_eager': 1.34, 'setup_or_compile_s': 0.03}
+{'case': 'MLP 64-256-256-10, batch 1', 'mode': 'torch.compile', 'median_ms_per_call': 0.0327, 'speedup_vs_eager': 0.65, 'setup_or_compile_s': 9.4}
+{'case': 'MLP 64-256-256-10, batch 64', 'mode': 'eager', 'median_ms_per_call': 0.0453, 'speedup_vs_eager': 1.0, 'setup_or_compile_s': 0.0}
+{'case': 'MLP 64-256-256-10, batch 64', 'mode': 'jit.trace', 'median_ms_per_call': 0.041, 'speedup_vs_eager': 1.11, 'setup_or_compile_s': 0.01}
+{'case': 'MLP 64-256-256-10, batch 64', 'mode': 'torch.compile', 'median_ms_per_call': 0.2336, 'speedup_vs_eager': 0.19, 'setup_or_compile_s': 0.96}
+{'case': 'MLP 64-256-256-10, batch 1024', 'mode': 'eager', 'median_ms_per_call': 0.8267, 'speedup_vs_eager': 1.0, 'setup_or_compile_s': 0.0}
+{'case': 'MLP 64-256-256-10, batch 1024', 'mode': 'jit.trace', 'median_ms_per_call': 0.7822, 'speedup_vs_eager': 1.06, 'setup_or_compile_s': 0.02}
+{'case': 'MLP 64-256-256-10, batch 1024', 'mode': 'torch.compile', 'median_ms_per_call': 1.0617, 'speedup_vs_eager': 0.78, 'setup_or_compile_s': 0.74}
+{'case': '6 chained elementwise ops, 4M floats', 'mode': 'eager', 'median_ms_per_call': 9.9927, 'speedup_vs_eager': 1.0, 'setup_or_compile_s': 0.0}
+{'case': '6 chained elementwise ops, 4M floats', 'mode': 'jit.trace', 'median_ms_per_call': 9.9473, 'speedup_vs_eager': 1.0, 'setup_or_compile_s': 0.13}
+{'case': '6 chained elementwise ops, 4M floats', 'mode': 'torch.compile', 'median_ms_per_call': 6.3307, 'speedup_vs_eager': 1.58, 'setup_or_compile_s': 0.74}
