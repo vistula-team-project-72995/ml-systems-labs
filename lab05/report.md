@@ -101,24 +101,6 @@ therefore helps for long-running, repeated workloads with many small memory-boun
 not help short-lived or tiny workloads.
 
 ## 4. Conclusions
-1. **Autograd is a graph plus the chain rule, and gradients must be accumulated.** In my engine every operation records
-   its inputs and a small local derivative rule during the forward pass, and `backward()` walks the graph in reverse
-   topological order. A node can feed several later nodes (for example `a*a + a*b + b` uses `a` twice), so gradients must
-   be added with `+=` and not overwritten, and they must be reset to zero before each new backward pass in training. The
-   engine matched PyTorch exactly on the lab expression and was within 2e-10 of the numerical gradient. During training it
-   reproduced PyTorch's loss at every epoch (maximum difference 2.5e-15) and reached the same 97.5% test accuracy. It was
-   about 2961 times slower (50.9 s against 0.017 s) because it creates a Python object and a closure for every single
-   number, tens of thousands per epoch, while PyTorch runs whole tensors through a few compiled kernels.
-2. **Compilation is not automatically faster.** `torch.compile` was 1.58x faster on a fused chain of elementwise
-   operations, but slower than eager on the small MLP at all three batch sizes (0.65x, 0.19x and 0.78x), and its first
-   call cost between 0.7 s and 9.4 s. Tracing with `torch.jit.trace` was cheap but gave only small gains (up to 1.34x).
-   I did not investigate why the batch-64 compiled MLP was so much slower, but at these microsecond-scale call times,
-   fixed per-call overhead is plausibly the cause. The lesson is to measure after warm-up, and to use compilation only for
-   workloads that run many times and have operations that can be fused.
-3. **Non-contiguous tensors can be much slower, but it depends on the operation and on which dimension is strided.** Adding
-   a transposed view to a contiguous tensor was 7.46x slower (28.0 ms against 3.8 ms), while `exp` and a full `sum` on the
-   same transposed view were not slower at all (1.01x and 1.00x). A row slice, whose inner dimension is still contiguous,
-   cost almost nothing for add and exp (1.05x and 1.01x), a column-strided slice cost 1.1x to 1.8x, and a matmul with a
-   transposed operand cost 1.2x. Calling `.contiguous()` costs about as much as one slow operation (28.8 ms here), so it
-   pays for itself when the tensor is used in two or more slow operations, and not when it is used once. Checking shape,
-   dtype and strides before a performance-critical operation is therefore worthwhile.
+1. **Autograd is a graph plus the chain rule, and gradients have to be accumulated.** In my engine every operation stores its inputs and a small rule for its local derivative, so the forward pass builds the graph and `backward()` walks it in reverse topological order. When a value is used more than once, like `a` in `a*a + a*b + b`, the gradient reaches it through several paths and the contributions must be added, so I used `+=` and not `=`. For the same reason the gradients have to be set to zero before every training step. The engine gave exactly the same gradients as PyTorch on the lab expression and was within 2e-10 of the numerical gradient. In training, its loss matched PyTorch at all 100 epochs (maximum difference 2.5e-15) and both reached 97.5% test accuracy. It was still about 2961 times slower (50.9 s against 0.017 s), because it creates a Python object and a closure for every single number, while PyTorch runs whole tensors through compiled kernels.
+2. **Compilation is not automatically faster.** `torch.compile` made the chain of six elementwise operations 1.58x faster (6.33 ms against 9.99 ms), because the operations are fused into one loop and the intermediate tensors are not written to memory and read back each time. For the small MLP it was slower than eager at every batch size (0.65x, 0.19x and 0.78x), since the time there goes into matrix multiplications that are already optimised, so there is little to fuse. The first call also cost between 0.7 s and 9.4 s. I did not investigate why batch 64 was the worst case, but with calls of only tens of microseconds, fixed per-call overhead is a plausible reason. `torch.jit.trace` was cheap to set up but gave small gains (up to 1.34x). So compilation is worth it for workloads that run many times and have many fusable operations, and not for short runs or small models.
+3. **Non-contiguous tensors can be much slower, but it depends on the operation and on how the view is strided.** Adding a transposed view to a contiguous tensor was 7.46x slower (28.0 ms against 3.8 ms), while `exp` and a full `sum` on the same transposed view were not slower (1.01x and 1.00x). A row slice, where the inner dimension is still contiguous, was almost free (1.01x to 1.05x for add and exp). A column-strided slice cost 1.1x to 1.8x, and a matmul with a transposed operand cost 1.2x. Calling `.contiguous()` costs one full copy (28.8 ms here), so it pays off only when the tensor is then used in several slow operations, not for a single use. Before a performance-critical step, it is worth checking the shape, dtype and strides of the tensors.
