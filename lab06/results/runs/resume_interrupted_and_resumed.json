@@ -1,0 +1,148 @@
+{
+  "config": {
+    "seed": 42,
+    "device": "cpu",
+    "data": {
+      "root": "../data",
+      "synthetic": false,
+      "train_subset": null,
+      "val_size": 5000,
+      "batch_size": 128,
+      "num_workers": 0
+    },
+    "model": {
+      "name": "umud_conv_classifier"
+    },
+    "optimizer": {
+      "name": "sgd",
+      "lr": 0.05,
+      "momentum": 0.9,
+      "weight_decay": 0.0
+    },
+    "scheduler": {
+      "name": "cosine",
+      "step_size": 3,
+      "gamma": 0.5,
+      "t_max": null,
+      "factor": 0.5,
+      "patience": 1
+    },
+    "train": {
+      "epochs": 6,
+      "accumulation_steps": 1,
+      "stop_after_epoch": null
+    },
+    "checkpoint": {
+      "dir": "results/checkpoints/resume_interrupted_and_resumed",
+      "resume_from": "/Users/hopemiyagi/ml-systems-labs/lab06/results/checkpoints/resume_interrupted_and_resumed/last.pt"
+    },
+    "mlflow": {
+      "db": "results/mlflow.db",
+      "artifact_dir": "results/mlartifacts",
+      "experiment": "lab06_training_pipeline",
+      "run_name": "resume_interrupted_and_resumed",
+      "study": "resume",
+      "log_checkpoint": false
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "lr": 0.05,
+      "val_loss": 0.47862693667411804,
+      "val_acc": 0.8234,
+      "train_loss": 0.6764100072406111,
+      "train_acc": 0.745083041958042,
+      "epoch_time_s": 15.719488332997571,
+      "throughput": 3493.243471845801,
+      "data_wait_s": 2.1091042300322442,
+      "forward_s": 4.123157328966045,
+      "backward_s": 9.3270649300066,
+      "step_s": 0.1445041150363977,
+      "samples": 54912
+    },
+    {
+      "epoch": 2,
+      "lr": 0.046650635094610975,
+      "val_loss": 0.41844530701637267,
+      "val_acc": 0.8468,
+      "train_loss": 0.38530626573484816,
+      "train_acc": 0.8572443181818182,
+      "epoch_time_s": 15.699826916999882,
+      "throughput": 3497.618176958429,
+      "data_wait_s": 2.1050190039895824,
+      "forward_s": 4.106626880020485,
+      "backward_s": 9.328537116016378,
+      "step_s": 0.1440917490181164,
+      "samples": 54912
+    },
+    {
+      "epoch": 3,
+      "lr": 0.037500000000000006,
+      "val_loss": 0.33317261934280396,
+      "val_acc": 0.8782,
+      "train_loss": 0.3134305521602675,
+      "train_acc": 0.8844879079254079,
+      "epoch_time_s": 15.727963750003255,
+      "throughput": 3491.3610479289564,
+      "data_wait_s": 2.099689216036495,
+      "forward_s": 4.107455278004636,
+      "backward_s": 9.361273136972159,
+      "step_s": 0.14404434404423228,
+      "samples": 54912
+    },
+    {
+      "epoch": 4,
+      "lr": 0.025,
+      "val_loss": 0.2944422960281372,
+      "val_acc": 0.8902,
+      "train_loss": 0.2757603212808951,
+      "train_acc": 0.8981825466200466,
+      "epoch_time_s": 15.529327000000194,
+      "throughput": 3536.0193007719727,
+      "data_wait_s": 2.100838118007232,
+      "forward_s": 4.099978046993783,
+      "backward_s": 9.170039742970403,
+      "step_s": 0.1433258480647055,
+      "samples": 54912
+    },
+    {
+      "epoch": 5,
+      "lr": 0.012500000000000006,
+      "val_loss": 0.2654284924268723,
+      "val_acc": 0.9022,
+      "train_loss": 0.2475709412898217,
+      "train_acc": 0.909546182983683,
+      "epoch_time_s": 15.522607750001043,
+      "throughput": 3537.549932613372,
+      "data_wait_s": 2.0914027100188832,
+      "forward_s": 4.085209675977239,
+      "backward_s": 9.187932321005064,
+      "step_s": 0.1425212990361615,
+      "samples": 54912
+    },
+    {
+      "epoch": 6,
+      "lr": 0.0033493649053890325,
+      "val_loss": 0.2605283111333847,
+      "val_acc": 0.9036,
+      "train_loss": 0.22972479476517452,
+      "train_acc": 0.9154465326340326,
+      "epoch_time_s": 15.545436333999533,
+      "throughput": 3532.3550153366605,
+      "data_wait_s": 2.091586951046338,
+      "forward_s": 4.076814902990009,
+      "backward_s": 9.22217429396187,
+      "step_s": 0.13971880100507406,
+      "samples": 54912
+    }
+  ],
+  "interrupted": false,
+  "mlflow_run_id": "e4f57af5518d4211b30bf0a1ff5d8a4e",
+  "checkpoint": "/Users/hopemiyagi/ml-systems-labs/lab06/results/checkpoints/resume_interrupted_and_resumed/last.pt",
+  "peak_rss_mb": 950.140625,
+  "test_loss": 0.2632460132241249,
+  "test_acc": 0.9049,
+  "median_throughput": 3536.0193007719727,
+  "median_epoch_time_s": 15.529327000000194
+}

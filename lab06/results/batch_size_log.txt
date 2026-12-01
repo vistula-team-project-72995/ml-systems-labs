@@ -1,0 +1,41 @@
+
+=== batch_32: data.batch_size=32 train.epochs=5 scheduler.name=none
+epoch  1/5 lr 0.05000 | train loss 0.5300 acc 0.8006 | val loss 0.3826 acc 0.8604 | 21.2s (2591 samples/s)
+epoch  2/5 lr 0.05000 | train loss 0.3463 acc 0.8731 | val loss 0.3148 acc 0.8816 | 20.9s (2635 samples/s)
+epoch  3/5 lr 0.05000 | train loss 0.3003 acc 0.8875 | val loss 0.3120 acc 0.8894 | 20.8s (2641 samples/s)
+epoch  4/5 lr 0.05000 | train loss 0.2793 acc 0.8967 | val loss 0.3530 acc 0.8756 | 20.7s (2651 samples/s)
+epoch  5/5 lr 0.05000 | train loss 0.2612 acc 0.9030 | val loss 0.2953 acc 0.8856 | 20.6s (2665 samples/s)
+[done] test accuracy 0.8854 | peak RSS 805 MB | median throughput 2641 samples/s
+
+=== batch_64: data.batch_size=64 train.epochs=5 scheduler.name=none
+epoch  1/5 lr 0.05000 | train loss 0.5844 acc 0.7801 | val loss 0.4083 acc 0.8526 | 18.0s (3050 samples/s)
+epoch  2/5 lr 0.05000 | train loss 0.3398 acc 0.8756 | val loss 0.3358 acc 0.8758 | 18.0s (3049 samples/s)
+epoch  3/5 lr 0.05000 | train loss 0.2916 acc 0.8930 | val loss 0.2837 acc 0.8938 | 18.0s (3046 samples/s)
+epoch  4/5 lr 0.05000 | train loss 0.2684 acc 0.9017 | val loss 0.3097 acc 0.8900 | 18.2s (3013 samples/s)
+epoch  5/5 lr 0.05000 | train loss 0.2523 acc 0.9055 | val loss 0.2663 acc 0.9004 | 18.4s (2983 samples/s)
+[done] test accuracy 0.9013 | peak RSS 857 MB | median throughput 3046 samples/s
+
+=== batch_128: data.batch_size=128 train.epochs=5 scheduler.name=none
+epoch  1/5 lr 0.05000 | train loss 0.6764 acc 0.7451 | val loss 0.4786 acc 0.8234 | 15.9s (3457 samples/s)
+epoch  2/5 lr 0.05000 | train loss 0.3849 acc 0.8578 | val loss 0.4084 acc 0.8472 | 16.0s (3423 samples/s)
+epoch  3/5 lr 0.05000 | train loss 0.3201 acc 0.8817 | val loss 0.3374 acc 0.8802 | 16.2s (3397 samples/s)
+epoch  4/5 lr 0.05000 | train loss 0.2893 acc 0.8938 | val loss 0.3094 acc 0.8904 | 16.1s (3407 samples/s)
+epoch  5/5 lr 0.05000 | train loss 0.2663 acc 0.9027 | val loss 0.2794 acc 0.8948 | 16.1s (3412 samples/s)
+[done] test accuracy 0.8985 | peak RSS 951 MB | median throughput 3412 samples/s
+
+=== batch_256: data.batch_size=256 train.epochs=5 scheduler.name=none
+epoch  1/5 lr 0.05000 | train loss 0.9154 acc 0.6608 | val loss 0.5532 acc 0.7978 | 13.9s (3930 samples/s)
+epoch  2/5 lr 0.05000 | train loss 0.4572 acc 0.8305 | val loss 0.4743 acc 0.8166 | 14.1s (3886 samples/s)
+epoch  3/5 lr 0.05000 | train loss 0.3713 acc 0.8627 | val loss 0.3955 acc 0.8534 | 14.0s (3904 samples/s)
+epoch  4/5 lr 0.05000 | train loss 0.3291 acc 0.8793 | val loss 0.3269 acc 0.8828 | 14.2s (3865 samples/s)
+epoch  5/5 lr 0.05000 | train loss 0.3050 acc 0.8885 | val loss 0.3061 acc 0.8842 | 14.1s (3889 samples/s)
+[done] test accuracy 0.8894 | peak RSS 1004 MB | median throughput 3889 samples/s
+
+=== batch_512: data.batch_size=512 train.epochs=5 scheduler.name=none
+epoch  1/5 lr 0.05000 | train loss 1.0609 acc 0.6080 | val loss 0.6080 acc 0.7614 | 14.0s (3925 samples/s)
+epoch  2/5 lr 0.05000 | train loss 0.5311 acc 0.7972 | val loss 0.5129 acc 0.8116 | 13.7s (4005 samples/s)
+epoch  3/5 lr 0.05000 | train loss 0.4432 acc 0.8362 | val loss 0.5043 acc 0.8096 | 14.4s (3794 samples/s)
+epoch  4/5 lr 0.05000 | train loss 0.3988 acc 0.8534 | val loss 0.4025 acc 0.8520 | 13.9s (3940 samples/s)
+epoch  5/5 lr 0.05000 | train loss 0.3586 acc 0.8692 | val loss 0.3687 acc 0.8646 | 14.0s (3909 samples/s)
+[done] test accuracy 0.8653 | peak RSS 1022 MB | median throughput 3925 samples/s
+saved /Users/hopemiyagi/ml-systems-labs/lab06/results/batch_size_study.csv

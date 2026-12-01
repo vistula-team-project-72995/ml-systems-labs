@@ -1,0 +1,7 @@
+epoch,phase,ref_train_loss,resumed_train_loss,ref_val_acc,resumed_val_acc,abs_loss_diff
+1,before interruption,0.67641,0.67641,0.8234,0.8234,0.00e+00
+2,before interruption,0.385306,0.385306,0.8468,0.8468,0.00e+00
+3,before interruption,0.313431,0.313431,0.8782,0.8782,0.00e+00
+4,after resume,0.27576,0.27576,0.8902,0.8902,0.00e+00
+5,after resume,0.247571,0.247571,0.9022,0.9022,0.00e+00
+6,after resume,0.229725,0.229725,0.9036,0.9036,0.00e+00

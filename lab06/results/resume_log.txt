@@ -1,0 +1,25 @@
+
+=== resume_reference_uninterrupted: train.epochs=6 optimizer.name=sgd optimizer.lr=0.05 scheduler.name=cosine
+epoch  1/6 lr 0.05000 | train loss 0.6764 acc 0.7451 | val loss 0.4786 acc 0.8234 | 15.8s (3475 samples/s)
+epoch  2/6 lr 0.04665 | train loss 0.3853 acc 0.8572 | val loss 0.4184 acc 0.8468 | 15.8s (3466 samples/s)
+epoch  3/6 lr 0.03750 | train loss 0.3134 acc 0.8845 | val loss 0.3332 acc 0.8782 | 16.0s (3433 samples/s)
+epoch  4/6 lr 0.02500 | train loss 0.2758 acc 0.8982 | val loss 0.2944 acc 0.8902 | 15.9s (3451 samples/s)
+epoch  5/6 lr 0.01250 | train loss 0.2476 acc 0.9095 | val loss 0.2654 acc 0.9022 | 15.9s (3451 samples/s)
+epoch  6/6 lr 0.00335 | train loss 0.2297 acc 0.9154 | val loss 0.2605 acc 0.9036 | 16.1s (3414 samples/s)
+[done] test accuracy 0.9049 | peak RSS 937 MB | median throughput 3451 samples/s
+
+=== resume_interrupted_and_resumed: train.epochs=6 optimizer.name=sgd optimizer.lr=0.05 scheduler.name=cosine train.stop_after_epoch=3
+epoch  1/6 lr 0.05000 | train loss 0.6764 acc 0.7451 | val loss 0.4786 acc 0.8234 | 15.7s (3493 samples/s)
+epoch  2/6 lr 0.04665 | train loss 0.3853 acc 0.8572 | val loss 0.4184 acc 0.8468 | 15.7s (3498 samples/s)
+epoch  3/6 lr 0.03750 | train loss 0.3134 acc 0.8845 | val loss 0.3332 acc 0.8782 | 15.7s (3491 samples/s)
+[interrupt] simulated interruption after epoch 3; checkpoint saved to /Users/hopemiyagi/ml-systems-labs/lab06/results/checkpoints/resume_interrupted_and_resumed/last.pt
+
+=== resume_interrupted_and_resumed: train.epochs=6 optimizer.name=sgd optimizer.lr=0.05 scheduler.name=cosine checkpoint.resume_from=/Users/hopemiyagi/ml-systems-labs/lab06/results/checkpoints/resume_interrupted_and_resumed/last.pt train.stop_after_epoch=null
+[resume] continuing from epoch 3 of 6 (checkpoint /Users/hopemiyagi/ml-systems-labs/lab06/results/checkpoints/resume_interrupted_and_resumed/last.pt)
+epoch  4/6 lr 0.02500 | train loss 0.2758 acc 0.8982 | val loss 0.2944 acc 0.8902 | 15.5s (3536 samples/s)
+epoch  5/6 lr 0.01250 | train loss 0.2476 acc 0.9095 | val loss 0.2654 acc 0.9022 | 15.5s (3538 samples/s)
+epoch  6/6 lr 0.00335 | train loss 0.2297 acc 0.9154 | val loss 0.2605 acc 0.9036 | 15.5s (3532 samples/s)
+[done] test accuracy 0.9049 | peak RSS 950 MB | median throughput 3536 samples/s
+saved /Users/hopemiyagi/ml-systems-labs/lab06/results/resume_study.csv
+max |train-loss difference| resumed vs uninterrupted: 0.00e+00
+test accuracy: uninterrupted 0.9049 | resumed 0.9049

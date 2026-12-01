@@ -1,0 +1,11 @@
+epoch  1/10 lr 0.05000 | train loss 0.6764 acc 0.7451 | val loss 0.4786 acc 0.8234 | 18.8s (2915 samples/s)
+epoch  2/10 lr 0.04878 | train loss 0.3842 acc 0.8578 | val loss 0.4165 acc 0.8428 | 18.6s (2955 samples/s)
+epoch  3/10 lr 0.04523 | train loss 0.3180 acc 0.8832 | val loss 0.3468 acc 0.8734 | 18.6s (2946 samples/s)
+epoch  4/10 lr 0.03969 | train loss 0.2843 acc 0.8953 | val loss 0.3166 acc 0.8848 | 18.6s (2951 samples/s)
+epoch  5/10 lr 0.03273 | train loss 0.2561 acc 0.9052 | val loss 0.2725 acc 0.8998 | 18.6s (2945 samples/s)
+epoch  6/10 lr 0.02500 | train loss 0.2378 acc 0.9122 | val loss 0.2666 acc 0.9028 | 18.7s (2935 samples/s)
+epoch  7/10 lr 0.01727 | train loss 0.2226 acc 0.9179 | val loss 0.2615 acc 0.9054 | 18.8s (2929 samples/s)
+epoch  8/10 lr 0.01031 | train loss 0.2070 acc 0.9240 | val loss 0.2386 acc 0.9116 | 18.7s (2934 samples/s)
+epoch  9/10 lr 0.00477 | train loss 0.1972 acc 0.9276 | val loss 0.2366 acc 0.9142 | 18.8s (2915 samples/s)
+epoch 10/10 lr 0.00122 | train loss 0.1903 acc 0.9309 | val loss 0.2339 acc 0.9152 | 18.8s (2926 samples/s)
+[done] test accuracy 0.9140 | peak RSS 977 MB | median throughput 2934 samples/s

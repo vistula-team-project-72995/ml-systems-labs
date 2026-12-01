@@ -1,0 +1,5 @@
+setting,effective_batch,optimizer_steps_per_epoch,final_train_loss,final_val_acc,test_acc,median_epoch_s
+batch256_accum1,256,214,0.305,0.8842,0.8894,13.96
+batch64_accum4,256,214,0.3025,0.8832,0.8859,17.64
+batch64_accum1,64,859,0.2523,0.9004,0.9013,18.23
+max |difference| 256x1 vs 64x4 over 5 epochs,,,0.0025,0.0022,,

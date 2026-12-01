@@ -1,0 +1,37 @@
+checkpoint:
+  dir: results/checkpoints/sched_adam_plateau
+  resume_from: null
+data:
+  batch_size: 128
+  num_workers: 0
+  root: ../data
+  synthetic: false
+  train_subset: null
+  val_size: 5000
+device: cpu
+mlflow:
+  artifact_dir: results/mlartifacts
+  db: results/mlflow.db
+  experiment: lab06_training_pipeline
+  log_checkpoint: false
+  run_name: sched_adam_plateau
+  study: scheduler
+model:
+  name: umud_conv_classifier
+optimizer:
+  lr: 0.001
+  momentum: 0.9
+  name: adam
+  weight_decay: 0.0
+scheduler:
+  factor: 0.5
+  gamma: 0.5
+  name: plateau
+  patience: 1
+  step_size: 3
+  t_max: null
+seed: 42
+train:
+  accumulation_steps: 1
+  epochs: 10
+  stop_after_epoch: null

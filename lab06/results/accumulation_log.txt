@@ -1,0 +1,27 @@
+max |grad(batch 256) - grad(4 x 64 accumulated)| = 3.86e-08
+saved /Users/hopemiyagi/ml-systems-labs/lab06/results/accumulation_gradient_check.csv
+
+=== accum_batch256_accum1: data.batch_size=256 train.accumulation_steps=1 train.epochs=5 scheduler.name=none
+epoch  1/5 lr 0.05000 | train loss 0.9154 acc 0.6608 | val loss 0.5532 acc 0.7978 | 14.0s (3924 samples/s)
+epoch  2/5 lr 0.05000 | train loss 0.4572 acc 0.8305 | val loss 0.4743 acc 0.8166 | 14.0s (3923 samples/s)
+epoch  3/5 lr 0.05000 | train loss 0.3713 acc 0.8627 | val loss 0.3955 acc 0.8534 | 13.9s (3929 samples/s)
+epoch  4/5 lr 0.05000 | train loss 0.3291 acc 0.8793 | val loss 0.3269 acc 0.8828 | 14.0s (3923 samples/s)
+epoch  5/5 lr 0.05000 | train loss 0.3050 acc 0.8885 | val loss 0.3061 acc 0.8842 | 14.0s (3925 samples/s)
+[done] test accuracy 0.8894 | peak RSS 995 MB | median throughput 3924 samples/s
+
+=== accum_batch64_accum4: data.batch_size=64 train.accumulation_steps=4 train.epochs=5 scheduler.name=none
+epoch  1/5 lr 0.05000 | train loss 0.9139 acc 0.6608 | val loss 0.5633 acc 0.7956 | 17.6s (3131 samples/s)
+epoch  2/5 lr 0.05000 | train loss 0.4587 acc 0.8305 | val loss 0.4700 acc 0.8180 | 17.5s (3145 samples/s)
+epoch  3/5 lr 0.05000 | train loss 0.3726 acc 0.8617 | val loss 0.3848 acc 0.8540 | 17.6s (3117 samples/s)
+epoch  4/5 lr 0.05000 | train loss 0.3284 acc 0.8795 | val loss 0.3181 acc 0.8838 | 18.2s (3014 samples/s)
+epoch  5/5 lr 0.05000 | train loss 0.3025 acc 0.8895 | val loss 0.3170 acc 0.8832 | 17.9s (3074 samples/s)
+[done] test accuracy 0.8859 | peak RSS 856 MB | median throughput 3117 samples/s
+
+=== accum_batch64_accum1: data.batch_size=64 train.accumulation_steps=1 train.epochs=5 scheduler.name=none
+epoch  1/5 lr 0.05000 | train loss 0.5844 acc 0.7801 | val loss 0.4083 acc 0.8526 | 18.3s (3012 samples/s)
+epoch  2/5 lr 0.05000 | train loss 0.3398 acc 0.8756 | val loss 0.3358 acc 0.8758 | 18.1s (3036 samples/s)
+epoch  3/5 lr 0.05000 | train loss 0.2916 acc 0.8930 | val loss 0.2837 acc 0.8938 | 18.2s (3028 samples/s)
+epoch  4/5 lr 0.05000 | train loss 0.2684 acc 0.9017 | val loss 0.3097 acc 0.8900 | 18.2s (3016 samples/s)
+epoch  5/5 lr 0.05000 | train loss 0.2523 acc 0.9055 | val loss 0.2663 acc 0.9004 | 18.5s (2974 samples/s)
+[done] test accuracy 0.9013 | peak RSS 862 MB | median throughput 3016 samples/s
+saved /Users/hopemiyagi/ml-systems-labs/lab06/results/accumulation_study.csv

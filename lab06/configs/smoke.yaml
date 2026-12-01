@@ -1,0 +1,11 @@
+# Tiny synthetic configuration used ONLY to check that the code runs end to end without the real dataset.
+seed: 42
+device: cpu
+data: {root: ../data, synthetic: true, train_subset: 3000, val_size: 500, batch_size: 128, num_workers: 0}
+model: {name: umud_conv_classifier}
+optimizer: {name: sgd, lr: 0.05, momentum: 0.9, weight_decay: 0.0}
+scheduler: {name: cosine, step_size: 3, gamma: 0.5, t_max: null, factor: 0.5, patience: 1}
+train: {epochs: 3, accumulation_steps: 1, stop_after_epoch: null}
+checkpoint: {dir: results/_smoke/checkpoints/base, resume_from: null}
+mlflow: {db: results/_smoke/mlflow.db, artifact_dir: results/_smoke/mlartifacts, experiment: lab06_smoke,
+         run_name: smoke, study: smoke, log_checkpoint: true}

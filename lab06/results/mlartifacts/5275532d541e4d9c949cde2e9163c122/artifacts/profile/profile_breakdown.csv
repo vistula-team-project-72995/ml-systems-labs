@@ -1,0 +1,5 @@
+phase,profiler_ms,profiler_share_pct,wallclock_ms,wallclock_share_pct
+data_loading,3437.5,18.8,2682.8,15.1
+forward,4613.9,25.2,4648.0,26.2
+backward,10095.9,55.2,10230.7,57.7
+optimizer_step,144.6,0.8,164.0,0.9

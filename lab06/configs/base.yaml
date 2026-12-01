@@ -1,0 +1,39 @@
+# Single YAML config object that drives one complete training run (Lab 6, task 1).
+# All relative paths are relative to the lab06/ folder.
+seed: 42
+device: cpu
+data:
+  root: ../data            # repo-level data/ folder (git-ignored, downloaded on demand)
+  synthetic: false         # true = random images, ONLY for smoke-testing the code
+  train_subset: null       # int = use only the first N training images (smoke tests)
+  val_size: 5000           # held out from the 60k training images for model selection / LR plateau
+  batch_size: 128
+  num_workers: 0
+model:
+  name: umud_conv_classifier   # best model of Lab 3 (2-stage CNN, 49,434 parameters)
+optimizer:
+  name: sgd                # sgd | adam
+  lr: 0.05
+  momentum: 0.9            # used by sgd only
+  weight_decay: 0.0
+scheduler:
+  name: cosine             # none | step | cosine | plateau
+  step_size: 3             # step
+  gamma: 0.5               # step
+  t_max: null              # cosine (null = number of epochs)
+  factor: 0.5              # plateau
+  patience: 1              # plateau
+train:
+  epochs: 10
+  accumulation_steps: 1    # effective batch = batch_size * accumulation_steps
+  stop_after_epoch: null   # simulate an interruption after this epoch (task 7)
+checkpoint:
+  dir: results/checkpoints/base
+  resume_from: null        # path to a checkpoint (.pt) to resume from
+mlflow:
+  db: results/mlflow.db
+  artifact_dir: results/mlartifacts
+  experiment: lab06_training_pipeline
+  run_name: base
+  study: pipeline
+  log_checkpoint: true     # store the final checkpoint as an MLflow artifact

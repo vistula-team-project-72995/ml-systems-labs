@@ -10,3 +10,5 @@ joblib==1.4.2
 pyyaml==6.0.1
 psutil==7.2.2
 memory-profiler==0.61.0
+
+mlflow==3.18.0

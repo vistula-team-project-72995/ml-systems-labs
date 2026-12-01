@@ -1,0 +1,47 @@
+
+=== workers_0: data.num_workers=0 train.epochs=6 scheduler.name=none
+epoch  1/6 lr 0.05000 | train loss 0.6764 acc 0.7451 | val loss 0.4786 acc 0.8234 | 17.8s (3084 samples/s)
+epoch  2/6 lr 0.05000 | train loss 0.3849 acc 0.8578 | val loss 0.4084 acc 0.8472 | 17.9s (3069 samples/s)
+epoch  3/6 lr 0.05000 | train loss 0.3201 acc 0.8817 | val loss 0.3374 acc 0.8802 | 18.1s (3033 samples/s)
+epoch  4/6 lr 0.05000 | train loss 0.2893 acc 0.8938 | val loss 0.3094 acc 0.8904 | 17.7s (3097 samples/s)
+epoch  5/6 lr 0.05000 | train loss 0.2663 acc 0.9027 | val loss 0.2794 acc 0.8948 | 17.9s (3060 samples/s)
+epoch  6/6 lr 0.05000 | train loss 0.2502 acc 0.9071 | val loss 0.2715 acc 0.9000 | 17.8s (3080 samples/s)
+[done] test accuracy 0.9018 | peak RSS 969 MB | median throughput 3074 samples/s
+
+=== workers_1: data.num_workers=1 train.epochs=6 scheduler.name=none
+epoch  1/6 lr 0.05000 | train loss 0.6764 acc 0.7451 | val loss 0.4786 acc 0.8234 | 16.4s (3354 samples/s)
+epoch  2/6 lr 0.05000 | train loss 0.3856 acc 0.8584 | val loss 0.3659 acc 0.8684 | 15.8s (3478 samples/s)
+epoch  3/6 lr 0.05000 | train loss 0.3196 acc 0.8828 | val loss 0.3568 acc 0.8750 | 15.8s (3471 samples/s)
+epoch  4/6 lr 0.05000 | train loss 0.2904 acc 0.8936 | val loss 0.3010 acc 0.8930 | 15.8s (3466 samples/s)
+epoch  5/6 lr 0.05000 | train loss 0.2667 acc 0.9021 | val loss 0.2899 acc 0.8922 | 15.8s (3472 samples/s)
+epoch  6/6 lr 0.05000 | train loss 0.2523 acc 0.9065 | val loss 0.2773 acc 0.8998 | 15.8s (3477 samples/s)
+[done] test accuracy 0.8972 | peak RSS 1007 MB | median throughput 3472 samples/s
+
+=== workers_2: data.num_workers=2 train.epochs=6 scheduler.name=none
+epoch  1/6 lr 0.05000 | train loss 0.6764 acc 0.7451 | val loss 0.4786 acc 0.8234 | 16.1s (3410 samples/s)
+epoch  2/6 lr 0.05000 | train loss 0.3856 acc 0.8584 | val loss 0.3659 acc 0.8684 | 15.5s (3535 samples/s)
+epoch  3/6 lr 0.05000 | train loss 0.3196 acc 0.8828 | val loss 0.3568 acc 0.8750 | 15.6s (3527 samples/s)
+epoch  4/6 lr 0.05000 | train loss 0.2904 acc 0.8936 | val loss 0.3010 acc 0.8930 | 15.6s (3529 samples/s)
+epoch  5/6 lr 0.05000 | train loss 0.2667 acc 0.9021 | val loss 0.2899 acc 0.8922 | 15.5s (3532 samples/s)
+epoch  6/6 lr 0.05000 | train loss 0.2523 acc 0.9065 | val loss 0.2773 acc 0.8998 | 15.6s (3521 samples/s)
+[done] test accuracy 0.8972 | peak RSS 1000 MB | median throughput 3528 samples/s
+
+=== workers_4: data.num_workers=4 train.epochs=6 scheduler.name=none
+epoch  1/6 lr 0.05000 | train loss 0.6764 acc 0.7451 | val loss 0.4786 acc 0.8234 | 16.1s (3412 samples/s)
+epoch  2/6 lr 0.05000 | train loss 0.3856 acc 0.8584 | val loss 0.3659 acc 0.8684 | 15.6s (3521 samples/s)
+epoch  3/6 lr 0.05000 | train loss 0.3196 acc 0.8828 | val loss 0.3568 acc 0.8750 | 16.0s (3431 samples/s)
+epoch  4/6 lr 0.05000 | train loss 0.2904 acc 0.8936 | val loss 0.3010 acc 0.8930 | 15.9s (3457 samples/s)
+epoch  5/6 lr 0.05000 | train loss 0.2667 acc 0.9021 | val loss 0.2899 acc 0.8922 | 15.7s (3496 samples/s)
+epoch  6/6 lr 0.05000 | train loss 0.2523 acc 0.9065 | val loss 0.2773 acc 0.8998 | 15.9s (3448 samples/s)
+[done] test accuracy 0.8972 | peak RSS 1009 MB | median throughput 3453 samples/s
+
+=== workers_8: data.num_workers=8 train.epochs=6 scheduler.name=none
+epoch  1/6 lr 0.05000 | train loss 0.6764 acc 0.7451 | val loss 0.4786 acc 0.8234 | 16.3s (3371 samples/s)
+epoch  2/6 lr 0.05000 | train loss 0.3856 acc 0.8584 | val loss 0.3659 acc 0.8684 | 16.1s (3410 samples/s)
+epoch  3/6 lr 0.05000 | train loss 0.3196 acc 0.8828 | val loss 0.3568 acc 0.8750 | 15.8s (3478 samples/s)
+epoch  4/6 lr 0.05000 | train loss 0.2904 acc 0.8936 | val loss 0.3010 acc 0.8930 | 15.5s (3552 samples/s)
+epoch  5/6 lr 0.05000 | train loss 0.2667 acc 0.9021 | val loss 0.2899 acc 0.8922 | 14.1s (3891 samples/s)
+epoch  6/6 lr 0.05000 | train loss 0.2523 acc 0.9065 | val loss 0.2773 acc 0.8998 | 14.1s (3885 samples/s)
+[done] test accuracy 0.8972 | peak RSS 1014 MB | median throughput 3515 samples/s
+saved /Users/hopemiyagi/ml-systems-labs/lab06/results/workers_study.csv
+fastest setting: num_workers=8 (15.46 s/epoch)

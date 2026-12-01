@@ -1,0 +1,4 @@
+# checkpoints are large and reproducible; the final checkpoint of the main run is stored as an MLflow artifact
+results/checkpoints/
+results/_smoke/
+results/mlflow.db

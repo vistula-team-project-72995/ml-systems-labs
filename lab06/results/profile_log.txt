@@ -1,0 +1,4 @@
+{'phase': 'data_loading', 'profiler_ms': 3437.5, 'profiler_share_pct': 18.8, 'wallclock_ms': 2682.8, 'wallclock_share_pct': 15.1}
+{'phase': 'forward', 'profiler_ms': 4613.9, 'profiler_share_pct': 25.2, 'wallclock_ms': 4648.0, 'wallclock_share_pct': 26.2}
+{'phase': 'backward', 'profiler_ms': 10095.9, 'profiler_share_pct': 55.2, 'wallclock_ms': 10230.7, 'wallclock_share_pct': 57.7}
+{'phase': 'optimizer_step', 'profiler_ms': 144.6, 'profiler_share_pct': 0.8, 'wallclock_ms': 164.0, 'wallclock_share_pct': 0.9}

@@ -1,0 +1,133 @@
+{
+  "config": {
+    "seed": 42,
+    "device": "cpu",
+    "data": {
+      "root": "../data",
+      "synthetic": false,
+      "train_subset": null,
+      "val_size": 5000,
+      "batch_size": 64,
+      "num_workers": 0
+    },
+    "model": {
+      "name": "umud_conv_classifier"
+    },
+    "optimizer": {
+      "name": "sgd",
+      "lr": 0.05,
+      "momentum": 0.9,
+      "weight_decay": 0.0
+    },
+    "scheduler": {
+      "name": "none",
+      "step_size": 3,
+      "gamma": 0.5,
+      "t_max": null,
+      "factor": 0.5,
+      "patience": 1
+    },
+    "train": {
+      "epochs": 5,
+      "accumulation_steps": 4,
+      "stop_after_epoch": null
+    },
+    "checkpoint": {
+      "dir": "results/checkpoints/accum_batch64_accum4",
+      "resume_from": null
+    },
+    "mlflow": {
+      "db": "results/mlflow.db",
+      "artifact_dir": "results/mlartifacts",
+      "experiment": "lab06_training_pipeline",
+      "run_name": "accum_batch64_accum4",
+      "study": "grad_accumulation",
+      "log_checkpoint": false
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "lr": 0.05,
+      "val_loss": 0.5632598996162415,
+      "val_acc": 0.7956,
+      "train_loss": 0.9139282073352889,
+      "train_acc": 0.6607974388824214,
+      "epoch_time_s": 17.56097816700276,
+      "throughput": 3130.5773219000075,
+      "data_wait_s": 2.212922198978049,
+      "forward_s": 5.741829144059011,
+      "backward_s": 9.506872068970551,
+      "step_s": 0.06818216599640436,
+      "samples": 54976
+    },
+    {
+      "epoch": 2,
+      "lr": 0.05,
+      "val_loss": 0.46998904943466185,
+      "val_acc": 0.818,
+      "train_loss": 0.45871578059804313,
+      "train_acc": 0.8305442374854481,
+      "epoch_time_s": 17.48258587500095,
+      "throughput": 3144.614898109117,
+      "data_wait_s": 2.2158647820106125,
+      "forward_s": 5.70293592903181,
+      "backward_s": 9.46346117199937,
+      "step_s": 0.07111645791883348,
+      "samples": 54976
+    },
+    {
+      "epoch": 3,
+      "lr": 0.05,
+      "val_loss": 0.38479257225990293,
+      "val_acc": 0.854,
+      "train_loss": 0.3725548497508513,
+      "train_acc": 0.8616669091967404,
+      "epoch_time_s": 17.638392042001215,
+      "throughput": 3116.8374004324796,
+      "data_wait_s": 2.2133349100258783,
+      "forward_s": 5.77218198801711,
+      "backward_s": 9.55216117699456,
+      "step_s": 0.07038746099715354,
+      "samples": 54976
+    },
+    {
+      "epoch": 4,
+      "lr": 0.05,
+      "val_loss": 0.3181125342845917,
+      "val_acc": 0.8838,
+      "train_loss": 0.3283616120258088,
+      "train_acc": 0.8794928696158324,
+      "epoch_time_s": 18.24164641600146,
+      "throughput": 3013.763053305068,
+      "data_wait_s": 2.318407148002734,
+      "forward_s": 6.015773280028952,
+      "backward_s": 9.796774285983702,
+      "step_s": 0.07543540906044655,
+      "samples": 54976
+    },
+    {
+      "epoch": 5,
+      "lr": 0.05,
+      "val_loss": 0.31702513098716734,
+      "val_acc": 0.8832,
+      "train_loss": 0.3024627507704378,
+      "train_acc": 0.8894972351571595,
+      "epoch_time_s": 17.886842500000057,
+      "throughput": 3073.544142852481,
+      "data_wait_s": 2.2553081290097907,
+      "forward_s": 5.882913756991911,
+      "backward_s": 9.64103202100523,
+      "step_s": 0.0731839760519506,
+      "samples": 54976
+    }
+  ],
+  "interrupted": false,
+  "mlflow_run_id": "077cec0e9cb7479394b92dbbbf9b7678",
+  "checkpoint": "/Users/hopemiyagi/ml-systems-labs/lab06/results/checkpoints/accum_batch64_accum4/last.pt",
+  "peak_rss_mb": 856.375,
+  "test_loss": 0.31379769146442416,
+  "test_acc": 0.8859,
+  "median_throughput": 3116.8374004324796,
+  "median_epoch_time_s": 17.638392042001215
+}

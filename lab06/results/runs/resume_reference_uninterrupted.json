@@ -1,0 +1,148 @@
+{
+  "config": {
+    "seed": 42,
+    "device": "cpu",
+    "data": {
+      "root": "../data",
+      "synthetic": false,
+      "train_subset": null,
+      "val_size": 5000,
+      "batch_size": 128,
+      "num_workers": 0
+    },
+    "model": {
+      "name": "umud_conv_classifier"
+    },
+    "optimizer": {
+      "name": "sgd",
+      "lr": 0.05,
+      "momentum": 0.9,
+      "weight_decay": 0.0
+    },
+    "scheduler": {
+      "name": "cosine",
+      "step_size": 3,
+      "gamma": 0.5,
+      "t_max": null,
+      "factor": 0.5,
+      "patience": 1
+    },
+    "train": {
+      "epochs": 6,
+      "accumulation_steps": 1,
+      "stop_after_epoch": null
+    },
+    "checkpoint": {
+      "dir": "results/checkpoints/resume_reference_uninterrupted",
+      "resume_from": null
+    },
+    "mlflow": {
+      "db": "results/mlflow.db",
+      "artifact_dir": "results/mlartifacts",
+      "experiment": "lab06_training_pipeline",
+      "run_name": "resume_reference_uninterrupted",
+      "study": "resume",
+      "log_checkpoint": false
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "lr": 0.05,
+      "val_loss": 0.47862693667411804,
+      "val_acc": 0.8234,
+      "train_loss": 0.6764100072406111,
+      "train_acc": 0.745083041958042,
+      "epoch_time_s": 15.804121624998515,
+      "throughput": 3474.536662204734,
+      "data_wait_s": 2.3735819419962354,
+      "forward_s": 4.068665926999529,
+      "backward_s": 9.19789809197755,
+      "step_s": 0.14712941698962823,
+      "samples": 54912
+    },
+    {
+      "epoch": 2,
+      "lr": 0.046650635094610975,
+      "val_loss": 0.41844530701637267,
+      "val_acc": 0.8468,
+      "train_loss": 0.38530626573484816,
+      "train_acc": 0.8572443181818182,
+      "epoch_time_s": 15.843548291999468,
+      "throughput": 3465.890278362011,
+      "data_wait_s": 2.370191832033015,
+      "forward_s": 4.074031745971297,
+      "backward_s": 9.237844673014479,
+      "step_s": 0.14487296299921582,
+      "samples": 54912
+    },
+    {
+      "epoch": 3,
+      "lr": 0.037500000000000006,
+      "val_loss": 0.33317261934280396,
+      "val_acc": 0.8782,
+      "train_loss": 0.3134305521602675,
+      "train_acc": 0.8844879079254079,
+      "epoch_time_s": 15.99606762500116,
+      "throughput": 3432.8437017967417,
+      "data_wait_s": 2.3973533310054336,
+      "forward_s": 4.115746332932758,
+      "backward_s": 9.312361552041693,
+      "step_s": 0.1536476869659964,
+      "samples": 54912
+    },
+    {
+      "epoch": 4,
+      "lr": 0.025,
+      "val_loss": 0.2944422960281372,
+      "val_acc": 0.8902,
+      "train_loss": 0.2757603212808951,
+      "train_acc": 0.8981825466200466,
+      "epoch_time_s": 15.911520540998026,
+      "throughput": 3451.084379931657,
+      "data_wait_s": 2.3754027909490105,
+      "forward_s": 4.080902502053505,
+      "backward_s": 9.28767629099093,
+      "step_s": 0.15113723804461188,
+      "samples": 54912
+    },
+    {
+      "epoch": 5,
+      "lr": 0.012500000000000006,
+      "val_loss": 0.2654284924268723,
+      "val_acc": 0.9022,
+      "train_loss": 0.2475709412898217,
+      "train_acc": 0.909546182983683,
+      "epoch_time_s": 15.911792250000872,
+      "throughput": 3451.025449379971,
+      "data_wait_s": 2.3734830410139693,
+      "forward_s": 4.083382253033051,
+      "backward_s": 9.290967332970467,
+      "step_s": 0.14715566300583305,
+      "samples": 54912
+    },
+    {
+      "epoch": 6,
+      "lr": 0.0033493649053890325,
+      "val_loss": 0.2605283111333847,
+      "val_acc": 0.9036,
+      "train_loss": 0.22972479476517452,
+      "train_acc": 0.9154465326340326,
+      "epoch_time_s": 16.084607459000836,
+      "throughput": 3413.947162836829,
+      "data_wait_s": 2.383803582044493,
+      "forward_s": 4.098390198963898,
+      "backward_s": 9.4395334269866,
+      "step_s": 0.14597933500044746,
+      "samples": 54912
+    }
+  ],
+  "interrupted": false,
+  "mlflow_run_id": "06aa173e4986405c9d2f01a9ac0618d7",
+  "checkpoint": "/Users/hopemiyagi/ml-systems-labs/lab06/results/checkpoints/resume_reference_uninterrupted/last.pt",
+  "peak_rss_mb": 936.859375,
+  "test_loss": 0.2632460132241249,
+  "test_acc": 0.9049,
+  "median_throughput": 3451.054914655814,
+  "median_epoch_time_s": 15.911656395499449
+}

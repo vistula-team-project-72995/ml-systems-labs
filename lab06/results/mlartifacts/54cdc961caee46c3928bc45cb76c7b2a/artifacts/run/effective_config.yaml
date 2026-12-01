@@ -1,0 +1,37 @@
+checkpoint:
+  dir: results/checkpoints/batch_256
+  resume_from: null
+data:
+  batch_size: 256
+  num_workers: 0
+  root: ../data
+  synthetic: false
+  train_subset: null
+  val_size: 5000
+device: cpu
+mlflow:
+  artifact_dir: results/mlartifacts
+  db: results/mlflow.db
+  experiment: lab06_training_pipeline
+  log_checkpoint: false
+  run_name: batch_256
+  study: batch_size
+model:
+  name: umud_conv_classifier
+optimizer:
+  lr: 0.05
+  momentum: 0.9
+  name: sgd
+  weight_decay: 0.0
+scheduler:
+  factor: 0.5
+  gamma: 0.5
+  name: none
+  patience: 1
+  step_size: 3
+  t_max: null
+seed: 42
+train:
+  accumulation_steps: 1
+  epochs: 5
+  stop_after_epoch: null
