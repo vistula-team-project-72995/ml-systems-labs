@@ -1,0 +1,7 @@
+model,DATA: passes over 55k training images,DATA: supervision,MODEL: parameters (non-zero),MODEL: test accuracy,MODEL: size dense / CSR (MB),COMPUTE: MACs per image dense / non-zero (M),"COMPUTE: latency batch 1 (ms, speed-up)","ENERGY: est. per inference (uJ, 5 W assumed)",ENERGY: training time (s)
+Baseline CNN (teacher),10,hard labels,"985,866 (985,866)",92.41%,3.95 / 7.89,8.34 / 8.34,0.309 (1.00x),1547,259
+"Global pruning 90%, dense kernels",13,hard labels,"985,866 (99,489)",92.16%,3.95 / 0.80,8.34 / 3.67,0.306 (1.01x),1531,336
+Global pruning 90% + CSR sparse FC,13,hard labels,"985,866 (99,489)",92.16%,3.95 / 0.80,8.34 / 3.67,0.774 (0.40x),3872,336
+Structured pruning 50% of filters,13,hard labels,"474,122 (474,122)",91.90%,1.90 / 3.80,2.37 / 2.37,0.181 (1.71x),903,310
+"Student, plain (98k)",10,hard labels,"98,442 (98,442)",91.66%,0.40 / 0.79,1.99 / 1.99,0.166 (1.94x),829,165
+"Student, distilled (98k)",10,hard labels + teacher soft labels (needs the trained teacher),"98,442 (98,442)",92.09%,0.40 / 0.79,1.99 / 1.99,0.166 (1.94x),829,165

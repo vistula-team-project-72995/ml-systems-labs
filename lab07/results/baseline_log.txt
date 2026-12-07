@@ -1,0 +1,24 @@
+[baseline] epoch 1/10 loss 0.5838 val acc 0.8696 (25.3s)
+[baseline] epoch 2/10 loss 0.3118 val acc 0.8752 (25.8s)
+[baseline] epoch 3/10 loss 0.2612 val acc 0.8892 (25.8s)
+[baseline] epoch 4/10 loss 0.2278 val acc 0.8998 (27.4s)
+[baseline] epoch 5/10 loss 0.2009 val acc 0.9110 (26.9s)
+[baseline] epoch 6/10 loss 0.1774 val acc 0.9154 (25.8s)
+[baseline] epoch 7/10 loss 0.1545 val acc 0.9182 (25.5s)
+[baseline] epoch 8/10 loss 0.1335 val acc 0.9198 (25.5s)
+[baseline] epoch 9/10 loss 0.1168 val acc 0.9180 (25.5s)
+[baseline] epoch 10/10 loss 0.1067 val acc 0.9234 (25.6s)
+{
+  "parameters": 985866,
+  "macs": 8343552,
+  "val_acc": 0.9233999848365784,
+  "test_acc": 0.9240999817848206,
+  "train_time_s": 259.1286505829994,
+  "epochs": 10,
+  "latency_b1_ms": 0.3012079978361726,
+  "latency_b1_p95_ms": 0.3260000012232922,
+  "latency_b128_ms": 31.075937502464512,
+  "dense_bytes": 3946949,
+  "gzip_bytes": 3655810,
+  "csr_bytes": 7892168
+}

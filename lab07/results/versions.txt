@@ -1,0 +1,30 @@
+Python      : 3.11.8
+Platform    : macOS-27.0.1-arm64-arm-64bit
+Processor   : arm
+numpy       : 2.4.6
+pandas      : 2.2.2
+scikit-learn: 1.5.0
+scipy       : 1.17.1
+matplotlib  : 3.8.4
+seaborn     : NOT INSTALLED
+torch       : 2.14.1
+torchvision : 0.29.1
+torchinfo   : 1.8.0
+thop        : 0.1.1-2209072238
+onnx        : NOT INSTALLED
+onnxruntime : NOT INSTALLED
+mlflow      : 3.18.0
+memory-profiler: 0.61.0
+psutil      : 7.2.2
+pyyaml      : 6.0.1
+codecarbon  : NOT INSTALLED
+fastapi     : 0.165.0
+uvicorn     : 0.55.0
+pytest      : NOT INSTALLED
+httpx       : NOT INSTALLED
+locust      : NOT INSTALLED
+requests    : 2.34.2
+pyarrow     : 26.0.1
+joblib      : 1.4.2
+tqdm        : NOT INSTALLED
+torch threads: 6 | CPU count: 8 | CUDA: False

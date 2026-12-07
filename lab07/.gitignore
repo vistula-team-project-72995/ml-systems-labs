@@ -1,0 +1,3 @@
+# model checkpoints are reproducible (run_all.sh recreates them) and binary files can trip GitHub secret scanning
+results/checkpoints/
+results/_smoke/

@@ -1,0 +1,57 @@
+baseline test accuracy 0.9241
+[global 0.0] epoch 1/3 loss 0.1176 val acc 0.9180 (25.7s)
+[global 0.0] epoch 2/3 loss 0.1041 val acc 0.9216 (25.7s)
+[global 0.0] epoch 3/3 loss 0.0876 val acc 0.9208 (25.5s)
+{'mode': 'global', 'target_sparsity': 0.0, 'measured_sparsity': 0.0, 'nonzero_params': 985866, 'val_acc_no_finetune': 0.9234, 'test_acc_no_finetune': 0.9241, 'val_acc_finetuned': 0.9208, 'test_acc_finetuned': 0.9224, 'finetune_time_s': 76.9}
+[global 0.25] epoch 1/3 loss 0.1168 val acc 0.9192 (25.3s)
+[global 0.25] epoch 2/3 loss 0.1067 val acc 0.9234 (25.2s)
+[global 0.25] epoch 3/3 loss 0.0923 val acc 0.9222 (25.3s)
+{'mode': 'global', 'target_sparsity': 0.25, 'measured_sparsity': 0.25, 'nonzero_params': 739650, 'val_acc_no_finetune': 0.924, 'test_acc_no_finetune': 0.9244, 'val_acc_finetuned': 0.9222, 'test_acc_finetuned': 0.9225, 'finetune_time_s': 75.8}
+[global 0.5] epoch 1/3 loss 0.1174 val acc 0.9214 (25.3s)
+[global 0.5] epoch 2/3 loss 0.1072 val acc 0.9234 (25.4s)
+[global 0.5] epoch 3/3 loss 0.0931 val acc 0.9218 (25.4s)
+{'mode': 'global', 'target_sparsity': 0.5, 'measured_sparsity': 0.5, 'nonzero_params': 493434, 'val_acc_no_finetune': 0.923, 'test_acc_no_finetune': 0.9239, 'val_acc_finetuned': 0.9218, 'test_acc_finetuned': 0.9236, 'finetune_time_s': 76.1}
+[global 0.75] epoch 1/3 loss 0.1202 val acc 0.9186 (25.3s)
+[global 0.75] epoch 2/3 loss 0.1096 val acc 0.9206 (25.3s)
+[global 0.75] epoch 3/3 loss 0.0963 val acc 0.9214 (25.3s)
+{'mode': 'global', 'target_sparsity': 0.75, 'measured_sparsity': 0.75, 'nonzero_params': 247218, 'val_acc_no_finetune': 0.9226, 'test_acc_no_finetune': 0.9238, 'val_acc_finetuned': 0.9214, 'test_acc_finetuned': 0.9226, 'finetune_time_s': 75.8}
+[global 0.9] epoch 1/3 loss 0.1307 val acc 0.9188 (25.5s)
+[global 0.9] epoch 2/3 loss 0.1191 val acc 0.9214 (25.5s)
+[global 0.9] epoch 3/3 loss 0.1072 val acc 0.9234 (25.8s)
+{'mode': 'global', 'target_sparsity': 0.9, 'measured_sparsity': 0.9, 'nonzero_params': 99489, 'val_acc_no_finetune': 0.9208, 'test_acc_no_finetune': 0.9187, 'val_acc_finetuned': 0.9234, 'test_acc_finetuned': 0.9216, 'finetune_time_s': 76.7}
+[global 0.95] epoch 1/3 loss 0.1628 val acc 0.9146 (25.4s)
+[global 0.95] epoch 2/3 loss 0.1417 val acc 0.9184 (25.4s)
+[global 0.95] epoch 3/3 loss 0.1294 val acc 0.9172 (25.4s)
+{'mode': 'global', 'target_sparsity': 0.95, 'measured_sparsity': 0.95, 'nonzero_params': 50246, 'val_acc_no_finetune': 0.9022, 'test_acc_no_finetune': 0.9023, 'val_acc_finetuned': 0.9172, 'test_acc_finetuned': 0.9184, 'finetune_time_s': 76.2}
+[layerwise 0.25] epoch 1/3 loss 0.1176 val acc 0.9200 (25.3s)
+[layerwise 0.25] epoch 2/3 loss 0.1059 val acc 0.9216 (25.3s)
+[layerwise 0.25] epoch 3/3 loss 0.0918 val acc 0.9232 (25.3s)
+{'mode': 'layerwise', 'target_sparsity': 0.25, 'measured_sparsity': 0.25, 'nonzero_params': 739650, 'val_acc_no_finetune': 0.9204, 'test_acc_no_finetune': 0.9217, 'val_acc_finetuned': 0.9232, 'test_acc_finetuned': 0.9233, 'finetune_time_s': 76.0}
+[layerwise 0.5] epoch 1/3 loss 0.1261 val acc 0.9202 (25.6s)
+[layerwise 0.5] epoch 2/3 loss 0.1116 val acc 0.9228 (25.5s)
+[layerwise 0.5] epoch 3/3 loss 0.0996 val acc 0.9190 (25.5s)
+{'mode': 'layerwise', 'target_sparsity': 0.5, 'measured_sparsity': 0.5, 'nonzero_params': 493434, 'val_acc_no_finetune': 0.9092, 'test_acc_no_finetune': 0.9133, 'val_acc_finetuned': 0.919, 'test_acc_finetuned': 0.9225, 'finetune_time_s': 76.6}
+[layerwise 0.75] epoch 1/3 loss 0.1784 val acc 0.9156 (25.6s)
+[layerwise 0.75] epoch 2/3 loss 0.1454 val acc 0.9154 (25.6s)
+[layerwise 0.75] epoch 3/3 loss 0.1311 val acc 0.9192 (25.5s)
+{'mode': 'layerwise', 'target_sparsity': 0.75, 'measured_sparsity': 0.75, 'nonzero_params': 247218, 'val_acc_no_finetune': 0.6706, 'test_acc_no_finetune': 0.6768, 'val_acc_finetuned': 0.9192, 'test_acc_finetuned': 0.92, 'finetune_time_s': 76.6}
+[layerwise 0.9] epoch 1/3 loss 0.3469 val acc 0.8980 (25.5s)
+[layerwise 0.9] epoch 2/3 loss 0.2359 val acc 0.9032 (25.5s)
+[layerwise 0.9] epoch 3/3 loss 0.2137 val acc 0.9064 (25.4s)
+{'mode': 'layerwise', 'target_sparsity': 0.9, 'measured_sparsity': 0.9, 'nonzero_params': 99490, 'val_acc_no_finetune': 0.2094, 'test_acc_no_finetune': 0.2212, 'val_acc_finetuned': 0.9064, 'test_acc_finetuned': 0.9066, 'finetune_time_s': 76.3}
+[layerwise 0.95] epoch 1/3 loss 0.5293 val acc 0.8732 (25.4s)
+[layerwise 0.95] epoch 2/3 loss 0.3163 val acc 0.8840 (25.3s)
+[layerwise 0.95] epoch 3/3 loss 0.2866 val acc 0.8904 (25.3s)
+{'mode': 'layerwise', 'target_sparsity': 0.95, 'measured_sparsity': 0.95, 'nonzero_params': 50247, 'val_acc_no_finetune': 0.1742, 'test_acc_no_finetune': 0.181, 'val_acc_finetuned': 0.8904, 'test_acc_finetuned': 0.8901, 'finetune_time_s': 76.0}
+[structured 0.1] epoch 1/3 loss 0.1261 val acc 0.9176 (25.1s)
+[structured 0.1] epoch 2/3 loss 0.1102 val acc 0.9214 (25.1s)
+[structured 0.1] epoch 3/3 loss 0.0940 val acc 0.9212 (25.1s)
+{'filters_removed': '10%', 'channels': '29-58-115', 'parameters': 878969, 'weights_removed': 0.1085, 'equivalence_max_abs_diff': '0.0e+00', 'val_acc_no_finetune': 0.914, 'test_acc_no_finetune': 0.9147, 'val_acc_finetuned': 0.9212, 'test_acc_finetuned': 0.9241, 'finetune_time_s': 75.3}
+[structured 0.25] epoch 1/3 loss 0.1309 val acc 0.9176 (21.2s)
+[structured 0.25] epoch 2/3 loss 0.1156 val acc 0.9200 (21.1s)
+[structured 0.25] epoch 3/3 loss 0.0981 val acc 0.9212 (21.2s)
+{'filters_removed': '25%', 'channels': '24-48-96', 'parameters': 724234, 'weights_removed': 0.2656, 'equivalence_max_abs_diff': '0.0e+00', 'val_acc_no_finetune': 0.9162, 'test_acc_no_finetune': 0.9172, 'val_acc_finetuned': 0.9212, 'test_acc_finetuned': 0.9228, 'finetune_time_s': 63.5}
+[structured 0.5] epoch 1/3 loss 0.1666 val acc 0.9140 (16.9s)
+[structured 0.5] epoch 2/3 loss 0.1391 val acc 0.9168 (16.8s)
+[structured 0.5] epoch 3/3 loss 0.1196 val acc 0.9190 (16.9s)
+{'filters_removed': '50%', 'channels': '16-32-64', 'parameters': 474122, 'weights_removed': 0.5195, 'equivalence_max_abs_diff': '0.0e+00', 'val_acc_no_finetune': 0.8684, 'test_acc_no_finetune': 0.8653, 'val_acc_finetuned': 0.919, 'test_acc_finetuned': 0.919, 'finetune_time_s': 50.6}
