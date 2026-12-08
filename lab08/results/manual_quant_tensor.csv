@@ -1,0 +1,7 @@
+tensor,bits,scaling,mse,relative_mse,sqnr_db,max_abs_error,step_squared_over_12,zero_fraction,scale_min,scale_max
+conv3.weight,8,per-tensor,5.2335e-07,4.7188e-04,3.3262e+01,1.2539e-03,5.2409e-07,3.8900e-02,2.5078e-03,2.5078e-03
+conv3.weight,8,per-channel,9.4466e-08,8.5176e-05,4.0697e+01,1.2523e-03,9.4435e-08,1.2058e-02,2.0386e-04,2.5078e-03
+conv3.weight,4,per-tensor,1.7532e-04,1.5808e-01,8.0112e+00,2.2749e-02,1.7251e-04,6.5636e-01,4.5499e-02,4.5499e-02
+conv3.weight,4,per-channel,3.1226e-05,2.8155e-02,1.5504e+01,2.2748e-02,3.1085e-05,2.1686e-01,3.6987e-03,4.5499e-02
+conv3.weight,2,per-tensor,1.0773e-03,9.7132e-01,1.2636e-01,1.5918e-01,8.4531e-03,9.9809e-01,3.1849e-01,3.1849e-01
+conv3.weight,2,per-channel,8.3385e-04,7.5185e-01,1.2387e+00,1.5904e-01,1.5231e-03,8.9948e-01,2.5891e-02,3.1849e-01

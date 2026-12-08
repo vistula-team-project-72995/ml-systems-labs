@@ -1,0 +1,3 @@
+# exported ONNX files and smoke-test output are reproducible (run_all.sh recreates them); binary files can trip GitHub secret scanning
+results/onnx/
+results/_smoke/

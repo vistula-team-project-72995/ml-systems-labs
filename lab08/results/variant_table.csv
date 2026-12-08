@@ -1,0 +1,8 @@
+variant,precision,backend,parameters,size_MB,test_accuracy,latency_b1_ms,speedup_b1,latency_b128_ms,ONNX_Runtime_fp32_latency_b1_ms
+baseline,fp32,-,"985,866",3.947,92.41%,0.3021,1.00x,43.033,0.3054
+pruned (structured 50%),fp32,-,"474,122",1.900,91.90%,0.1787,1.69x,17.638,0.114
+distilled student,fp32,-,"98,442",0.397,92.15%,0.16,1.89x,17.539,0.0883
+dynamic quantization (baseline),dynamic int8,qnnpack,"985,866",1.271,92.42%,0.5229,0.58x,45.593,-
+static quantization (baseline),static int8,qnnpack,"985,866",0.996,92.43%,0.5039,0.60x,28.181,-
+pruned + static quantization,static int8,qnnpack,"474,122",0.484,91.90%,0.2865,1.05x,8.84,-
+distilled + static quantization,static int8,qnnpack,"98,442",0.107,92.15%,0.2196,1.38x,7.74,-

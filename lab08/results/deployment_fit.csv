@@ -1,0 +1,13 @@
+variant,size_MB,latency_b1_ms,test_accuracy,Cloud,Edge,Mobile,TinyML,ideal_int8_payload_KB,peak_activation_KB_int8
+"baseline, fp32",3.947,0.302,92.41%,fits,fits,fits,size too large,-,-
+"baseline, dynamic int8",1.271,0.523,92.42%,fits,fits,fits,size too large,-,-
+"baseline, static int8",0.996,0.504,92.43%,fits,fits,fits,size too large,988.9,25.9
+"pruned (structured 50%), fp32",1.900,0.179,91.90%,fits,fits,fits,size too large,-,-
+"pruned (structured 50%), dynamic int8",0.551,0.298,91.92%,fits,fits,fits,size too large,-,-
+"pruned (structured 50%), static int8",0.484,0.286,91.90%,fits,fits,fits,size too large,476.8,13.3
+"distilled student, fp32",0.397,0.160,92.15%,fits,fits,fits,size too large,-,-
+"distilled student, dynamic int8",0.174,0.240,92.15%,fits,fits,fits,size too large,-,-
+"distilled student, static int8",0.107,0.220,92.15%,fits,fits,fits,size too large,99.2,13.3
+"baseline, ONNX Runtime fp32",3.945,0.305,92.41%,fits,fits,fits,size too large,-,-
+"pruned (structured 50%), ONNX Runtime fp32",1.898,0.114,91.90%,fits,fits,fits,size too large,-,-
+"distilled student, ONNX Runtime fp32",0.396,0.088,92.15%,fits,fits,fits,size too large,-,-

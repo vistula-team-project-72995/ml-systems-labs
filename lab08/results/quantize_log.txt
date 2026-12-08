@@ -1,0 +1,15 @@
+quantization backend: qnnpack (supported: ['qnnpack'])
+{'variant': 'baseline, fp32', 'test_acc': 0.9241, 'size_bytes': 3946949, 'latency_b1_ms': 0.3021, 'latency_b128_ms': 43.033, 'speedup_b1': 1.0}
+{'variant': 'baseline, dynamic int8', 'test_acc': 0.9242, 'size_bytes': 1271161, 'latency_b1_ms': 0.5229, 'latency_b128_ms': 45.593, 'speedup_b1': 0.58}
+{'variant': 'baseline, static int8', 'test_acc': 0.9243, 'size_bytes': 996321, 'latency_b1_ms': 0.5039, 'latency_b128_ms': 28.181, 'speedup_b1': 0.6}
+{'variant': 'pruned (structured 50%), fp32', 'test_acc': 0.919, 'size_bytes': 1899973, 'latency_b1_ms': 0.1787, 'latency_b128_ms': 17.638, 'speedup_b1': 1.69}
+{'variant': 'pruned (structured 50%), dynamic int8', 'test_acc': 0.9192, 'size_bytes': 551289, 'latency_b1_ms': 0.2976, 'latency_b128_ms': 18.862, 'speedup_b1': 1.02}
+{'variant': 'pruned (structured 50%), static int8', 'test_acc': 0.919, 'size_bytes': 484257, 'latency_b1_ms': 0.2865, 'latency_b128_ms': 8.84, 'speedup_b1': 1.05}
+{'variant': 'distilled student, fp32', 'test_acc': 0.9215, 'size_bytes': 397253, 'latency_b1_ms': 0.16, 'latency_b128_ms': 17.539, 'speedup_b1': 1.89}
+{'variant': 'distilled student, dynamic int8', 'test_acc': 0.9215, 'size_bytes': 173689, 'latency_b1_ms': 0.2401, 'latency_b128_ms': 17.838, 'speedup_b1': 1.26}
+{'variant': 'distilled student, static int8', 'test_acc': 0.9215, 'size_bytes': 106657, 'latency_b1_ms': 0.2196, 'latency_b128_ms': 7.74, 'speedup_b1': 1.38}
+{'variant': 'baseline, fp32 (re-measured at the end, control)', 'test_acc': 0.9241, 'size_bytes': 3946949, 'latency_b1_ms': 0.3187, 'latency_b128_ms': 46.741, 'speedup_b1': 0.95}
+{'calibration_set': '500 random training images (used above)', 'images': 500, 'input_scale': '0.01110', 'input_zero_point': 73, 'conv1_out_scale': '0.01745', 'conv3_out_scale': '0.01778', 'fc1_out_scale': '0.01307', 'test_acc': 0.9243}
+{'calibration_set': '500 images of ONE class (ankle boot)', 'images': 500, 'input_scale': '0.01110', 'input_zero_point': 73, 'conv1_out_scale': '0.01675', 'conv3_out_scale': '0.01892', 'fc1_out_scale': '0.01114', 'test_acc': 0.9248}
+{'calibration_set': '5 random training images', 'images': 5, 'input_scale': '0.01110', 'input_zero_point': 73, 'conv1_out_scale': '0.01621', 'conv3_out_scale': '0.01874', 'fc1_out_scale': '0.00958', 'test_acc': 0.9245}
+{'calibration_set': '500 images of Gaussian noise', 'images': 500, 'input_scale': '0.03085', 'input_zero_point': 127, 'conv1_out_scale': '0.01914', 'conv3_out_scale': '0.01948', 'fc1_out_scale': '0.00845', 'test_acc': 0.9236}

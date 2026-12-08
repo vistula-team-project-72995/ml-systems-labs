@@ -1,0 +1,5 @@
+calibration_set,images,input_scale,input_zero_point,conv1_out_scale,conv3_out_scale,fc1_out_scale,test_acc
+500 random training images (used above),500,0.01110,73,0.01745,0.01778,0.01307,0.9243
+500 images of ONE class (ankle boot),500,0.01110,73,0.01675,0.01892,0.01114,0.9248
+5 random training images,5,0.01110,73,0.01621,0.01874,0.00958,0.9245
+500 images of Gaussian noise,500,0.03085,127,0.01914,0.01948,0.00845,0.9236

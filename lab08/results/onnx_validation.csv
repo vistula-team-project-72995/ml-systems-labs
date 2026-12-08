@@ -1,0 +1,4 @@
+model,exporter,onnx_size_bytes,max_abs_logit_diff,batch1_diff,argmax_agreement,ort_test_acc,ort_latency_b1_ms,ort_latency_b128_ms,torch_latency_b1_ms,torch_latency_b128_ms,onnxruntime_version,onnx_version
+baseline,"TorchScript-based exporter (dynamo=False), opset 17",3945386,2.34e-05,6.68e-06,1.0,0.9241,0.3054,32.544,0.3019,29.779,1.32.0,1.23.2
+pruned (structured 50%),"TorchScript-based exporter (dynamo=False), opset 17",1898403,2.67e-05,3.81e-06,1.0,0.919,0.114,10.825,0.1751,14.887,1.32.0,1.23.2
+distilled student,"TorchScript-based exporter (dynamo=False), opset 17",395681,2.48e-05,3.34e-06,1.0,0.9215,0.0883,9.85,0.2136,15.588,1.32.0,1.23.2
