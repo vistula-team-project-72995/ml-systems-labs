@@ -1,0 +1,42 @@
+{
+  "model_name": "baseline.onnx",
+  "model_version": "flexcnn-baseline-onnx-v1",
+  "source_artifact": "lab08/results/onnx/baseline.onnx",
+  "size_bytes": 3945386,
+  "sha256": "049b2bd581dd39efcb4eb991a6e835d14fd2f3cebfdd73d68663c13455a80b79",
+  "opset": 17,
+  "parameters": 985866,
+  "input_name": "input",
+  "input_shape": [
+    "batch",
+    1,
+    28,
+    28
+  ],
+  "input_dtype": "float32",
+  "output_name": "logits",
+  "output_shape": [
+    "batch",
+    10
+  ],
+  "mean": 0.286,
+  "std": 0.353,
+  "exact_norm_min": -0.810198,
+  "exact_norm_max": 2.022663,
+  "lab8_test_acc_10k": 0.9241,
+  "verified_onnx_acc_10k": 0.9241,
+  "verified_onnx_acc_1k_fixture": 0.921,
+  "regression_threshold": 0.9041,
+  "classes": [
+    "T-shirt/top",
+    "Trouser",
+    "Pullover",
+    "Dress",
+    "Coat",
+    "Sandal",
+    "Shirt",
+    "Sneaker",
+    "Bag",
+    "Ankle boot"
+  ]
+}

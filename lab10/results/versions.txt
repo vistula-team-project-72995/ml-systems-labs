@@ -1,0 +1,14 @@
+python==3.11.8 (macOS-27.0.1-arm64-arm-64bit)
+fastapi==0.165.0
+uvicorn==0.55.0
+pydantic==2.14.4
+pytest==9.2.0
+httpx==0.29.0
+locust==2.49.0
+scipy==1.17.1
+numpy==2.4.6
+pandas==2.2.2
+torch==2.14.1
+torchvision==0.29.1
+onnx==1.23.2
+onnxruntime==1.32.0

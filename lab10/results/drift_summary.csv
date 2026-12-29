@@ -1,0 +1,3 @@
+window,n_requests,accuracy,avg_confidence,logged_latency_p50_ms,mean_ks_stat,mean_ks_pvalue,mean_psi,std_ks_pvalue,std_psi,alert,alert_reasons
+normal_test,300,0.9333,0.9389,0.4364,0.068,1.712e-01,0.0297,9.691e-01,0.0289,False,none
+shifted_brightness_plus40,300,0.8133,0.7846,0.435,0.4927,1.666e-58,4.1731,2.395e-05,1.2369,True,KS p=1.666e-58 < 0.01; PSI=4.1731 > 0.2; KS p=2.395e-05 < 0.01; PSI=1.2369 > 0.2

@@ -1,0 +1,33 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.8, pytest-9.2.0, pluggy-1.7.0 -- /opt/anaconda3/envs/mlsys/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/hopemiyagi/ml-systems-labs
+plugins: locust-2.49.0, anyio-4.16.0
+collecting ... collected 18 items
+
+lab10/tests/test_api.py::test_health_and_single_load PASSED              [  5%]
+lab10/tests/test_api.py::test_predict_schema_and_logging PASSED          [ 11%]
+lab10/tests/test_api.py::test_predict_bad_inputs_return_400 PASSED       [ 16%]
+lab10/tests/test_preprocessing.py::test_normalize_uint8_bounds_and_shape PASSED [ 22%]
+lab10/tests/test_preprocessing.py::test_validate_normalized_image_valid PASSED [ 27%]
+lab10/tests/test_preprocessing.py::test_validate_normalized_image_rejects_bad_inputs[not-a-list-nested list] PASSED [ 33%]
+lab10/tests/test_preprocessing.py::test_validate_normalized_image_rejects_bad_inputs[bad_img1-28 rows] PASSED [ 38%]
+lab10/tests/test_preprocessing.py::test_validate_normalized_image_rejects_bad_inputs[bad_img2-28 values] PASSED [ 44%]
+lab10/tests/test_preprocessing.py::test_validate_normalized_image_rejects_bad_inputs[bad_img3-row 5] PASSED [ 50%]
+lab10/tests/test_preprocessing.py::test_validate_normalized_image_rejects_bad_inputs[bad_img4-NaN or Inf] PASSED [ 55%]
+lab10/tests/test_preprocessing.py::test_validate_normalized_image_rejects_bad_inputs[bad_img5-NaN or Inf] PASSED [ 61%]
+lab10/tests/test_preprocessing.py::test_validate_normalized_image_rejects_bad_inputs[bad_img6-out of normalized range] PASSED [ 66%]
+lab10/tests/test_preprocessing.py::test_validate_normalized_image_rejects_bad_inputs[bad_img7-out of normalized range] PASSED [ 72%]
+lab10/tests/test_preprocessing.py::test_validate_normalized_image_rejects_bad_inputs[bad_img8-finite number] PASSED [ 77%]
+lab10/tests/test_preprocessing.py::test_validate_normalized_image_rejects_bad_inputs[bad_img9-finite number] PASSED [ 83%]
+lab10/tests/test_preprocessing.py::test_softmax_stability_and_sum PASSED [ 88%]
+lab10/tests/test_preprocessing.py::test_input_sha256_deterministic_and_sensitive PASSED [ 94%]
+lab10/tests/test_regression.py::test_regression_accuracy_fixed_1000 PASSED [100%]
+
+=============================== warnings summary ===============================
+../../../opt/anaconda3/envs/mlsys/lib/python3.11/site-packages/fastapi/testclient.py:1
+  /opt/anaconda3/envs/mlsys/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 18 passed, 1 warning in 1.02s =========================
