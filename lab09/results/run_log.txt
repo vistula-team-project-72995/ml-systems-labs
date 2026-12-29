@@ -1,0 +1,378 @@
+[Task 2] Single-sample latency + cold-start...
+[Task 3] Throughput vs. batch size...
+[Task 4] CPU thread scaling...
+[Task 5] Roofline-style microbenchmarks...
+[Task 6] CodeCarbon energy & carbon estimation...
+[Task 7] Interleaved PyTorch vs. ONNX Runtime comparison...
+
+================ LAB 9 SUMMARY ================
+META: {"timestamp_utc": "2026-12-29T20:10:06Z", "cpu_brand": "Apple M1 Pro", "physical_cpus": 8, "logical_cpus": 8, "p_cores": "6", "e_cores": "2", "power_state": "Now drawing from 'AC Power'", "os": "macOS-27.0.1-arm64-arm-64bit", "python": "3.11.8", "torch": "2.14.1", "onnxruntime": "1.32.0", "numpy": "2.4.6", "pandas": "2.2.2", "matplotlib": "3.8.4", "onnx_bytes": 3945386, "seed": 42, "warmup": 10, "reps": 100, "thread_counts_tested": [1, 2, 4, 8]}
+TRAIN_SOURCE: lab07.common.load_fashion()[Xtr,ytr] shape: (55000, 1, 28, 28) TEST_SHAPE: (10000, 1, 28, 28)
+MODEL_SPEC: {'c1': 32, 'c2': 64, 'c3': 128, 'hidden': 768, 'dropout': 0.3}
+
+--- TASK 2: B=1 LATENCY (PyTorch, 1t) ---
+{"n": 100, "mean_ms": 0.40062785, "std_ms": 0.10412393700277121, "min_ms": 0.310125, "p25_ms": 0.3337085, "p50_ms": 0.36643749999999997, "p75_ms": 0.42348975, "iqr_ms": 0.08978124999999998, "p95_ms": 0.5780833499999998, "p99_ms": 0.7318020000000012, "max_ms": 0.955542, "cv": 0.25990189399656366, "throughput_sps": 2728.9783387344364, "threads": 1}
+
+--- TASK 2: COLD START (median across 5 fresh procs) ---
+              import_ms  load_ms  first_call_ms  second_call_ms  warm_p50_ms  cold_to_warm_ratio
+runtime                                                                                         
+ONNX Runtime     0.0010   5.4393         0.5421          0.3305       0.3045              1.7657
+PyTorch          0.0458   6.2714         0.6770          0.3451       0.3095              2.1819
+
+--- TASK 3: BATCH SCALING ---
+     runtime  batch_size  p50_ms  p95_ms  throughput_sps  per_sample_p50_ms
+     PyTorch           1  0.3071  0.3318       3256.6607             0.3071
+ONNX Runtime           1  0.3051  0.3588       3277.3454             0.3051
+     PyTorch           2  0.9342  1.1727       2140.8990             0.4671
+ONNX Runtime           2  0.5494  0.6476       3640.5006             0.2747
+     PyTorch           4  1.4579  1.6968       2743.6799             0.3645
+ONNX Runtime           4  1.0212  1.0577       3917.0065             0.2553
+     PyTorch           8  2.5396  2.5959       3150.0714             0.3175
+ONNX Runtime           8  2.0351  2.0511       3930.9219             0.2544
+     PyTorch          16  6.8195  7.1684       2346.2131             0.4262
+ONNX Runtime          16  4.1382  4.6288       3866.3686             0.2586
+     PyTorch          32 11.6853 12.6413       2738.4755             0.3652
+ONNX Runtime          32  8.3306  8.8581       3841.2579             0.2603
+     PyTorch          64 23.5483 24.8487       2717.8216             0.3679
+ONNX Runtime          64 16.2970 17.0901       3927.1030             0.2546
+     PyTorch         128 45.5167 47.8539       2812.1567             0.3556
+ONNX Runtime         128 33.1391 33.9888       3862.5015             0.2589
+
+--- TASK 4: THREAD SCALING ---
+     runtime  batch_size  threads  p50_ms  throughput_sps  speedup_vs_1t
+     PyTorch           1        1  0.3085       3241.7118         1.0000
+ONNX Runtime           1        1  0.3038       3291.2817         1.0000
+     PyTorch         128        1 44.8005       2857.1136         1.0000
+ONNX Runtime         128        1 33.0160       3876.9033         1.0000
+     PyTorch           1        2  0.4092       2443.8704         0.7539
+ONNX Runtime           1        2  0.2031       4924.5922         1.4963
+     PyTorch         128        2 25.3655       5046.2284         1.7662
+ONNX Runtime         128        2 20.1142       6363.6674         1.6414
+     PyTorch           1        4  0.3816       2620.7992         0.8085
+ONNX Runtime           1        4  0.1468       6810.4349         2.0692
+     PyTorch         128        4 17.1076       7482.0438         2.6187
+ONNX Runtime         128        4 12.7825      10013.6581         2.5829
+     PyTorch           1        8  0.4696       2129.5467         0.6569
+ONNX Runtime           1        8  0.1488       6718.9174         2.0414
+     PyTorch         128        8 16.5190       7748.6728         2.7121
+ONNX Runtime         128        8 13.1281       9750.0751         2.5149
+
+--- TASK 5: ROOFLINE ---
+                        workload  median_ms  ai_flop_per_byte  achieved_gflops  achieved_gbps class_vs_neon_6p class_vs_amx_ref
+       Matmul 128x128 (FP32, 8t)     0.0050           21.3333         834.3387        39.1096    Compute-bound    Compute-bound
+       Matmul 256x256 (FP32, 8t)     0.0283           42.6667        1187.4165        27.8301    Compute-bound    Compute-bound
+       Matmul 512x512 (FP32, 8t)     0.1373           85.3333        1954.6247        22.9058    Compute-bound    Compute-bound
+     Matmul 1024x1024 (FP32, 8t)     1.2168          170.6667        1764.8138        10.3407    Compute-bound    Compute-bound
+     Matmul 2048x2048 (FP32, 8t)     9.8927          341.3333        1736.6158         5.0877    Compute-bound    Compute-bound
+     Elem-add 16M (DRAM, 192 MB)     1.4823            0.0833          10.7941       129.5291     Memory-bound     Memory-bound
+Elem-add 1M (Cache-scale, 12 MB)     0.0893            0.0833          11.2019       134.4229     Memory-bound     Memory-bound
+      FlexCNN B=1 (8t, LB bytes)     0.4882            4.0011          34.1803         8.5427    Compute-bound     Memory-bound
+    FlexCNN B=128 (8t, LB bytes)    30.7573           64.6826          69.4453         1.0736    Compute-bound    Compute-bound
+
+--- TASK 6: CODECARBON ---
+                   run  samples_total  passes  duration_s  energy_kwh_total  cpu_energy_kwh  ram_energy_kwh  cpu_power_w  ram_power_w  emissions_g_co2e_total  energy_wh_per_1k_samples  gco2e_per_1k_samples  energy_wh_per_10k_pass  gco2e_per_10k_pass  single_pass_wall_s
+          train_1epoch          55000       1   38.987001          0.000138        0.000106        0.000032     9.737379          3.0                0.081177                  0.002508              0.001476                0.025076            0.014759                 NaN
+inference_5x10k_window          50000       5   12.607206          0.000051        0.000041        0.000010    11.309106          3.0                0.030027                  0.001020              0.000601                0.010203            0.006005            2.413555
+
+--- TASK 6: CODECARBON BACKEND LOG EXCERPTS ---
+2026-12-29 21:11:12,377 WARNING Multiple instances of codecarbon are allowed to run at the same time.
+2026-12-29 21:11:12,483 INFO Emissions data (if any) will be saved to file /Users/hopemiyagi/ml-systems-labs/lab09/results/codecarbon_emissions.csv
+2026-12-29 21:11:12,495 WARNING Error while trying to count physical CPUs: [Errno 2] No such file or directory: 'lscpu'. Defaulting to 1.
+2026-12-29 21:11:12,497 INFO [setup] RAM Tracking...
+2026-12-29 21:11:12,497 INFO [setup] CPU Tracking...
+2026-12-29 21:11:12,579 WARNING No CPU tracking mode found. Falling back on CPU load mode.
+                RAM Tracking Method: RAM power estimation model
+                CPU Tracking Method: cpu_load
+2026-12-29 21:11:12,580 INFO   CodeCarbon version: 3.3.3
+2026-12-29 21:11:12,580 INFO   Available RAM : 16.000 GB
+2026-12-29 21:11:12,580 INFO   CPU count: 8 thread(s) in 1 physical CPU(s)
+2026-12-29 21:11:12,580 INFO   CPU model: Apple M1 Pro
+2026-12-29 21:11:12,580 INFO   GPU model: 
+2026-12-29 21:11:12,580 INFO Energy consumed for RAM : 0.000000 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:12,581 INFO Delta energy consumed for CPU with cpu_load : 0.000000 kWh, power : 8.5 W
+2026-12-29 21:11:12,581 INFO Energy consumed for All CPU : 0.000000 kWh
+2026-12-29 21:11:13,586 INFO Energy consumed for RAM : 0.000001 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:13,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.429060491499058 W
+2026-12-29 21:11:13,586 INFO Energy consumed for All CPU : 0.000003 kWh
+2026-12-29 21:11:14,585 INFO Energy consumed for RAM : 0.000002 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:14,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 11.835180474804336 W
+2026-12-29 21:11:14,586 INFO Energy consumed for All CPU : 0.000006 kWh
+2026-12-29 21:11:15,585 INFO Energy consumed for RAM : 0.000003 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:15,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.410318687130166 W
+2026-12-29 21:11:15,586 INFO Energy consumed for All CPU : 0.000009 kWh
+2026-12-29 21:11:16,585 INFO Energy consumed for RAM : 0.000003 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:16,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 10.677563106321765 W
+2026-12-29 21:11:16,586 INFO Energy consumed for All CPU : 0.000011 kWh
+2026-12-29 21:11:17,585 INFO Energy consumed for RAM : 0.000004 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:17,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 12.146635099780559 W
+2026-12-29 21:11:17,586 INFO Energy consumed for All CPU : 0.000015 kWh
+2026-12-29 21:11:18,585 INFO Energy consumed for RAM : 0.000005 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:18,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.369999426972736 W
+2026-12-29 21:11:18,586 INFO Energy consumed for All CPU : 0.000017 kWh
+2026-12-29 21:11:19,585 INFO Energy consumed for RAM : 0.000006 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:19,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.425711784861312 W
+2026-12-29 21:11:19,586 INFO Energy consumed for All CPU : 0.000020 kWh
+2026-12-29 21:11:20,585 INFO Energy consumed for RAM : 0.000007 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:20,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.323556484799285 W
+2026-12-29 21:11:20,586 INFO Energy consumed for All CPU : 0.000023 kWh
+2026-12-29 21:11:21,585 INFO Energy consumed for RAM : 0.000008 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:21,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.521532244805343 W
+2026-12-29 21:11:21,586 INFO Energy consumed for All CPU : 0.000025 kWh
+2026-12-29 21:11:22,585 INFO Energy consumed for RAM : 0.000008 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:22,586 INFO Delta energy consumed for CPU with cpu_load : 0.000002 kWh, power : 8.508947894860574 W
+2026-12-29 21:11:22,586 INFO Energy consumed for All CPU : 0.000028 kWh
+2026-12-29 21:11:23,582 INFO Energy consumed for RAM : 0.000009 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:23,583 INFO Delta energy consumed for CPU with cpu_load : 0.000004 kWh, power : 13.42342164655392 W
+2026-12-29 21:11:23,583 INFO Energy consumed for All CPU : 0.000031 kWh
+2026-12-29 21:11:24,585 INFO Energy consumed for RAM : 0.000010 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:24,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 10.745226349962698 W
+2026-12-29 21:11:24,586 INFO Energy consumed for All CPU : 0.000034 kWh
+2026-12-29 21:11:25,585 INFO Energy consumed for RAM : 0.000011 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:25,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.736879521310415 W
+2026-12-29 21:11:25,586 INFO Energy consumed for All CPU : 0.000037 kWh
+2026-12-29 21:11:26,585 INFO Energy consumed for RAM : 0.000012 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:26,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.571605252987792 W
+2026-12-29 21:11:26,586 INFO Energy consumed for All CPU : 0.000040 kWh
+2026-12-29 21:11:27,585 INFO Energy consumed for RAM : 0.000012 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:27,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.493618335689444 W
+2026-12-29 21:11:27,586 INFO Energy consumed for All CPU : 0.000042 kWh
+2026-12-29 21:11:28,585 INFO Energy consumed for RAM : 0.000013 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:28,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.460606668454838 W
+2026-12-29 21:11:28,586 INFO Energy consumed for All CPU : 0.000045 kWh
+2026-12-29 21:11:29,585 INFO Energy consumed for RAM : 0.000014 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:29,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.450818164536518 W
+2026-12-29 21:11:29,586 INFO Energy consumed for All CPU : 0.000048 kWh
+2026-12-29 21:11:30,585 INFO Energy consumed for RAM : 0.000015 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:30,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.601334282428299 W
+2026-12-29 21:11:30,586 INFO Energy consumed for All CPU : 0.000050 kWh
+2026-12-29 21:11:31,585 INFO Energy consumed for RAM : 0.000016 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:31,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.463077339364345 W
+2026-12-29 21:11:31,586 INFO Energy consumed for All CPU : 0.000053 kWh
+2026-12-29 21:11:32,585 INFO Energy consumed for RAM : 0.000017 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:32,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 10.84331210409067 W
+2026-12-29 21:11:32,586 INFO Energy consumed for All CPU : 0.000056 kWh
+2026-12-29 21:11:33,585 INFO Energy consumed for RAM : 0.000017 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:33,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 11.576952171644473 W
+2026-12-29 21:11:33,586 INFO Energy consumed for All CPU : 0.000059 kWh
+2026-12-29 21:11:34,585 INFO Energy consumed for RAM : 0.000018 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:34,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.342662181926919 W
+2026-12-29 21:11:34,586 INFO Energy consumed for All CPU : 0.000062 kWh
+2026-12-29 21:11:35,585 INFO Energy consumed for RAM : 0.000019 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:35,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.442451828859063 W
+2026-12-29 21:11:35,586 INFO Energy consumed for All CPU : 0.000064 kWh
+2026-12-29 21:11:36,585 INFO Energy consumed for RAM : 0.000020 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:36,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.334654938484992 W
+2026-12-29 21:11:36,586 INFO Energy consumed for All CPU : 0.000067 kWh
+2026-12-29 21:11:37,585 INFO Energy consumed for RAM : 0.000021 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:37,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.27505306721121 W
+2026-12-29 21:11:37,586 INFO Energy consumed for All CPU : 0.000070 kWh
+2026-12-29 21:11:38,585 INFO Energy consumed for RAM : 0.000022 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:38,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.400031996808485 W
+2026-12-29 21:11:38,586 INFO Energy consumed for All CPU : 0.000072 kWh
+2026-12-29 21:11:39,585 INFO Energy consumed for RAM : 0.000022 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:39,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.336231003222071 W
+2026-12-29 21:11:39,586 INFO Energy consumed for All CPU : 0.000075 kWh
+2026-12-29 21:11:40,585 INFO Energy consumed for RAM : 0.000023 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:40,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.3156403467051 W
+2026-12-29 21:11:40,586 INFO Energy consumed for All CPU : 0.000077 kWh
+2026-12-29 21:11:41,585 INFO Energy consumed for RAM : 0.000024 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:41,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.301571081665678 W
+2026-12-29 21:11:41,586 INFO Energy consumed for All CPU : 0.000080 kWh
+2026-12-29 21:11:42,585 INFO Energy consumed for RAM : 0.000025 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:42,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.344228638770264 W
+2026-12-29 21:11:42,586 INFO Energy consumed for All CPU : 0.000083 kWh
+2026-12-29 21:11:43,585 INFO Energy consumed for RAM : 0.000026 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:43,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.312533220800967 W
+2026-12-29 21:11:43,586 INFO Energy consumed for All CPU : 0.000085 kWh
+2026-12-29 21:11:44,585 INFO Energy consumed for RAM : 0.000027 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:44,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.266187447749205 W
+2026-12-29 21:11:44,586 INFO Energy consumed for All CPU : 0.000088 kWh
+2026-12-29 21:11:45,585 INFO Energy consumed for RAM : 0.000027 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:45,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.263249904815515 W
+2026-12-29 21:11:45,586 INFO Energy consumed for All CPU : 0.000090 kWh
+2026-12-29 21:11:46,585 INFO Energy consumed for RAM : 0.000028 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:46,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.341044143401577 W
+2026-12-29 21:11:46,586 INFO Energy consumed for All CPU : 0.000093 kWh
+2026-12-29 21:11:47,585 INFO Energy consumed for RAM : 0.000029 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:47,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.538021965499041 W
+2026-12-29 21:11:47,586 INFO Energy consumed for All CPU : 0.000096 kWh
+2026-12-29 21:11:48,585 INFO Energy consumed for RAM : 0.000030 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:48,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.25267740996717 W
+2026-12-29 21:11:48,586 INFO Energy consumed for All CPU : 0.000098 kWh
+2026-12-29 21:11:49,585 INFO Energy consumed for RAM : 0.000031 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:49,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.287674435773376 W
+2026-12-29 21:11:49,586 INFO Energy consumed for All CPU : 0.000101 kWh
+2026-12-29 21:11:50,585 INFO Energy consumed for RAM : 0.000032 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:50,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.295453327841342 W
+2026-12-29 21:11:50,586 INFO Energy consumed for All CPU : 0.000103 kWh
+2026-12-29 21:11:51,468 INFO Energy consumed for RAM : 0.000032 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:51,468 INFO Delta energy consumed for CPU with cpu_load : 0.000002 kWh, power : 9.330427237683127 W
+2026-12-29 21:11:51,468 INFO Energy consumed for All CPU : 0.000106 kWh
+2026-12-29 21:11:53,884 WARNING Multiple instances of codecarbon are allowed to run at the same time.
+2026-12-29 21:11:53,885 INFO Emissions data (if any) will be saved to file /Users/hopemiyagi/ml-systems-labs/lab09/results/codecarbon_emissions.csv
+2026-12-29 21:11:53,902 WARNING Error while trying to count physical CPUs: [Errno 2] No such file or directory: 'lscpu'. Defaulting to 1.
+2026-12-29 21:11:53,903 INFO   CodeCarbon version: 3.3.3
+2026-12-29 21:11:53,903 INFO   Available RAM : 16.000 GB
+2026-12-29 21:11:53,903 INFO   CPU count: 8 thread(s) in 1 physical CPU(s)
+2026-12-29 21:11:53,903 INFO   CPU model: Apple M1 Pro
+2026-12-29 21:11:53,903 INFO   GPU model: 
+2026-12-29 21:11:53,904 INFO Energy consumed for RAM : 0.000000 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:53,904 INFO Delta energy consumed for CPU with cpu_load : 0.000000 kWh, power : 8.5 W
+2026-12-29 21:11:53,904 INFO Energy consumed for All CPU : 0.000000 kWh
+2026-12-29 21:11:54,909 INFO Energy consumed for RAM : 0.000001 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:54,909 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.85966740230213 W
+2026-12-29 21:11:54,909 INFO Energy consumed for All CPU : 0.000003 kWh
+2026-12-29 21:11:55,909 INFO Energy consumed for RAM : 0.000002 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:55,909 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.50866050943082 W
+2026-12-29 21:11:55,909 INFO Energy consumed for All CPU : 0.000005 kWh
+2026-12-29 21:11:56,909 INFO Energy consumed for RAM : 0.000003 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:56,909 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.495537046937233 W
+2026-12-29 21:11:56,909 INFO Energy consumed for All CPU : 0.000008 kWh
+2026-12-29 21:11:57,909 INFO Energy consumed for RAM : 0.000003 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:57,909 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.646540289122164 W
+2026-12-29 21:11:57,909 INFO Energy consumed for All CPU : 0.000011 kWh
+2026-12-29 21:11:58,909 INFO Energy consumed for RAM : 0.000004 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:58,909 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.464994867650118 W
+2026-12-29 21:11:58,909 INFO Energy consumed for All CPU : 0.000013 kWh
+2026-12-29 21:11:59,909 INFO Energy consumed for RAM : 0.000005 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:59,909 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.488059209056768 W
+2026-12-29 21:11:59,909 INFO Energy consumed for All CPU : 0.000016 kWh
+2026-12-29 21:12:00,909 INFO Energy consumed for RAM : 0.000006 kWh. RAM Power : 3.0 W
+2026-12-29 21:12:00,909 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 10.175602159625779 W
+2026-12-29 21:12:00,909 INFO Energy consumed for All CPU : 0.000019 kWh
+2026-12-29 21:12:01,909 INFO Energy consumed for RAM : 0.000007 kWh. RAM Power : 3.0 W
+2026-12-29 21:12:01,909 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 10.3619457882902 W
+2026-12-29 21:12:01,909 INFO Energy consumed for All CPU : 0.000022 kWh
+2026-12-29 21:12:02,909 INFO Energy consumed for RAM : 0.000008 kWh. RAM Power : 3.0 W
+2026-12-29 21:12:02,909 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.52781431102914 W
+2026-12-29 21:12:02,909 INFO Energy consumed for All CPU : 0.000024 kWh
+2026-12-29 21:12:03,909 INFO Energy consumed for RAM : 0.000008 kWh. RAM Power : 3.0 W
+2026-12-29 21:12:03,909 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.516264936714744 W
+2026-12-29 21:12:03,909 INFO Energy consumed for All CPU : 0.000027 kWh
+2026-12-29 21:12:04,909 INFO Energy consumed for RAM : 0.000009 kWh. RAM Power : 3.0 W
+2026-12-29 21:12:04,909 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.48801865294205 W
+2026-12-29 21:12:04,909 INFO Energy consumed for All CPU : 0.000030 kWh
+2026-12-29 21:12:05,909 INFO Energy consumed for RAM : 0.000010 kWh. RAM Power : 3.0 W
+2026-12-29 21:12:05,909 INFO Delta energy consumed for CPU with cpu_load : 0.000009 kWh, power : 33.85017296311854 W
+2026-12-29 21:12:05,909 INFO Energy consumed for All CPU : 0.000039 kWh
+2026-12-29 21:12:06,490 INFO Energy consumed for RAM : 0.000010 kWh. RAM Power : 3.0 W
+2026-12-29 21:12:06,490 INFO Delta energy consumed for CPU with cpu_load : 0.000002 kWh, power : 9.444212607687296 W
+2026-12-29 21:12:06,490 INFO Energy consumed for All CPU : 0.000041 kWh
+
+--- TASK 7: PYTORCH vs ONNX RUNTIME ---
+{
+  "protocol": {
+    "threads": 1,
+    "warmup": 10,
+    "reps_per_round": 100,
+    "rounds": 10,
+    "seed": 42
+  },
+  "parity": {
+    "max_abs_diff_2k": 2.3365020751953125e-05,
+    "max_abs_diff_b1": 6.67572021484375e-06,
+    "passed_1e_4": true
+  },
+  "batches": {
+    "B1": {
+      "pt_pooled": {
+        "n": 1000,
+        "mean_ms": 0.340105547,
+        "std_ms": 0.04012866204274859,
+        "min_ms": 0.305833,
+        "p25_ms": 0.31796875,
+        "p50_ms": 0.338958,
+        "p75_ms": 0.3475105,
+        "iqr_ms": 0.029541749999999978,
+        "p95_ms": 0.3897993999999999,
+        "p99_ms": 0.44901,
+        "max_ms": 1.01975,
+        "cv": 0.11798884904029099
+      },
+      "ort_pooled": {
+        "n": 1000,
+        "mean_ms": 0.309021649,
+        "std_ms": 0.007268824570068356,
+        "min_ms": 0.30325,
+        "p25_ms": 0.304125,
+        "p50_ms": 0.308354,
+        "p75_ms": 0.312167,
+        "iqr_ms": 0.008041999999999994,
+        "p95_ms": 0.3184125,
+        "p99_ms": 0.32584175,
+        "max_ms": 0.418167,
+        "cv": 0.02352205611998516
+      },
+      "median_diff_pt_minus_ort_ms": 0.03448925000000003,
+      "paired_diff_95ci_ms": [
+        0.007937499999999986,
+        0.03681249999999997
+      ],
+      "median_speedup_pt_over_ort": 1.1108013779272152,
+      "speedup_95ci": [
+        1.0261280744720072,
+        1.1188209573482748
+      ],
+      "round_diff_std_ms": 0.019119970283348,
+      "within_run_max_iqr_ms": 0.029541749999999978,
+      "within_run_pooled_std_ms": 0.028837001646942778,
+      "cliffs_delta_pt_vs_ort": 0.767026,
+      "exceeds_within_run_iqr": true,
+      "exceeds_within_run_std": true,
+      "paired_95ci_excludes_zero": true
+    },
+    "B128": {
+      "pt_pooled": {
+        "n": 1000,
+        "mean_ms": 45.53851598000001,
+        "std_ms": 0.8055153446692616,
+        "min_ms": 44.088542,
+        "p25_ms": 44.694833,
+        "p50_ms": 45.9711875,
+        "p75_ms": 46.13093775,
+        "iqr_ms": 1.4361047499999984,
+        "p95_ms": 46.343741650000005,
+        "p99_ms": 47.57536258,
+        "max_ms": 48.581458,
+        "cv": 0.017688660408324123
+      },
+      "ort_pooled": {
+        "n": 1000,
+        "mean_ms": 33.006645494999994,
+        "std_ms": 0.1724353656527332,
+        "min_ms": 32.379458,
+        "p25_ms": 33.01103075,
+        "p50_ms": 33.0345835,
+        "p75_ms": 33.0562185,
+        "iqr_ms": 0.04518774999999664,
+        "p95_ms": 33.095914549999996,
+        "p99_ms": 33.338535,
+        "max_ms": 35.129792,
+        "cv": 0.005224262055920059
+      },
+      "median_diff_pt_minus_ort_ms": 12.888302749999998,
+      "paired_diff_95ci_ms": [
+        11.655583500000006,
+        13.066791499999994
+      ],
+      "median_speedup_pt_over_ort": 1.3900913418882181,
+      "speedup_95ci": [
+        1.3529078590840886,
+        1.3955575786652445
+      ],
+      "round_diff_std_ms": 0.6923437371452591,
+      "within_run_max_iqr_ms": 1.4361047499999984,
+      "within_run_pooled_std_ms": 0.5824898822406408,
+      "cliffs_delta_pt_vs_ort": 1.0,
+      "exceeds_within_run_iqr": true,
+      "exceeds_within_run_std": true,
+      "paired_95ci_excludes_zero": true
+    }
+  }
+}
+
+--- BLAS / TORCH CONFIG KEY LINES ---
+- OpenMP 202011
+- LAPACK is enabled (usually provided by MKL)
+- Build settings: BLAS_INFO=accelerate, BUILD_TYPE=Release, COMMIT_SHA=5c4886908584029761b579af026dcfb627c84070, CUDA_FLAGS= -DLIBCUDACXX_ENABLE_SIMPLIFIED_COMP
+================ END SUMMARY ================

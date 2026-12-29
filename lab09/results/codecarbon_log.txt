@@ -1,0 +1,258 @@
+2026-12-29 21:11:12,377 INFO offline tracker init
+2026-12-29 21:11:12,377 WARNING Multiple instances of codecarbon are allowed to run at the same time.
+2026-12-29 21:11:12,483 INFO Emissions data (if any) will be saved to file /Users/hopemiyagi/ml-systems-labs/lab09/results/codecarbon_emissions.csv
+2026-12-29 21:11:12,495 WARNING Error while trying to count physical CPUs: [Errno 2] No such file or directory: 'lscpu'. Defaulting to 1.
+2026-12-29 21:11:12,497 INFO [setup] RAM Tracking...
+2026-12-29 21:11:12,497 INFO [setup] CPU Tracking...
+2026-12-29 21:11:12,498 INFO [setup] GPU Tracking...
+2026-12-29 21:11:12,498 INFO No GPU found.
+2026-12-29 21:11:12,579 WARNING No CPU tracking mode found. Falling back on CPU load mode.
+2026-12-29 21:11:12,580 INFO The below tracking methods have been set up:
+                RAM Tracking Method: RAM power estimation model
+                CPU Tracking Method: cpu_load
+                GPU Tracking Method: Unspecified
+            
+2026-12-29 21:11:12,580 INFO >>> Tracker's metadata:
+2026-12-29 21:11:12,580 INFO   Platform system: macOS-27.0.1-arm64-arm-64bit
+2026-12-29 21:11:12,580 INFO   Python version: 3.11.8
+2026-12-29 21:11:12,580 INFO   CodeCarbon version: 3.3.3
+2026-12-29 21:11:12,580 INFO   Available RAM : 16.000 GB
+2026-12-29 21:11:12,580 INFO   CPU count: 8 thread(s) in 1 physical CPU(s)
+2026-12-29 21:11:12,580 INFO   CPU model: Apple M1 Pro
+2026-12-29 21:11:12,580 INFO   GPU count: 0
+2026-12-29 21:11:12,580 INFO   GPU model: 
+2026-12-29 21:11:12,580 INFO Energy consumed for RAM : 0.000000 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:12,581 INFO Delta energy consumed for CPU with cpu_load : 0.000000 kWh, power : 8.5 W
+2026-12-29 21:11:12,581 INFO Energy consumed for All CPU : 0.000000 kWh
+2026-12-29 21:11:12,581 INFO 0.000000 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:13,586 INFO Energy consumed for RAM : 0.000001 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:13,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.429060491499058 W
+2026-12-29 21:11:13,586 INFO Energy consumed for All CPU : 0.000003 kWh
+2026-12-29 21:11:13,586 INFO 0.000003 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:14,585 INFO Energy consumed for RAM : 0.000002 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:14,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 11.835180474804336 W
+2026-12-29 21:11:14,586 INFO Energy consumed for All CPU : 0.000006 kWh
+2026-12-29 21:11:14,586 INFO 0.000008 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:15,585 INFO Energy consumed for RAM : 0.000003 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:15,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.410318687130166 W
+2026-12-29 21:11:15,586 INFO Energy consumed for All CPU : 0.000009 kWh
+2026-12-29 21:11:15,586 INFO 0.000011 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:16,585 INFO Energy consumed for RAM : 0.000003 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:16,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 10.677563106321765 W
+2026-12-29 21:11:16,586 INFO Energy consumed for All CPU : 0.000011 kWh
+2026-12-29 21:11:16,586 INFO 0.000015 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:17,585 INFO Energy consumed for RAM : 0.000004 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:17,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 12.146635099780559 W
+2026-12-29 21:11:17,586 INFO Energy consumed for All CPU : 0.000015 kWh
+2026-12-29 21:11:17,586 INFO 0.000019 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:18,585 INFO Energy consumed for RAM : 0.000005 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:18,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.369999426972736 W
+2026-12-29 21:11:18,586 INFO Energy consumed for All CPU : 0.000017 kWh
+2026-12-29 21:11:18,586 INFO 0.000022 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:19,585 INFO Energy consumed for RAM : 0.000006 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:19,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.425711784861312 W
+2026-12-29 21:11:19,586 INFO Energy consumed for All CPU : 0.000020 kWh
+2026-12-29 21:11:19,586 INFO 0.000026 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:19,599 INFO 0.002174 g.CO2eq/s mean an estimation of 68.57250490684238 kg.CO2eq/year
+2026-12-29 21:11:20,585 INFO Energy consumed for RAM : 0.000007 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:20,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.323556484799285 W
+2026-12-29 21:11:20,586 INFO Energy consumed for All CPU : 0.000023 kWh
+2026-12-29 21:11:20,586 INFO 0.000029 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:21,585 INFO Energy consumed for RAM : 0.000008 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:21,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.521532244805343 W
+2026-12-29 21:11:21,586 INFO Energy consumed for All CPU : 0.000025 kWh
+2026-12-29 21:11:21,586 INFO 0.000033 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:22,585 INFO Energy consumed for RAM : 0.000008 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:22,586 INFO Delta energy consumed for CPU with cpu_load : 0.000002 kWh, power : 8.508947894860574 W
+2026-12-29 21:11:22,586 INFO Energy consumed for All CPU : 0.000028 kWh
+2026-12-29 21:11:22,586 INFO 0.000036 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:23,582 INFO Energy consumed for RAM : 0.000009 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:23,583 INFO Delta energy consumed for CPU with cpu_load : 0.000004 kWh, power : 13.42342164655392 W
+2026-12-29 21:11:23,583 INFO Energy consumed for All CPU : 0.000031 kWh
+2026-12-29 21:11:23,583 INFO 0.000041 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:24,585 INFO Energy consumed for RAM : 0.000010 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:24,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 10.745226349962698 W
+2026-12-29 21:11:24,586 INFO Energy consumed for All CPU : 0.000034 kWh
+2026-12-29 21:11:24,586 INFO 0.000044 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:25,585 INFO Energy consumed for RAM : 0.000011 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:25,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.736879521310415 W
+2026-12-29 21:11:25,586 INFO Energy consumed for All CPU : 0.000037 kWh
+2026-12-29 21:11:25,586 INFO 0.000048 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:26,585 INFO Energy consumed for RAM : 0.000012 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:26,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.571605252987792 W
+2026-12-29 21:11:26,586 INFO Energy consumed for All CPU : 0.000040 kWh
+2026-12-29 21:11:26,586 INFO 0.000051 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:27,585 INFO Energy consumed for RAM : 0.000012 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:27,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.493618335689444 W
+2026-12-29 21:11:27,586 INFO Energy consumed for All CPU : 0.000042 kWh
+2026-12-29 21:11:27,586 INFO 0.000055 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:27,586 INFO 0.002135 g.CO2eq/s mean an estimation of 67.32571647775966 kg.CO2eq/year
+2026-12-29 21:11:28,585 INFO Energy consumed for RAM : 0.000013 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:28,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.460606668454838 W
+2026-12-29 21:11:28,586 INFO Energy consumed for All CPU : 0.000045 kWh
+2026-12-29 21:11:28,586 INFO 0.000058 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:29,585 INFO Energy consumed for RAM : 0.000014 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:29,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.450818164536518 W
+2026-12-29 21:11:29,586 INFO Energy consumed for All CPU : 0.000048 kWh
+2026-12-29 21:11:29,586 INFO 0.000062 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:30,585 INFO Energy consumed for RAM : 0.000015 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:30,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.601334282428299 W
+2026-12-29 21:11:30,586 INFO Energy consumed for All CPU : 0.000050 kWh
+2026-12-29 21:11:30,586 INFO 0.000065 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:31,585 INFO Energy consumed for RAM : 0.000016 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:31,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.463077339364345 W
+2026-12-29 21:11:31,586 INFO Energy consumed for All CPU : 0.000053 kWh
+2026-12-29 21:11:31,586 INFO 0.000069 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:32,585 INFO Energy consumed for RAM : 0.000017 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:32,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 10.84331210409067 W
+2026-12-29 21:11:32,586 INFO Energy consumed for All CPU : 0.000056 kWh
+2026-12-29 21:11:32,586 INFO 0.000073 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:33,585 INFO Energy consumed for RAM : 0.000017 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:33,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 11.576952171644473 W
+2026-12-29 21:11:33,586 INFO Energy consumed for All CPU : 0.000059 kWh
+2026-12-29 21:11:33,586 INFO 0.000077 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:34,585 INFO Energy consumed for RAM : 0.000018 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:34,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.342662181926919 W
+2026-12-29 21:11:34,586 INFO Energy consumed for All CPU : 0.000062 kWh
+2026-12-29 21:11:34,586 INFO 0.000080 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:35,585 INFO Energy consumed for RAM : 0.000019 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:35,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.442451828859063 W
+2026-12-29 21:11:35,586 INFO Energy consumed for All CPU : 0.000064 kWh
+2026-12-29 21:11:35,586 INFO 0.000084 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:35,586 INFO 0.002108 g.CO2eq/s mean an estimation of 66.48885318560131 kg.CO2eq/year
+2026-12-29 21:11:36,585 INFO Energy consumed for RAM : 0.000020 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:36,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.334654938484992 W
+2026-12-29 21:11:36,586 INFO Energy consumed for All CPU : 0.000067 kWh
+2026-12-29 21:11:36,586 INFO 0.000087 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:37,585 INFO Energy consumed for RAM : 0.000021 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:37,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.27505306721121 W
+2026-12-29 21:11:37,586 INFO Energy consumed for All CPU : 0.000070 kWh
+2026-12-29 21:11:37,586 INFO 0.000090 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:38,585 INFO Energy consumed for RAM : 0.000022 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:38,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.400031996808485 W
+2026-12-29 21:11:38,586 INFO Energy consumed for All CPU : 0.000072 kWh
+2026-12-29 21:11:38,586 INFO 0.000094 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:39,585 INFO Energy consumed for RAM : 0.000022 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:39,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.336231003222071 W
+2026-12-29 21:11:39,586 INFO Energy consumed for All CPU : 0.000075 kWh
+2026-12-29 21:11:39,586 INFO 0.000097 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:40,585 INFO Energy consumed for RAM : 0.000023 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:40,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.3156403467051 W
+2026-12-29 21:11:40,586 INFO Energy consumed for All CPU : 0.000077 kWh
+2026-12-29 21:11:40,586 INFO 0.000101 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:41,585 INFO Energy consumed for RAM : 0.000024 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:41,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.301571081665678 W
+2026-12-29 21:11:41,586 INFO Energy consumed for All CPU : 0.000080 kWh
+2026-12-29 21:11:41,586 INFO 0.000104 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:42,585 INFO Energy consumed for RAM : 0.000025 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:42,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.344228638770264 W
+2026-12-29 21:11:42,586 INFO Energy consumed for All CPU : 0.000083 kWh
+2026-12-29 21:11:42,586 INFO 0.000108 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:43,585 INFO Energy consumed for RAM : 0.000026 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:43,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.312533220800967 W
+2026-12-29 21:11:43,586 INFO Energy consumed for All CPU : 0.000085 kWh
+2026-12-29 21:11:43,586 INFO 0.000111 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:43,586 INFO 0.002015 g.CO2eq/s mean an estimation of 63.55043406067726 kg.CO2eq/year
+2026-12-29 21:11:44,585 INFO Energy consumed for RAM : 0.000027 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:44,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.266187447749205 W
+2026-12-29 21:11:44,586 INFO Energy consumed for All CPU : 0.000088 kWh
+2026-12-29 21:11:44,586 INFO 0.000114 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:45,585 INFO Energy consumed for RAM : 0.000027 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:45,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.263249904815515 W
+2026-12-29 21:11:45,586 INFO Energy consumed for All CPU : 0.000090 kWh
+2026-12-29 21:11:45,586 INFO 0.000118 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:46,585 INFO Energy consumed for RAM : 0.000028 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:46,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.341044143401577 W
+2026-12-29 21:11:46,586 INFO Energy consumed for All CPU : 0.000093 kWh
+2026-12-29 21:11:46,586 INFO 0.000121 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:47,585 INFO Energy consumed for RAM : 0.000029 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:47,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.538021965499041 W
+2026-12-29 21:11:47,586 INFO Energy consumed for All CPU : 0.000096 kWh
+2026-12-29 21:11:47,586 INFO 0.000125 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:48,585 INFO Energy consumed for RAM : 0.000030 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:48,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.25267740996717 W
+2026-12-29 21:11:48,586 INFO Energy consumed for All CPU : 0.000098 kWh
+2026-12-29 21:11:48,586 INFO 0.000128 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:49,585 INFO Energy consumed for RAM : 0.000031 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:49,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.287674435773376 W
+2026-12-29 21:11:49,586 INFO Energy consumed for All CPU : 0.000101 kWh
+2026-12-29 21:11:49,586 INFO 0.000131 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:50,585 INFO Energy consumed for RAM : 0.000032 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:50,586 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.295453327841342 W
+2026-12-29 21:11:50,586 INFO Energy consumed for All CPU : 0.000103 kWh
+2026-12-29 21:11:50,586 INFO 0.000135 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:51,468 INFO Energy consumed for RAM : 0.000032 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:51,468 INFO Delta energy consumed for CPU with cpu_load : 0.000002 kWh, power : 9.330427237683127 W
+2026-12-29 21:11:51,468 INFO Energy consumed for All CPU : 0.000106 kWh
+2026-12-29 21:11:51,468 INFO 0.000138 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:51,468 INFO 0.002014 g.CO2eq/s mean an estimation of 63.52010937186903 kg.CO2eq/year
+2026-12-29 21:11:53,884 INFO offline tracker init
+2026-12-29 21:11:53,884 WARNING Multiple instances of codecarbon are allowed to run at the same time.
+2026-12-29 21:11:53,885 INFO Emissions data (if any) will be saved to file /Users/hopemiyagi/ml-systems-labs/lab09/results/codecarbon_emissions.csv
+2026-12-29 21:11:53,902 WARNING Error while trying to count physical CPUs: [Errno 2] No such file or directory: 'lscpu'. Defaulting to 1.
+2026-12-29 21:11:53,903 INFO >>> Tracker's metadata:
+2026-12-29 21:11:53,903 INFO   Platform system: macOS-27.0.1-arm64-arm-64bit
+2026-12-29 21:11:53,903 INFO   Python version: 3.11.8
+2026-12-29 21:11:53,903 INFO   CodeCarbon version: 3.3.3
+2026-12-29 21:11:53,903 INFO   Available RAM : 16.000 GB
+2026-12-29 21:11:53,903 INFO   CPU count: 8 thread(s) in 1 physical CPU(s)
+2026-12-29 21:11:53,903 INFO   CPU model: Apple M1 Pro
+2026-12-29 21:11:53,903 INFO   GPU count: 0
+2026-12-29 21:11:53,903 INFO   GPU model: 
+2026-12-29 21:11:53,904 INFO Energy consumed for RAM : 0.000000 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:53,904 INFO Delta energy consumed for CPU with cpu_load : 0.000000 kWh, power : 8.5 W
+2026-12-29 21:11:53,904 INFO Energy consumed for All CPU : 0.000000 kWh
+2026-12-29 21:11:53,904 INFO 0.000000 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:54,909 INFO Energy consumed for RAM : 0.000001 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:54,909 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.85966740230213 W
+2026-12-29 21:11:54,909 INFO Energy consumed for All CPU : 0.000003 kWh
+2026-12-29 21:11:54,909 INFO 0.000004 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:55,909 INFO Energy consumed for RAM : 0.000002 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:55,909 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.50866050943082 W
+2026-12-29 21:11:55,909 INFO Energy consumed for All CPU : 0.000005 kWh
+2026-12-29 21:11:55,909 INFO 0.000007 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:56,909 INFO Energy consumed for RAM : 0.000003 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:56,909 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.495537046937233 W
+2026-12-29 21:11:56,909 INFO Energy consumed for All CPU : 0.000008 kWh
+2026-12-29 21:11:56,909 INFO 0.000011 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:57,909 INFO Energy consumed for RAM : 0.000003 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:57,909 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.646540289122164 W
+2026-12-29 21:11:57,909 INFO Energy consumed for All CPU : 0.000011 kWh
+2026-12-29 21:11:57,909 INFO 0.000014 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:58,909 INFO Energy consumed for RAM : 0.000004 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:58,909 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.464994867650118 W
+2026-12-29 21:11:58,909 INFO Energy consumed for All CPU : 0.000013 kWh
+2026-12-29 21:11:58,909 INFO 0.000018 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:11:59,909 INFO Energy consumed for RAM : 0.000005 kWh. RAM Power : 3.0 W
+2026-12-29 21:11:59,909 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.488059209056768 W
+2026-12-29 21:11:59,909 INFO Energy consumed for All CPU : 0.000016 kWh
+2026-12-29 21:11:59,909 INFO 0.000021 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:12:00,909 INFO Energy consumed for RAM : 0.000006 kWh. RAM Power : 3.0 W
+2026-12-29 21:12:00,909 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 10.175602159625779 W
+2026-12-29 21:12:00,909 INFO Energy consumed for All CPU : 0.000019 kWh
+2026-12-29 21:12:00,909 INFO 0.000025 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:12:00,909 INFO 0.002070 g.CO2eq/s mean an estimation of 65.27762890875553 kg.CO2eq/year
+2026-12-29 21:12:01,909 INFO Energy consumed for RAM : 0.000007 kWh. RAM Power : 3.0 W
+2026-12-29 21:12:01,909 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 10.3619457882902 W
+2026-12-29 21:12:01,909 INFO Energy consumed for All CPU : 0.000022 kWh
+2026-12-29 21:12:01,909 INFO 0.000028 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:12:02,909 INFO Energy consumed for RAM : 0.000008 kWh. RAM Power : 3.0 W
+2026-12-29 21:12:02,909 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.52781431102914 W
+2026-12-29 21:12:02,909 INFO Energy consumed for All CPU : 0.000024 kWh
+2026-12-29 21:12:02,909 INFO 0.000032 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:12:03,909 INFO Energy consumed for RAM : 0.000008 kWh. RAM Power : 3.0 W
+2026-12-29 21:12:03,909 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.516264936714744 W
+2026-12-29 21:12:03,909 INFO Energy consumed for All CPU : 0.000027 kWh
+2026-12-29 21:12:03,909 INFO 0.000035 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:12:04,909 INFO Energy consumed for RAM : 0.000009 kWh. RAM Power : 3.0 W
+2026-12-29 21:12:04,909 INFO Delta energy consumed for CPU with cpu_load : 0.000003 kWh, power : 9.48801865294205 W
+2026-12-29 21:12:04,909 INFO Energy consumed for All CPU : 0.000030 kWh
+2026-12-29 21:12:04,909 INFO 0.000039 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:12:05,909 INFO Energy consumed for RAM : 0.000010 kWh. RAM Power : 3.0 W
+2026-12-29 21:12:05,909 INFO Delta energy consumed for CPU with cpu_load : 0.000009 kWh, power : 33.85017296311854 W
+2026-12-29 21:12:05,909 INFO Energy consumed for All CPU : 0.000039 kWh
+2026-12-29 21:12:05,909 INFO 0.000049 kWh of electricity and 0.000000 L of water were used since the beginning.
+2026-12-29 21:12:06,490 INFO Energy consumed for RAM : 0.000010 kWh. RAM Power : 3.0 W
+2026-12-29 21:12:06,490 INFO Delta energy consumed for CPU with cpu_load : 0.000002 kWh, power : 9.444212607687296 W
+2026-12-29 21:12:06,490 INFO Energy consumed for All CPU : 0.000041 kWh
+2026-12-29 21:12:06,490 INFO 0.000051 kWh of electricity and 0.000000 L of water were used since the beginning.
