@@ -5,7 +5,7 @@ from lab10.app.inference import ModelService
 from lab10.app.preprocessing import normalize_uint8
 
 # Lab 8 baseline accuracy (0.9241) - 0.02 = 0.9041
-REGRESSION_THRESHOLD = 0.99
+REGRESSION_THRESHOLD = 0.9041
 
 
 def test_regression_accuracy_fixed_1000():
