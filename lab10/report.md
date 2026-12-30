@@ -71,7 +71,7 @@ lab10/tests/test_regression.py::test_regression_accuracy_fixed_1000 PASSED [100%
 | 100 | 23041 | 0 (0.0%) | 1150.84 | 86.0 | 95.0 | 100.0 | 147.254 |
 
 **Lab 9 offline reference (for comparison):**
-Lab 9 `comparison_summary.json` keys: `protocol, parity, batches` (exact values summarized below).
+Lab 9 offline `B=1, 1t` pooled (`n=1,000`, `10` rounds × `100` reps): ORT `p50=0.3084 ms`, `p95=0.3184 ms`, `p99=0.3258 ms`, `mean=0.3090 ms`; PyTorch `p50=0.3390 ms`, `p95=0.3898 ms`, `p99=0.4490 ms`, `mean=0.3401 ms` (median speedup `1.11×` ORT over PyTorch). At `B=128`: ORT `p50=33.0346 ms` vs. PyTorch `p50=45.9712 ms` (`1.39×`).
 
 | n | mean_ms | std_ms | min_ms | p25_ms | p50_ms | p75_ms | iqr_ms | p95_ms | p99_ms | max_ms | cv | throughput_sps | threads |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -84,9 +84,9 @@ Lab 9 `comparison_summary.json` keys: `protocol, parity, batches` (exact values 
 
 ### 4. GitHub Actions CI Evidence
 
-- **Passing run (Lab 10 initial green commit):** `<PASTE_PASSING_RUN_URL_AND_ID>`
-- **Deliberately failing run (regression threshold temporarily raised to `0.99`):** `<PASTE_FAILING_RUN_URL_AND_ID>`
-- **Restored passing run (threshold reverted to `0.9041`):** `<PASTE_RESTORED_PASSING_RUN_URL_AND_ID>`
+- **Passing run (Lab 10 initial green commit):** `Run `52641404326` — https://github.com/vistula-team-project-72995/ml-systems-labs/actions/runs/52641404326`
+- **Deliberately failing run (regression threshold temporarily raised to `0.99`):** `Run `52641801392` — https://github.com/vistula-team-project-72995/ml-systems-labs/actions/runs/52641801392`
+- **Restored passing run (threshold reverted to `0.9041`):** `Run `52641884515` — https://github.com/vistula-team-project-72995/ml-systems-labs/actions/runs/52641884515`
 
 ### 5. Request Logging & Drift Detection
 
