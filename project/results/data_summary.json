@@ -1,0 +1,136 @@
+{
+  "dataset": "ARMammadli/azerbaijani-cuisine",
+  "classes": [
+    "dolma",
+    "kebabs",
+    "pakhlava",
+    "plov",
+    "soups"
+  ],
+  "phash_threshold": 6,
+  "n_folds": 5,
+  "seed": 42,
+  "n_raw": 324,
+  "n_dedup": 318,
+  "n_removed": 6,
+  "cross_class_clusters": 0,
+  "bad_files": [],
+  "orig_split_counts": {
+    "test": 33,
+    "train": 257,
+    "valid": 34
+  },
+  "raw_class_counts": {
+    "dolma": 118,
+    "kebabs": 48,
+    "pakhlava": 31,
+    "plov": 46,
+    "soups": 81
+  },
+  "dedup_class_counts": {
+    "dolma": 115,
+    "kebabs": 48,
+    "pakhlava": 30,
+    "plov": 45,
+    "soups": 80
+  },
+  "fold_class_counts": {
+    "fold_0": {
+      "dolma": 23,
+      "kebabs": 10,
+      "pakhlava": 6,
+      "plov": 9,
+      "soups": 16
+    },
+    "fold_1": {
+      "dolma": 23,
+      "kebabs": 10,
+      "pakhlava": 6,
+      "plov": 9,
+      "soups": 16
+    },
+    "fold_2": {
+      "dolma": 23,
+      "kebabs": 10,
+      "pakhlava": 6,
+      "plov": 9,
+      "soups": 16
+    },
+    "fold_3": {
+      "dolma": 23,
+      "kebabs": 9,
+      "pakhlava": 6,
+      "plov": 9,
+      "soups": 16
+    },
+    "fold_4": {
+      "dolma": 23,
+      "kebabs": 9,
+      "pakhlava": 6,
+      "plov": 9,
+      "soups": 16
+    }
+  },
+  "removed_duplicates": [
+    {
+      "removed_path": "azerbaijani-cuisine/train/Dolma/Dolma_063.jpg",
+      "kept_path": "azerbaijani-cuisine/test/Dolma/Dolma_008.jpg",
+      "hamming_dist": 6,
+      "sha256_match": false,
+      "class_removed": "dolma",
+      "class_kept": "dolma",
+      "split_removed": "train",
+      "split_kept": "test"
+    },
+    {
+      "removed_path": "azerbaijani-cuisine/train/Dolma/Dolma_070.jpg",
+      "kept_path": "azerbaijani-cuisine/test/Dolma/Dolma_009.jpg",
+      "hamming_dist": 4,
+      "sha256_match": false,
+      "class_removed": "dolma",
+      "class_kept": "dolma",
+      "split_removed": "train",
+      "split_kept": "test"
+    },
+    {
+      "removed_path": "azerbaijani-cuisine/train/Dolma/Dolma_022.jpg",
+      "kept_path": "azerbaijani-cuisine/train/Dolma/Dolma_018.jpg",
+      "hamming_dist": 4,
+      "sha256_match": false,
+      "class_removed": "dolma",
+      "class_kept": "dolma",
+      "split_removed": "train",
+      "split_kept": "train"
+    },
+    {
+      "removed_path": "azerbaijani-cuisine/valid/Pakhlava/Pakhlava_001.jpg",
+      "kept_path": "azerbaijani-cuisine/train/Pakhlava/Pakhlava_017.jpg",
+      "hamming_dist": 6,
+      "sha256_match": false,
+      "class_removed": "pakhlava",
+      "class_kept": "pakhlava",
+      "split_removed": "valid",
+      "split_kept": "train"
+    },
+    {
+      "removed_path": "azerbaijani-cuisine/train/Plov/Plov_033.jpg",
+      "kept_path": "azerbaijani-cuisine/train/Plov/Plov_031.jpg",
+      "hamming_dist": 6,
+      "sha256_match": false,
+      "class_removed": "plov",
+      "class_kept": "plov",
+      "split_removed": "train",
+      "split_kept": "train"
+    },
+    {
+      "removed_path": "azerbaijani-cuisine/valid/Soups/Soups_007.jpg",
+      "kept_path": "azerbaijani-cuisine/train/Soups/Soups_059.jpg",
+      "hamming_dist": 6,
+      "sha256_match": false,
+      "class_removed": "soups",
+      "class_kept": "soups",
+      "split_removed": "valid",
+      "split_kept": "train"
+    }
+  ]
+}

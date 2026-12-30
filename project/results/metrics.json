@@ -1,0 +1,766 @@
+{
+  "dataset": "ARMammadli/azerbaijani-cuisine",
+  "classes": [
+    "dolma",
+    "kebabs",
+    "pakhlava",
+    "plov",
+    "soups"
+  ],
+  "n_raw": 324,
+  "n_dedup": 318,
+  "n_folds": 5,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "calibration": {
+    "method": "MinMax",
+    "format": "QDQ",
+    "per_channel": true,
+    "activation": "QUInt8",
+    "weight": "QInt8",
+    "samples_per_fold": 64,
+    "train_only": true
+  },
+  "kd": {
+    "temp": 4.0,
+    "alpha": 0.5
+  },
+  "baseline_linear_probe": {
+    "n_runs": 5,
+    "acc_mean": 0.868204365079365,
+    "acc_std": 0.04578180886869665,
+    "f1_mean": 0.8596601986779845,
+    "f1_std": 0.05368179225505847,
+    "runs": [
+      {
+        "fold": 0,
+        "seed": 42,
+        "accuracy": 0.859375,
+        "macro_f1": 0.84772580802656
+      },
+      {
+        "fold": 1,
+        "seed": 42,
+        "accuracy": 0.828125,
+        "macro_f1": 0.8043825350276963
+      },
+      {
+        "fold": 2,
+        "seed": 42,
+        "accuracy": 0.828125,
+        "macro_f1": 0.820135175282234
+      },
+      {
+        "fold": 3,
+        "seed": 42,
+        "accuracy": 0.8888888888888888,
+        "macro_f1": 0.8898958588918162
+      },
+      {
+        "fold": 4,
+        "seed": 42,
+        "accuracy": 0.9365079365079365,
+        "macro_f1": 0.9361616161616162
+      }
+    ]
+  },
+  "teacher_resnet50_fp32": {
+    "n_runs": 5,
+    "acc_mean": 0.899404761904762,
+    "acc_std": 0.040830674728728464,
+    "f1_mean": 0.8821695626465436,
+    "f1_std": 0.05083442161198027,
+    "runs": [
+      {
+        "fold": 0,
+        "seed": 42,
+        "accuracy": 0.9375,
+        "macro_f1": 0.9207981567868927
+      },
+      {
+        "fold": 1,
+        "seed": 43,
+        "accuracy": 0.90625,
+        "macro_f1": 0.8926797385620915
+      },
+      {
+        "fold": 2,
+        "seed": 44,
+        "accuracy": 0.84375,
+        "macro_f1": 0.8103814424569142
+      },
+      {
+        "fold": 3,
+        "seed": 45,
+        "accuracy": 0.9365079365079365,
+        "macro_f1": 0.9342612026995466
+      },
+      {
+        "fold": 4,
+        "seed": 46,
+        "accuracy": 0.873015873015873,
+        "macro_f1": 0.8527272727272728
+      }
+    ],
+    "size_mb": 93.991359,
+    "size_mib": 89.63714504241943,
+    "params": 23518277,
+    "parity_max_abs_diff": 3.337860107421875e-06,
+    "latency_1t": {
+      "threads": 1,
+      "warmup": 20,
+      "runs": 100,
+      "median_ms": 96.6117295,
+      "p95_ms": 96.79764375,
+      "p99_ms": 97.48072450000001,
+      "mean_ms": 96.64454956,
+      "min_ms": 96.318875,
+      "max_ms": 97.870042
+    },
+    "latency_default_threads": {
+      "threads": "default",
+      "warmup": 20,
+      "runs": 100,
+      "median_ms": 33.3621045,
+      "p95_ms": 33.886610399999995,
+      "p99_ms": 36.00576333000001,
+      "mean_ms": 33.54286579,
+      "min_ms": 33.182125,
+      "max_ms": 37.739583
+    },
+    "oof_classification_report": {
+      "dolma": {
+        "precision": 0.9008264462809917,
+        "recall": 0.9478260869565217,
+        "f1-score": 0.923728813559322,
+        "support": 115.0
+      },
+      "kebabs": {
+        "precision": 0.8163265306122449,
+        "recall": 0.8333333333333334,
+        "f1-score": 0.8247422680412371,
+        "support": 48.0
+      },
+      "pakhlava": {
+        "precision": 1.0,
+        "recall": 0.8333333333333334,
+        "f1-score": 0.9090909090909091,
+        "support": 30.0
+      },
+      "plov": {
+        "precision": 0.9444444444444444,
+        "recall": 0.7555555555555555,
+        "f1-score": 0.8395061728395061,
+        "support": 45.0
+      },
+      "soups": {
+        "precision": 0.896551724137931,
+        "recall": 0.975,
+        "f1-score": 0.9341317365269461,
+        "support": 80.0
+      },
+      "accuracy": 0.89937106918239,
+      "macro avg": {
+        "precision": 0.9116298290951225,
+        "recall": 0.8690096618357488,
+        "f1-score": 0.886239980011584,
+        "support": 318.0
+      },
+      "weighted avg": {
+        "precision": 0.902524694096655,
+        "recall": 0.89937106918239,
+        "f1-score": 0.8981053031382458,
+        "support": 318.0
+      }
+    }
+  },
+  "student_mobilenetv2_fp32_nokd": {
+    "n_runs": 15,
+    "acc_mean": 0.8858134920634922,
+    "acc_std": 0.03407499302614529,
+    "f1_mean": 0.8674688793875263,
+    "f1_std": 0.036583280904404915,
+    "runs": [
+      {
+        "fold": 0,
+        "seed": 42,
+        "accuracy": 0.84375,
+        "macro_f1": 0.8323573975044564
+      },
+      {
+        "fold": 0,
+        "seed": 43,
+        "accuracy": 0.875,
+        "macro_f1": 0.8612918275300036
+      },
+      {
+        "fold": 0,
+        "seed": 44,
+        "accuracy": 0.875,
+        "macro_f1": 0.841231124232244
+      },
+      {
+        "fold": 1,
+        "seed": 42,
+        "accuracy": 0.90625,
+        "macro_f1": 0.8773927727119215
+      },
+      {
+        "fold": 1,
+        "seed": 43,
+        "accuracy": 0.875,
+        "macro_f1": 0.8338249516441006
+      },
+      {
+        "fold": 1,
+        "seed": 44,
+        "accuracy": 0.9375,
+        "macro_f1": 0.938872452535126
+      },
+      {
+        "fold": 2,
+        "seed": 42,
+        "accuracy": 0.875,
+        "macro_f1": 0.8439469354175235
+      },
+      {
+        "fold": 2,
+        "seed": 43,
+        "accuracy": 0.90625,
+        "macro_f1": 0.8818654361511504
+      },
+      {
+        "fold": 2,
+        "seed": 44,
+        "accuracy": 0.8125,
+        "macro_f1": 0.8069016697588127
+      },
+      {
+        "fold": 3,
+        "seed": 42,
+        "accuracy": 0.873015873015873,
+        "macro_f1": 0.8497248576850094
+      },
+      {
+        "fold": 3,
+        "seed": 43,
+        "accuracy": 0.9047619047619048,
+        "macro_f1": 0.8957706093189964
+      },
+      {
+        "fold": 3,
+        "seed": 44,
+        "accuracy": 0.8888888888888888,
+        "macro_f1": 0.8752664437585104
+      },
+      {
+        "fold": 4,
+        "seed": 42,
+        "accuracy": 0.9206349206349206,
+        "macro_f1": 0.9062434297728416
+      },
+      {
+        "fold": 4,
+        "seed": 43,
+        "accuracy": 0.8571428571428571,
+        "macro_f1": 0.8461592707258342
+      },
+      {
+        "fold": 4,
+        "seed": 44,
+        "accuracy": 0.9365079365079365,
+        "macro_f1": 0.921184012066365
+      }
+    ],
+    "size_mb": 8.893876,
+    "size_mib": 8.481861114501953,
+    "params": 2230277,
+    "parity_max_abs_diff": 1.0013580322265625e-05,
+    "latency_1t": {
+      "threads": 1,
+      "warmup": 20,
+      "runs": 100,
+      "median_ms": 10.7075,
+      "p95_ms": 10.73566105,
+      "p99_ms": 10.76219441,
+      "mean_ms": 10.712020789999999,
+      "min_ms": 10.694291,
+      "max_ms": 10.7855
+    },
+    "latency_default_threads": {
+      "threads": "default",
+      "warmup": 20,
+      "runs": 100,
+      "median_ms": 4.5957295,
+      "p95_ms": 4.73432775,
+      "p99_ms": 4.751228500000001,
+      "mean_ms": 4.61904711,
+      "min_ms": 4.514167,
+      "max_ms": 4.819291
+    },
+    "paired_delta_vs_teacher": {
+      "acc_delta_pp_mean": -1.3591269841269837,
+      "acc_delta_pp_std": 4.500733052467587,
+      "f1_delta_pp_mean": -1.4700683259017167,
+      "f1_delta_pp_std": 5.259527461770593
+    }
+  },
+  "student_mobilenetv2_fp32_kd": {
+    "n_runs": 15,
+    "acc_mean": 0.8816302910052911,
+    "acc_std": 0.029185061201607916,
+    "f1_mean": 0.8619361035860237,
+    "f1_std": 0.031954120314699526,
+    "runs": [
+      {
+        "fold": 0,
+        "seed": 42,
+        "accuracy": 0.84375,
+        "macro_f1": 0.8124728679350529
+      },
+      {
+        "fold": 0,
+        "seed": 43,
+        "accuracy": 0.875,
+        "macro_f1": 0.8495673323092678
+      },
+      {
+        "fold": 0,
+        "seed": 44,
+        "accuracy": 0.84375,
+        "macro_f1": 0.805996963378653
+      },
+      {
+        "fold": 1,
+        "seed": 42,
+        "accuracy": 0.921875,
+        "macro_f1": 0.8991057003072023
+      },
+      {
+        "fold": 1,
+        "seed": 43,
+        "accuracy": 0.890625,
+        "macro_f1": 0.8786700767263428
+      },
+      {
+        "fold": 1,
+        "seed": 44,
+        "accuracy": 0.921875,
+        "macro_f1": 0.8923524535539554
+      },
+      {
+        "fold": 2,
+        "seed": 42,
+        "accuracy": 0.859375,
+        "macro_f1": 0.8496111111111112
+      },
+      {
+        "fold": 2,
+        "seed": 43,
+        "accuracy": 0.875,
+        "macro_f1": 0.8632727272727273
+      },
+      {
+        "fold": 2,
+        "seed": 44,
+        "accuracy": 0.828125,
+        "macro_f1": 0.8124064171122996
+      },
+      {
+        "fold": 3,
+        "seed": 42,
+        "accuracy": 0.9047619047619048,
+        "macro_f1": 0.8886999022482893
+      },
+      {
+        "fold": 3,
+        "seed": 43,
+        "accuracy": 0.873015873015873,
+        "macro_f1": 0.8497248576850094
+      },
+      {
+        "fold": 3,
+        "seed": 44,
+        "accuracy": 0.873015873015873,
+        "macro_f1": 0.8558443591351874
+      },
+      {
+        "fold": 4,
+        "seed": 42,
+        "accuracy": 0.9047619047619048,
+        "macro_f1": 0.8897170462387856
+      },
+      {
+        "fold": 4,
+        "seed": 43,
+        "accuracy": 0.9047619047619048,
+        "macro_f1": 0.8868026710131973
+      },
+      {
+        "fold": 4,
+        "seed": 44,
+        "accuracy": 0.9047619047619048,
+        "macro_f1": 0.8947970677632755
+      }
+    ],
+    "size_mb": 8.893876,
+    "size_mib": 8.481861114501953,
+    "params": 2230277,
+    "parity_max_abs_diff": 4.0531158447265625e-06,
+    "latency_1t": {
+      "threads": 1,
+      "warmup": 20,
+      "runs": 100,
+      "median_ms": 10.7035835,
+      "p95_ms": 10.7257625,
+      "p99_ms": 10.740344170000002,
+      "mean_ms": 10.70648168,
+      "min_ms": 10.68875,
+      "max_ms": 10.799167
+    },
+    "latency_default_threads": {
+      "threads": "default",
+      "warmup": 20,
+      "runs": 100,
+      "median_ms": 4.591354,
+      "p95_ms": 4.71107565,
+      "p99_ms": 4.78935566,
+      "mean_ms": 4.604274159999999,
+      "min_ms": 4.43025,
+      "max_ms": 4.828625
+    },
+    "paired_delta_vs_teacher": {
+      "acc_delta_pp_mean": -1.7774470899470909,
+      "acc_delta_pp_std": 4.823821948617084,
+      "f1_delta_pp_mean": -2.0233459060519743,
+      "f1_delta_pp_std": 6.087952524902766
+    }
+  },
+  "student_mobilenetv2_int8_nokd": {
+    "n_runs": 15,
+    "acc_mean": 0.8764219576719579,
+    "acc_std": 0.03746382372321948,
+    "f1_mean": 0.8558597582576826,
+    "f1_std": 0.04215187032423533,
+    "runs": [
+      {
+        "fold": 0,
+        "seed": 42,
+        "accuracy": 0.828125,
+        "macro_f1": 0.8065776611617019
+      },
+      {
+        "fold": 0,
+        "seed": 43,
+        "accuracy": 0.875,
+        "macro_f1": 0.8612918275300036
+      },
+      {
+        "fold": 0,
+        "seed": 44,
+        "accuracy": 0.84375,
+        "macro_f1": 0.8109968102073365
+      },
+      {
+        "fold": 1,
+        "seed": 42,
+        "accuracy": 0.90625,
+        "macro_f1": 0.8773927727119215
+      },
+      {
+        "fold": 1,
+        "seed": 43,
+        "accuracy": 0.859375,
+        "macro_f1": 0.8114764667956157
+      },
+      {
+        "fold": 1,
+        "seed": 44,
+        "accuracy": 0.9375,
+        "macro_f1": 0.9317462454089187
+      },
+      {
+        "fold": 2,
+        "seed": 42,
+        "accuracy": 0.84375,
+        "macro_f1": 0.8155594405594405
+      },
+      {
+        "fold": 2,
+        "seed": 43,
+        "accuracy": 0.890625,
+        "macro_f1": 0.8637312491430139
+      },
+      {
+        "fold": 2,
+        "seed": 44,
+        "accuracy": 0.796875,
+        "macro_f1": 0.7840445269016698
+      },
+      {
+        "fold": 3,
+        "seed": 42,
+        "accuracy": 0.873015873015873,
+        "macro_f1": 0.8476870748299319
+      },
+      {
+        "fold": 3,
+        "seed": 43,
+        "accuracy": 0.9047619047619048,
+        "macro_f1": 0.8957706093189964
+      },
+      {
+        "fold": 3,
+        "seed": 44,
+        "accuracy": 0.8888888888888888,
+        "macro_f1": 0.8752664437585104
+      },
+      {
+        "fold": 4,
+        "seed": 42,
+        "accuracy": 0.9047619047619048,
+        "macro_f1": 0.8861593961593963
+      },
+      {
+        "fold": 4,
+        "seed": 43,
+        "accuracy": 0.873015873015873,
+        "macro_f1": 0.8663349404667213
+      },
+      {
+        "fold": 4,
+        "seed": 44,
+        "accuracy": 0.9206349206349206,
+        "macro_f1": 0.9038609089120598
+      }
+    ],
+    "size_mb": 2.5999874666666667,
+    "size_mib": 2.479541269938151,
+    "compression_vs_student_fp32": 3.4207380281730586,
+    "compression_vs_teacher_fp32": 36.150696957205845,
+    "params": 2230277,
+    "latency_1t": {
+      "threads": 1,
+      "warmup": 20,
+      "runs": 100,
+      "median_ms": 3.625667,
+      "p95_ms": 3.6504274,
+      "p99_ms": 3.65546475,
+      "mean_ms": 3.6294228700000004,
+      "min_ms": 3.620083,
+      "max_ms": 3.660291
+    },
+    "latency_default_threads": {
+      "threads": "default",
+      "warmup": 20,
+      "runs": 100,
+      "median_ms": 1.535167,
+      "p95_ms": 1.6320101,
+      "p99_ms": 1.66110483,
+      "mean_ms": 1.54232297,
+      "min_ms": 1.524584,
+      "max_ms": 1.663167
+    },
+    "paired_delta_vs_teacher": {
+      "acc_delta_pp_mean": -2.2982804232804255,
+      "acc_delta_pp_std": 4.525800796844263,
+      "f1_delta_pp_mean": -2.630980438886099,
+      "f1_delta_pp_std": 5.1931743394196195
+    }
+  },
+  "student_mobilenetv2_int8_kd": {
+    "n_runs": 15,
+    "acc_mean": 0.8764550264550266,
+    "acc_std": 0.03796829058899061,
+    "f1_mean": 0.8556061434873679,
+    "f1_std": 0.044125280203078564,
+    "runs": [
+      {
+        "fold": 0,
+        "seed": 42,
+        "accuracy": 0.84375,
+        "macro_f1": 0.805996963378653
+      },
+      {
+        "fold": 0,
+        "seed": 43,
+        "accuracy": 0.84375,
+        "macro_f1": 0.811052593080243
+      },
+      {
+        "fold": 0,
+        "seed": 44,
+        "accuracy": 0.84375,
+        "macro_f1": 0.805996963378653
+      },
+      {
+        "fold": 1,
+        "seed": 42,
+        "accuracy": 0.921875,
+        "macro_f1": 0.9029971988795518
+      },
+      {
+        "fold": 1,
+        "seed": 43,
+        "accuracy": 0.875,
+        "macro_f1": 0.8562835579105916
+      },
+      {
+        "fold": 1,
+        "seed": 44,
+        "accuracy": 0.90625,
+        "macro_f1": 0.877023172905526
+      },
+      {
+        "fold": 2,
+        "seed": 42,
+        "accuracy": 0.828125,
+        "macro_f1": 0.8108293561803999
+      },
+      {
+        "fold": 2,
+        "seed": 43,
+        "accuracy": 0.859375,
+        "macro_f1": 0.8416399286987521
+      },
+      {
+        "fold": 2,
+        "seed": 44,
+        "accuracy": 0.828125,
+        "macro_f1": 0.8115745692216281
+      },
+      {
+        "fold": 3,
+        "seed": 42,
+        "accuracy": 0.9047619047619048,
+        "macro_f1": 0.8886999022482893
+      },
+      {
+        "fold": 3,
+        "seed": 43,
+        "accuracy": 0.8571428571428571,
+        "macro_f1": 0.8342717086834733
+      },
+      {
+        "fold": 3,
+        "seed": 44,
+        "accuracy": 0.8571428571428571,
+        "macro_f1": 0.8359613181995149
+      },
+      {
+        "fold": 4,
+        "seed": 42,
+        "accuracy": 0.9206349206349206,
+        "macro_f1": 0.9119392684610077
+      },
+      {
+        "fold": 4,
+        "seed": 43,
+        "accuracy": 0.9365079365079365,
+        "macro_f1": 0.9278863826232249
+      },
+      {
+        "fold": 4,
+        "seed": 44,
+        "accuracy": 0.9206349206349206,
+        "macro_f1": 0.9119392684610077
+      }
+    ],
+    "size_mb": 2.5999874666666667,
+    "size_mib": 2.479541269938151,
+    "compression_vs_student_fp32": 3.4207380281730586,
+    "compression_vs_teacher_fp32": 36.150696957205845,
+    "params": 2230277,
+    "latency_1t": {
+      "threads": 1,
+      "warmup": 20,
+      "runs": 100,
+      "median_ms": 3.6442705,
+      "p95_ms": 3.6621681,
+      "p99_ms": 3.667345,
+      "mean_ms": 3.645325,
+      "min_ms": 3.632958,
+      "max_ms": 3.67675
+    },
+    "latency_default_threads": {
+      "threads": "default",
+      "warmup": 20,
+      "runs": 100,
+      "median_ms": 1.536708,
+      "p95_ms": 1.5447100999999999,
+      "p99_ms": 1.55396991,
+      "mean_ms": 1.5368982999999998,
+      "min_ms": 1.5265,
+      "max_ms": 1.559208
+    },
+    "paired_delta_vs_teacher": {
+      "acc_delta_pp_mean": -2.2949735449735464,
+      "acc_delta_pp_std": 5.70976794878365,
+      "f1_delta_pp_mean": -2.6563419159175727,
+      "f1_delta_pp_std": 7.132985380185368
+    }
+  },
+  "best_int8_oof_s42_classification_report": {
+    "dolma": {
+      "precision": 0.8740157480314961,
+      "recall": 0.9652173913043478,
+      "f1-score": 0.9173553719008265,
+      "support": 115.0
+    },
+    "kebabs": {
+      "precision": 0.7954545454545454,
+      "recall": 0.7291666666666666,
+      "f1-score": 0.7608695652173914,
+      "support": 48.0
+    },
+    "pakhlava": {
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1-score": 0.8888888888888888,
+      "support": 30.0
+    },
+    "plov": {
+      "precision": 0.8780487804878049,
+      "recall": 0.8,
+      "f1-score": 0.8372093023255814,
+      "support": 45.0
+    },
+    "soups": {
+      "precision": 0.9146341463414634,
+      "recall": 0.9375,
+      "f1-score": 0.9259259259259259,
+      "support": 80.0
+    },
+    "accuracy": 0.8836477987421384,
+    "macro avg": {
+      "precision": 0.8924306440630619,
+      "recall": 0.846376811594203,
+      "f1-score": 0.8660498108517227,
+      "support": 318.0
+    },
+    "weighted avg": {
+      "precision": 0.8848319372160646,
+      "recall": 0.8836477987421384,
+      "f1-score": 0.881864044793779,
+      "support": 318.0
+    }
+  },
+  "best_int8_oof_s42_n_errors": 37,
+  "budget_checks": {
+    "best_deployable_variant": "student_mobilenetv2_int8_kd",
+    "final_model_path": "project/models/final_student_mobilenetv2_int8.onnx",
+    "size_mb": 2.6,
+    "size_mib": 2.4795,
+    "size_budget_pass_le_5mb": true,
+    "latency_1t_median_ms": 3.6443,
+    "latency_default_median_ms": 1.5367,
+    "latency_budget_pass_le_50ms": true,
+    "teacher_acc_gap_pp": -2.29,
+    "teacher_f1_gap_pp": -2.66,
+    "gap_budget_pass_le_2pp": false,
+    "target_90_acc_pass": false
+  }
+}

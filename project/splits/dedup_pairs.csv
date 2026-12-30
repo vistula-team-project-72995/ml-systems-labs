@@ -1,0 +1,8 @@
+i_path,j_path,hamming_dist,sha256_match,i_class,j_class,i_split,j_split,cross_split,cross_class
+azerbaijani-cuisine/test/Dolma/Dolma_009.jpg,azerbaijani-cuisine/train/Dolma/Dolma_070.jpg,4,False,dolma,dolma,test,train,True,False
+azerbaijani-cuisine/train/Dolma/Dolma_018.jpg,azerbaijani-cuisine/train/Dolma/Dolma_022.jpg,4,False,dolma,dolma,train,train,False,False
+azerbaijani-cuisine/test/Dolma/Dolma_008.jpg,azerbaijani-cuisine/train/Dolma/Dolma_063.jpg,6,False,dolma,dolma,test,train,True,False
+azerbaijani-cuisine/train/Pakhlava/Pakhlava_017.jpg,azerbaijani-cuisine/valid/Pakhlava/Pakhlava_001.jpg,6,False,pakhlava,pakhlava,train,valid,True,False
+azerbaijani-cuisine/train/Plov/Plov_031.jpg,azerbaijani-cuisine/train/Plov/Plov_033.jpg,6,False,plov,plov,train,train,False,False
+azerbaijani-cuisine/train/Soups/Soups_059.jpg,azerbaijani-cuisine/valid/Soups/Soups_007.jpg,6,False,soups,soups,train,valid,True,False
+azerbaijani-cuisine/train/Dolma/Dolma_022.jpg,azerbaijani-cuisine/train/Dolma/Dolma_098.jpg,8,False,dolma,dolma,train,train,False,False

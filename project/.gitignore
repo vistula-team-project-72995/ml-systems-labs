@@ -1,0 +1,5 @@
+data/
+models/*.pt
+models/*teacher*.onnx
+__pycache__/
+results/sample_grid.png
