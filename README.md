@@ -28,7 +28,7 @@ This portfolio covers ten systems-aware ML lab investigations plus an end-to-end
 
 | Investigation | Architecture / Scope | Model Footprint | Latency / Metric | Key Insight |
 | :--- | :--- | :--- | :--- | :--- |
-| **[Lab 01](./lab01/report.md)** | Logistic Regression | 31 params (~1.08 KB) | 0.033 ms / query | Deployable on low-power ARM Cortex-M |
+| **[Lab 01](./lab01/report.md)** | LR + Random Forest (100 trees) | 1.08 KB (LR) / 284.09 KB (RF) | 0.021 ms (LR, 0.9415) / 0.998 ms (RF, 0.9357) | LR fits TinyML size (<= 100 KB); RF exceeds it |
 | **[Lab 02](./lab02/report.md)** | NumPy MLP | `W` in `[32, 64]` | 2.1x backward/forward ratio | Double GEMM workload confirms systems theory |
 | **[Lab 03](./lab03/report.md)** | Hierarchical CNN | 50,074 params (2.58 MFLOPs) | 0.88 ms, 91.35% test acc | Weight sharing beats MLP/ViT on parameter efficiency |
 | **[Lab 04](./lab04/report.md)** | Leakage-Free ETL | Adult Census | +0.41% accuracy gain | Domain feature synthesis expands linear boundary |

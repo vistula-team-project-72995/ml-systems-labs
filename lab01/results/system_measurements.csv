@@ -1,3 +1,3 @@
-Model Name,Parameters,Accuracy,F1-Score,ROC-AUC,Train Latency (ms),Inference Latency (ms/sample),Storage Footprint (bytes),Target Deployment Tier
-Logistic Regression (L2 Bound),31,0.924,0.9395,0.9847,106.38,0.1401,1103,TinyML / Ultra-Low-Power Edge
-Constrained Decision Tree (depth=5),33,0.924,0.9401,0.9141,4.92,0.1124,3929,Microcontroller / Mobile Edge
+model,complexity,test_accuracy,f1_score,roc_auc,train_median_ms,infer_median_ms,size_bytes,size_kb,train_peak_rss_mb,train_delta_rss_kb,infer_peak_rss_mb,infer_delta_rss_kb,saved_as_model_joblib,warning
+LogisticRegression,31 params,0.9415,0.9545,0.9876,46.6440,0.0206,1103,1.08,280.30,32.0,280.39,0.0,True,ConvergenceWarning
+RandomForestClassifier,3138 nodes (100 trees),0.9357,0.9488,0.9913,66.9286,0.9980,290905,284.09,281.94,976.0,282.02,64.0,False,none

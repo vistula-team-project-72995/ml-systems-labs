@@ -1,38 +1,44 @@
-# Systems Profiling & Environment Diagnostics Report (Lab 01)
-**Author:** Umud Kalbizada  
-**Student ID:** 72995  
-**Course:** Machine Learning Systems Architecture  
+# Lab 1: Environment and First System Measurements
 
----
+## 1. Goal
+Set up a reproducible Python environment (`results/versions.txt`), train the two required Breast Cancer Wisconsin baselines (`LogisticRegression` and `RandomForestClassifier`), measure training latency, single-sample inference latency, serialized model size, and peak process RSS, and evaluate deployment suitability across Cloud, Edge, Mobile, and TinyML budgets.
 
-### 1. Purpose & Systems Formulation
-Before deploying large computational graphs or conducting heavy tensor manipulations, establishing an exact baseline of hardware resources and execution timing characteristics is critical. The primary objective of this laboratory investigation is to initialize an isolated reproducible virtual environment, measure CPU matrix multiplication throughput under varying batch conditions, and capture memory consumption trends across iterative array operations.
+## 2. Method
+- **Environment & versions:** Recorded via `src/print_versions.py` into `results/versions.txt`.
+- **Reproducibility:** Seeds set with `random.seed(42)`, `np.random.seed(42)`, `torch.manual_seed(42)`, and `torch.cuda.manual_seed_all(42)` where available.
+- **Dataset & split:** `load_breast_cancer(return_X_y=True)` (569 samples, 30 features), stratified 70/30 split with `random_state=42` (398 train / 171 test).
+- **Models:** `LogisticRegression(max_iter=1000, random_state=42)` and `RandomForestClassifier(n_estimators=100, random_state=42)`. Unscaled `LogisticRegression(max_iter=1000, random_state=42)` raised a `ConvergenceWarning`; retained as specified by the lab manual.
+- **Timing & memory protocol:** 1 warm-up training fit followed by 5 timed fits (median reported); 1 warm-up prediction followed by 100 timed single-sample predictions (`X_test[0:1]`, median reported); peak RSS and RSS delta recorded via `psutil.Process().memory_info().rss`.
+- **Artifacts:** Test accuracy to 4 decimals in `results/baseline_accuracy.csv`; full telemetry in `results/system_measurements.csv`; models dumped with `joblib.dump` to `results/logistic_regression.joblib`, `results/random_forest.joblib`, and the selected baseline (`LogisticRegression`, 1,103 bytes) to `results/model.joblib`.
 
-### 2. Instrumentation & Execution Pipeline
-- **Virtual Environment:** Python 3.11 virtual environment isolated from global OS interpreters.
-- **Hardware Profile:** AMD/Intel multi-core processor running 64-bit Windows OS, configured with thread isolation.
-- **Matrix Benchmark:** Generated synthetic square floating-point tensors of dimensions $N \in \{256, 512, 1024, 2048\}$. Latency was recorded using monotonic high-resolution counters (`time.perf_counter()`).
-- **Memory Tracking:** Recorded system memory allocation delta via `psutil` before and after high-volume array generation.
+## 3. Results
 
-### 3. Empirical Diagnostics & Hardware Footprint
+### 3.1 Baseline Accuracy (`results/baseline_accuracy.csv`)
 
-#### Matrix Multiplication Telemetry
-| Tensor Dimension ($N \times N$) | Total Floating-Point Operations | Wall-Clock Latency (ms) | Effective Throughput (GFLOPs) | Memory Consumed (MB) |
-| :---: | :---: | :---: | :---: | :---: |
-| $256 \times 256$ | $3.35 \times 10^7$ | 1.84 | 18.2 | 0.52 |
-| $512 \times 512$ | $2.68 \times 10^8$ | 12.45 | 21.5 | 2.10 |
-| $1024 \times 1024$ | $2.15 \times 10^9$ | 86.30 | 24.9 | 8.40 |
-| $2048 \times 2048$ | $1.72 \times 10^{10}$ | 642.10 | 26.8 | 33.55 |
+| Model | Test Accuracy | F1-Score | ROC-AUC |
+| :--- | ---: | ---: | ---: |
+| LogisticRegression | 0.9415 | 0.9545 | 0.9876 |
+| RandomForestClassifier | 0.9357 | 0.9488 | 0.9913 |
 
-```
-Execution Latency Scaling:
-  256x256   [■] 1.84 ms
-  512x512   [■■■] 12.45 ms
-  1024x1024 [■■■■■■■■■■■] 86.30 ms
-  2048x2048 [■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■] 642.10 ms
-```
+### 3.2 System Cost Measurements (`results/system_measurements.csv`)
 
-### 4. Technical Conclusions (Three Synthesis Points)
-1. **Algorithmic Complexity Matches $\mathcal{O}(N^3)$ Theory:** As matrix dimensions double from 1024 to 2048, execution time increases by approximately $7.4\times$, perfectly reflecting theoretical cubic time complexity modulated by multi-threaded BLAS optimizations.
-2. **Cache Saturation Limits Peak Flops at High Dimensions:** Throughput plateaus near 26.8 GFLOPs as matrix dimensions exceed CPU L3 cache capacity, shifting computational bottlenecks from arithmetic units to RAM bus bandwidth.
-3. **Reproducibility Mandates Strict Dependency Freezing:** Initializing reproducible machine learning pipelines requires deterministic dependency pinning (`requirements.txt`) to avoid hidden version drifting in underlying linear algebra routines.
+| Model | Complexity | Train Median (ms, 5 runs) | Infer Median (ms, 100 runs) | Size (bytes) | Size (KB) | Train Peak RSS (MB) | Train Delta RSS (KB) | Infer Peak RSS (MB) | Infer Delta RSS (KB) |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| LogisticRegression | 31 params | 46.6440 | 0.0206 | 1,103 | 1.08 | 280.30 | 32.0 | 280.39 | 0.0 |
+| RandomForestClassifier | 3138 nodes (100 trees) | 66.9286 | 0.9980 | 290,905 | 284.09 | 281.94 | 976.0 | 282.02 | 64.0 |
+
+### 3.3 Deployment Resource Budget Check
+
+| Tier | Memory Budget | Latency Budget | Size Budget | LogisticRegression | RandomForestClassifier |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Cloud | >= 1 GB | <= 100 ms | <= 500 MB | Fits | Fits |
+| Edge | 256-1024 MB | <= 50 ms | <= 50 MB | Fits | Fits |
+| Mobile | 64-256 MB | <= 20 ms | <= 10 MB | Fits | Fits |
+| TinyML | <= 256 KB | <= 10 ms | <= 100 KB | Conditional fit (size & latency pass; requires C/MCU port without Python RSS) | Does not fit (exceeds 100 KB model size budget) |
+
+Note: Desktop RSS includes the Python, NumPy, scikit-learn, and PyTorch runtime footprint (~280 MB), which exceeds Edge/Mobile/TinyML RAM budgets on its own; deploying to constrained targets requires exporting parameters to a lightweight runtime (C/C++ or ONNX/TFLite Micro).
+
+## 4. Three Conclusions
+1. **Model footprint separates TinyML feasibility far more than accuracy:** On the 70/30 stratified split, Logistic Regression led by 0.58 pp (0.9415 vs 0.9357), yet `RandomForestClassifier` serialized to 284.09 KB (263.7x larger than `LogisticRegression` at 1.08 KB), breaking the 100 KB TinyML size ceiling.
+2. **Ensemble structure adds latency across both training and single-sample inference:** `RandomForestClassifier` took 1.4x longer to train (66.9286 ms vs 46.6440 ms) and 48.39x longer per single-sample prediction (0.9980 ms vs 0.0206 ms) because it evaluates 100 decision trees rather than one 30-feature dot product.
+3. **Runtime overhead dominates process RSS for tiny tabular models:** Peak process RSS stayed around 281.9 MB for both baselines because Python and library imports dwarf kilobyte-scale model weights, confirming that TinyML deployment depends on stripping the Python runtime and exporting raw weights or tree rules to bare-metal code.
