@@ -12,10 +12,10 @@
 
 This portfolio covers ten systems-aware ML lab investigations plus an end-to-end individual project:
 
-- **`lab01/` Systems Profiling & Environment Setup:** Baseline classification benchmarks on the Breast Cancer dataset with single-sample latency probes, memory telemetry, and TinyML hardware feasibility.
-- **`lab02/` Modular Neural Network from Scratch:** Fully vectorized multi-layer perceptron written from scratch in NumPy with centered numerical gradient validation ($\pm 10^{-5}$) and 50-epoch loss convergence plots.
-- **`lab03/` Architectural Topologies & Execution Budgets:** Profiling MLP, CNN, and Patch Vision Transformer on Fashion-MNIST across FLOPs, MACs, inference latency ($b=1$ and $b=128$), and classification accuracy.
-- **`lab04/` Industrial Data Engineering Pipeline:** Leakage-free ETL transformation, zero-drop data contracts, duplicate label conflict auditing, and engineered feature benchmarking.
+- **[`lab01/`](./lab01/report.md) Systems Profiling & Environment Setup:** Baseline classification benchmarks on the Breast Cancer dataset with single-sample latency probes, memory telemetry, and TinyML hardware feasibility.
+- **[`lab02/`](./lab02/report.md) Modular Neural Network from Scratch:** Fully vectorized multi-layer perceptron written from scratch in NumPy with centered numerical gradient validation ($\pm 10^{-5}$) and 50-epoch loss convergence plots.
+- **[`lab03/`](./lab03/report.md) Architectural Topologies & Execution Budgets:** Profiling MLP, CNN, and Patch Vision Transformer on Fashion-MNIST across FLOPs, MACs, inference latency ($b=1$ and $b=128$), and classification accuracy.
+- **[`lab04/`](./lab04/report.md) Industrial Data Engineering Pipeline:** Leakage-free ETL transformation, zero-drop data contracts, duplicate label conflict auditing, and engineered feature benchmarking.
 - **[`lab05/`](./lab05/report.md) Frameworks & Automatic Differentiation:** Scalar reverse-mode autograd engine (`Value` graph) validated against PyTorch autograd and central finite differences, `make_moons` speed comparison ($2 \to 8 \to 1$), `torch.fx`/TorchScript inspection, eager vs. traced vs. compiled execution, and non-contiguous tensor overhead (`4096x4096` float32).
 - **[`lab06/`](./lab06/report.md) Training Pipelines & Project Proposal:** Reproducible YAML-driven training pipeline with MLflow tracking and exact checkpoint resumption (2-stage CNN, `49,434` params on Fashion-MNIST), `torch.profiler` epoch breakdown, and batch/schedule/optimizer/gradient-accumulation studies.
 - **[`lab07/`](./lab07/report.md) Compression — Pruning & Distillation:** Magnitude pruning (global and layer-wise unstructured, 0–95% sparsity; structured L2 filter removal at 10%, 25%, 50%) and knowledge distillation into a ~100k-parameter student on Fashion-MNIST.
@@ -28,16 +28,16 @@ This portfolio covers ten systems-aware ML lab investigations plus an end-to-end
 
 | Investigation | Architecture / Scope | Model Footprint | Latency / Metric | Key Insight |
 | :--- | :--- | :--- | :--- | :--- |
-| **Lab 01** | Logistic Regression | 31 params (~1.08 KB) | 0.033 ms / query | Deployable on low-power ARM Cortex-M |
-| **Lab 02** | NumPy MLP | W in [32, 64] | 2.1x backward/forward ratio | Double GEMM workload confirms systems theory |
-| **Lab 03** | Dual-Stage CNN | 20,490 params | 89.88% test accuracy | Weight sharing achieves highest parameter efficiency |
-| **Lab 04** | Leakage-Free ETL | Adult Census | +0.41% accuracy gain | Domain feature synthesis expands linear boundary |
-| **[Lab 05](./lab05/report.md)** | Scalar Autograd vs. PyTorch | `2 -> 8 -> 1` MLP | See `lab05/report.md` | Validates custom autograd and execution/layout costs |
-| **[Lab 06](./lab06/report.md)** | 2-Stage CNN + MLflow | 49,434 params | See `lab06/report.md` | Reproducible YAML pipeline with exact checkpoint resume |
-| **[Lab 07](./lab07/report.md)** | Pruning + KD (Fashion-MNIST) | 985,866 $\to$ 98,442 params | 92.41% $\to$ 92.15% (KD) / 91.90% (50% pruned) | Structured pruning and KD yield real hardware savings |
-| **[Lab 08](./lab08/report.md)** | PTQ + ONNX Export | `baseline.onnx` / pruned / KD | 92.41% / 91.90% / 92.15% (FP32) | Quantization granularity and runtime export trade-offs |
+| **[Lab 01](./lab01/report.md)** | Logistic Regression | 31 params (~1.08 KB) | 0.033 ms / query | Deployable on low-power ARM Cortex-M |
+| **[Lab 02](./lab02/report.md)** | NumPy MLP | `W` in `[32, 64]` | 2.1x backward/forward ratio | Double GEMM workload confirms systems theory |
+| **[Lab 03](./lab03/report.md)** | Hierarchical CNN | 50,074 params (2.58 MFLOPs) | 0.88 ms, 91.35% test acc | Weight sharing beats MLP/ViT on parameter efficiency |
+| **[Lab 04](./lab04/report.md)** | Leakage-Free ETL | Adult Census | +0.41% accuracy gain | Domain feature synthesis expands linear boundary |
+| **[Lab 05](./lab05/report.md)** | Scalar Autograd vs. PyTorch | `2 -> 8 -> 1` MLP (`make_moons`) | 50.94 s vs. 0.0172 s (97.5% acc) | `torch.compile` 1.58x on fused ops; `x.t()` add 7.46x slower |
+| **[Lab 06](./lab06/report.md)** | 2-Stage CNN + MLflow | 49,434 params (977 MB RSS) | 91.40% test acc, 18.7 s/ep | 1 worker cuts data wait 15.2% → 0.9%; exact resume (0 diff) |
+| **[Lab 07](./lab07/report.md)** | Pruning + KD (Fashion-MNIST) | 985,866 → 98,442 (KD) / 474,122 (50% pruned) | 92.41% → 92.15% (KD) / 91.90% (pruned) | Structured pruning and KD yield real hardware savings |
+| **[Lab 08](./lab08/report.md)** | PTQ (`qnnpack`) + ONNX | 3.947 → 0.107 MB (student INT8, 37x smaller) | 92.43% base INT8; 92.15% student (0.088 ms ORT FP32 b=1) | Per-channel cuts MSE ~5.5x; static INT8 1.53x–2.27x faster (b=128) |
 | **[Lab 09](./lab09/report.md)** | `FlexCNN` Roofline & Energy | Apple M1 Pro (CPU) | See `lab09/report.md` | Latency, thread/batch scaling, energy, PyTorch vs. ORT |
-| **[Lab 10](./lab10/report.md)** | FastAPI + ORT + CI/CD | `baseline.onnx` (3.945 MB) | 92.41% test acc (10k) | Validated serving, Locust load test, KS/PSI drift alerts |
+| **[Lab 10](./lab10/report.md)** | FastAPI + ORT + CI/CD | `baseline.onnx` (3.945 MB) | 92.41% test acc (10k; gate ≥ 90.41%) | Validated serving, Locust load test, KS/PSI drift alerts |
 | **[Project](./project/report.md)** | `MobileNetV2` INT8 QDQ (+KD) | 2.60 MB (2,230,277 params) | 3.64 ms (1t p50), 87.65% ± 3.80% CV | Passes ≤ 5 MB & ≤ 50 ms; -2.29 pp vs. teacher (`ResNet-50`, 89.94%, 93.99 MB, 96.61 ms) |
 
 ## Quick Run — Individual Project Demo
