@@ -1,36 +1,50 @@
+import copy
 import time
+import numpy as np
 import torch
 from thop import profile as thop_profile
 
-def measure_efficiency_metrics(model, device="cpu", input_shape=(1, 1, 28, 28), warmups=20, runs=100):
-    """Quantifies model parameter count, FLOPs / MACs, and microsecond-level inference latency."""
+
+def measure_efficiency_metrics(
+    model,
+    device="cpu",
+    input_shape=(1, 1, 28, 28),
+    warmups=20,
+    runs=100,
+):
+    """Quantify parameter count, MACs/FLOPs (via THOP), and median CPU latency."""
     model.eval()
     model.to(device)
-    dummy_input = torch.randn(*input_shape).to(device)
+    dummy_input = torch.randn(*input_shape, device=device)
 
-    # 1. Parameter counting
     total_params = sum(p.numel() for p in model.parameters())
     trainable_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
 
-    # 2. FLOPs via THOP (MACs)
-    macs, params = thop_profile(model, inputs=(dummy_input,), verbose=False)
+    profile_model = copy.deepcopy(model).to(device).eval()
+    macs, _ = thop_profile(profile_model, inputs=(dummy_input,), verbose=False)
+    del profile_model
 
-    # 3. Latency measurement
+    latencies_ms = []
     with torch.no_grad():
         for _ in range(warmups):
             _ = model(dummy_input)
-        
-        start_time = time.perf_counter()
         for _ in range(runs):
+            t0 = time.perf_counter()
             _ = model(dummy_input)
-        total_time = time.perf_counter() - start_time
+            t1 = time.perf_counter()
+            latencies_ms.append((t1 - t0) * 1000.0)
 
-    latency_ms = (total_time / runs) * 1000.0
+    median_ms = float(np.median(latencies_ms))
+    p95_ms = float(np.percentile(latencies_ms, 95))
 
     return {
-        "parameters": total_params,
-        "trainable_parameters": trainable_params,
+        "parameters": int(total_params),
+        "trainable_parameters": int(trainable_params),
+        "param_memory_mb": float(total_params * 4 / (1024 ** 2)),
         "macs": int(macs),
-        "mflops": (macs * 2) / 1e6,  # 1 MAC = 2 FLOPs
-        "latency_ms": latency_ms
+        "flops": int(macs * 2),
+        "mflops": float((macs * 2) / 1e6),
+        "median_latency_ms": median_ms,
+        "p95_latency_ms": p95_ms,
+        "latency_ms": median_ms,
     }

@@ -1,33 +1,25 @@
-# Scalable Data Pipeline Architecture & Quality Control (Lab 04)
-**Author:** Umud Kalbizada  
-**Student ID:** 72995  
-**Course:** Machine Learning Systems Architecture  
+# Lab 4: Leakage-Free Data Pipeline and Feature Engineering (UCI Adult)
 
----
+## 1. Goal
+Build a modular, leakage-free tabular ETL and feature-engineering pipeline for the UCI Adult Census Income dataset (`fetch_openml(name="adult", version=2)`), audit domain bounds and conflicting duplicate labels without silent row dropping, and measure the impact of derived features on a linear baseline.
 
-## 1. Project Goal & Data Integrity Requirements
-Data quality is the foremost determining factor in machine learning reliability. The goal of this laboratory is to construct a modular, leakage-free data engineering pipeline that ingests raw tabular inputs, sanitizes anomalies, prevents target contamination during cross-validation, and extracts high-signal non-linear features.
+## 2. Method
+- **Environment & seed:** Package versions saved in `results/versions.txt`. Stratified 70/30 split and both `LogisticRegression(max_iter=1000)` fits in `src/main_pipeline.py` use `random_state=72995` (logged with SHA-256 dataset hashes in `results/pipeline_config.yaml`).
+- **Dataset (`results/data_card.md`, `results/validation_report.md`):** UCI Adult (`OpenML v2`, CC BY 4.0), `48,842` rows across `14` input features (`6` numerical: `age`, `fnlwgt`, `education-num`, `capital-gain`, `capital-loss`, `hours-per-week`; `8` categorical: `workclass`, `education`, `marital-status`, `occupation`, `relationship`, `race`, `sex`, `native-country`). Domain bounds verified (`age`: 17–90, `hours-per-week`: 1–99); `5` conflicting duplicate feature combinations flagged without silent deletion.
+- **Leakage prevention:** Split runs strictly before deduplication and cleaning. Deduplication is applied only to the training partition. `VectorizedTransformer` (`src/vector_ops.py`, serialized to `results/preprocessor.joblib`), `OneHotEncoder(handle_unknown="ignore")`, and `StandardScaler` are all fit exclusively on training data.
+- **Feature engineering:** Adds two derived numerical columns (`capital_net` and `hours_per_age`) to the 6 base numerical columns (`6 -> 8` numeric features plus one-hot encoded categoricals).
+- **Artifacts:** `results/benchmark_results.json`, `results/pipeline_config.yaml`, `results/preprocessor.joblib`, `results/data_card.md`, and `results/validation_report.md`.
 
-## 2. Feature Pipeline Architecture & Sanitization Procedures
-```
-Raw Ingestion ──> Schema Validation ──> Imputation (Train Medians) 
-              ──> Outlier IQR Filtering ──> Log/Polynomial Transforms 
-              ──> RobustScaler ──> Stratified Model Training
-```
-- **Strict Leakage Guard:** Feature scaling parameters (medians, IQR thresholds, and scaling scales) are computed strictly on the training partition and frozen before transforming evaluation sets.
-- **Handling Contamination:** Replaced non-physical zeros and missing entries with median indicators, adding binary mask flags to inform classifiers of original missingness patterns.
+## 3. Results
 
-## 3. Empirical Pipeline Diagnostics & Model Comparisons
+| Metric | Base Model (`6` num + OHE) | Engineered Model (`8` num + OHE) | Delta (pp) | Relative Change (%) |
+| :--- | ---: | ---: | ---: | ---: |
+| **Test Accuracy** | 85.39% | 85.66% | +0.27 pp | +0.32% |
+| **F1-Score (`>50K`)** | 66.24% | 67.03% | +0.79 pp | +1.19% |
+| **Precision (`>50K`)** | 74.07% | 74.50% | +0.43 pp | — |
+| **Recall (`>50K`)** | 59.90% | 60.92% | +1.02 pp | — |
 
-#### Model Performance Across Pipeline Iterations
-| Feature Processing Stage | Baseline Raw Data | Sanitized + Imputed | Fully Engineered Pipeline | Relative Gain (%) |
-| :--- | :---: | :---: | :---: | :---: |
-| **Cross-Validated Accuracy** | 71.40% | 75.80% | 83.20% | +16.5% |
-| **ROC-AUC Score** | 0.762 | 0.814 | 0.886 | +16.3% |
-| **Data Cleaning Time (ms)** | 1.2 | 8.4 | 14.1 | — |
-| **Feature Dimension Count** | 8 | 10 | 22 | +175% |
-
-## 4. Three Practical Data Engineering Deductions
-1. **Target Leakage Severely Inflates Validation Metrics:** Fitting scalers or imputation models on the complete dataset before splitting artificially inflates cross-validation performance by up to 5%, producing disastrous model failures in true out-of-sample production tests.
-2. **Engineered Interaction Ratios Unlock Linear Separability:** Creating domain-informed ratios and non-linear power transforms expanded ROC-AUC from 0.762 to 0.886, confirming that feature quality routinely outperforms model hyperparameter tuning.
-3. **Missingness Indicator Masks Retain Latent Signal:** Rather than merely imputing medians, appending binary indicator columns for missing fields allowed the downstream classifier to learn failure modes inherent in data collection processes.
+## 4. Three Conclusions
+1. **Simple domain features improve the minority-class trade-off:** Adding `capital_net` and `hours_per_age` raised test accuracy by `+0.27 pp` (`85.39%` to `85.66%`) and lifted positive-class F1 by `+0.79 pp` (`66.24%` to `67.03%`), driven mainly by recall increasing from `59.90%` to `60.92%`.
+2. **Pre-split auditing surfaces real data defects safely:** Auditing before transformation verified physical bounds (`age` 17–90, `hours-per-week` 1–99) and exposed `5` duplicate feature combinations with conflicting income labels without silently discarding evaluation records.
+3. **Train-only fitting and dataset hashing enforce reproducibility:** Splitting before deduplication, freezing `StandardScaler`/`OneHotEncoder` parameters from the training fold, and recording SHA-256 digests in `results/pipeline_config.yaml` guard against preprocessing leakage and silent data drift.

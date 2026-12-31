@@ -29,9 +29,9 @@ This portfolio covers ten systems-aware ML lab investigations plus an end-to-end
 | Investigation | Architecture / Scope | Model Footprint | Latency / Metric | Key Insight |
 | :--- | :--- | :--- | :--- | :--- |
 | **[Lab 01](./lab01/report.md)** | LR + Random Forest (100 trees) | 1.08 KB (LR) / 284.09 KB (RF) | 0.021 ms (LR, 0.9415) / 0.998 ms (RF, 0.9357) | LR fits TinyML size (<= 100 KB); RF exceeds it |
-| **[Lab 02](./lab02/report.md)** | NumPy MLP | `W` in `[32, 64]` | 2.1x backward/forward ratio | Double GEMM workload confirms systems theory |
-| **[Lab 03](./lab03/report.md)** | Hierarchical CNN | 50,074 params (2.58 MFLOPs) | 0.88 ms, 91.35% test acc | Weight sharing beats MLP/ViT on parameter efficiency |
-| **[Lab 04](./lab04/report.md)** | Leakage-Free ETL | Adult Census | +0.41% accuracy gain | Domain feature synthesis expands linear boundary |
+| **[Lab 02](./lab02/report.md)** | NumPy MLP (`tanh` + softmax) | `W` in `[32, 64]` | 1.02x bwd/fwd (97.41% peak acc) | All 12 finite-diff checks `< 1e-6`; `lr` dominates 50-ep convergence |
+| **[Lab 03](./lab03/report.md)** | Hierarchical CNN (`UmudConvClassifier`) | 49,434 params (3.71 MFLOPs) | 0.228 ms (`b=1`), 87.32% test acc (5 ep) | Weight sharing beats MLP/ViT on parameter efficiency |
+| **[Lab 04](./lab04/report.md)** | Leakage-Free ETL (UCI Adult) | 48,842 rows, 14 features | 85.39% → 85.66% (+0.27 pp acc, +0.79 pp F1) | Train-only fitting + `capital_net` / `hours_per_age` |
 | **[Lab 05](./lab05/report.md)** | Scalar Autograd vs. PyTorch | `2 -> 8 -> 1` MLP (`make_moons`) | 50.94 s vs. 0.0172 s (97.5% acc) | `torch.compile` 1.58x on fused ops; `x.t()` add 7.46x slower |
 | **[Lab 06](./lab06/report.md)** | 2-Stage CNN + MLflow | 49,434 params (977 MB RSS) | 91.40% test acc, 18.7 s/ep | 1 worker cuts data wait 15.2% → 0.9%; exact resume (0 diff) |
 | **[Lab 07](./lab07/report.md)** | Pruning + KD (Fashion-MNIST) | 985,866 → 98,442 (KD) / 474,122 (50% pruned) | 92.41% → 92.15% (KD) / 91.90% (pruned) | Structured pruning and KD yield real hardware savings |

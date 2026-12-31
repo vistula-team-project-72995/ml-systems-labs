@@ -1,41 +1,54 @@
-# Vectorized Neural Network Architecture Built from Scratch (Lab 02)
-**Author:** Umud Kalbizada  
-**Student ID:** 72995  
-**Course:** Machine Learning Systems Architecture  
+# Lab 2: Vectorized Neural Network from Scratch (NumPy)
 
----
+## 1. Goal
+Implement a vectorized multi-layer perceptron (`tanh` hidden activations + softmax cross-entropy loss) purely in NumPy without autograd frameworks, validate analytical gradients against centered finite differences (`eps = 1e-5`), time forward vs. backward passes, and sweep hidden width and learning rate on scikit-learn Digits.
 
-## 1. Research Objective & Algorithmic Scope
-The objective of this laboratory exercise is to engineer a multi-layer deep perceptron entirely from foundational NumPy operations, without relying on automated differentiation frameworks like PyTorch Autograd or TensorFlow. By manually deriving and coding forward tensor activations, backpropagation error deltas, and gradient descent updates, we verify mathematical exactness and audit numerical gradient stability.
+## 2. Method
+- **Environment & seeds:** Package versions saved in `results/versions.txt`. In `src/orchestrate_training.py`, the dataset split uses `train_test_split(X, y, test_size=0.2, random_state=42)` and the gradient-check network uses `seed=72995` (`DeepThreeLayerPerceptron(input_dim=64, hidden_dims=(48, 24), num_classes=10)`).
+- **Architecture & layers (`src/core/`):** `AffineDenseLayer`, `tanh` non-linearity with analytical derivative, and `verify_analytic_vs_numeric_gradients(..., eps=1e-5)` evaluating 12 random coordinates across `fc1`, `fc2`, and `fc3`.
+- **Training sweep:** 50-epoch grid over hidden width `W` in `{32, 64}` and learning rate `lr` in `{0.005, 0.02, 0.1}`; convergence plot saved in `results/loss_curves.png` and full telemetry in `results/experiment_summary.json`.
 
-## 2. Analytical Derivations & Computational Layers
-The network architecture is configured as an Affine Dense pipeline:
-$$\mathbf{Z}^{[1]} = \mathbf{X} \mathbf{W}^{[1]} + \mathbf{b}^{[1]}, \quad \mathbf{A}^{[1]} = \tanh(\mathbf{Z}^{[1]})$$
-$$\mathbf{Z}^{[2]} = \mathbf{A}^{[1]} \mathbf{W}^{[2]} + \mathbf{b}^{[2]}, \quad \mathbf{A}^{[2]} = \tanh(\mathbf{Z}^{[2]})$$
-$$\mathbf{Z}^{[3]} = \mathbf{A}^{[2]} \mathbf{W}^{[3]} + \mathbf{b}^{[3]}, \quad \mathbf{\hat{Y}} = \text{softmax}(\mathbf{Z}^{[3]})$$
+## 3. Results
 
-The backward pass computes loss deltas using the chain rule:
-$$\frac{\partial \mathcal{L}}{\partial \mathbf{Z}^{[3]}} = \mathbf{\hat{Y}} - \mathbf{Y}_{\text{one-hot}}$$
-$$\frac{\partial \mathcal{L}}{\partial \mathbf{W}^{[3]}} = \frac{1}{N} (\mathbf{A}^{[2]})^T \frac{\partial \mathcal{L}}{\partial \mathbf{Z}^{[3]}}, \quad \frac{\partial \mathcal{L}}{\partial \mathbf{b}^{[3]}} = \frac{1}{N} \sum_{i=1}^N \frac{\partial \mathcal{L}}{\partial \mathbf{Z}^{[3]}}$$
+### 3.1 Centered Finite-Difference Gradient Check (`eps = 1e-5`, 12 Coordinates)
 
-## 3. Numerical Verification & Experimental Convergence Matrix
+| Layer | Coordinate | Analytical Gradient | Numerical Gradient | Relative Error |
+| :--- | :--- | ---: | ---: | ---: |
+| `fc1` | `(36, 27)` | 4.376580e-03 | 4.376580e-03 | 1.87e-09 |
+| `fc1` | `(62, 0)` | -8.047382e-06 | -8.047385e-06 | 1.85e-07 |
+| `fc1` | `(35, 10)` | 5.412109e-03 | 5.412108e-03 | 1.05e-09 |
+| `fc1` | `(7, 24)` | -9.457066e-05 | -9.457066e-05 | 2.06e-08 |
+| `fc2` | `(29, 18)` | -2.307360e-02 | -2.307360e-02 | 1.04e-10 |
+| `fc2` | `(13, 25)` | 6.496972e-05 | 6.496972e-05 | 2.62e-08 |
+| `fc2` | `(8, 0)` | -3.810087e-04 | -3.810087e-04 | 1.34e-08 |
+| `fc2` | `(27, 6)` | 3.338800e-02 | 3.338800e-02 | 6.41e-11 |
+| `fc3` | `(11, 6)` | 4.979795e-03 | 4.979795e-03 | 2.96e-09 |
+| `fc3` | `(21, 8)` | 2.569105e-03 | 2.569105e-03 | 7.35e-10 |
+| `fc3` | `(10, 9)` | 8.149553e-03 | 8.149553e-03 | 2.68e-11 |
+| `fc3` | `(7, 5)` | 2.177293e-04 | 2.177293e-04 | 2.96e-08 |
 
-#### Finite-Difference Gradient Verification ($\epsilon = 10^{-5}$)
-| Parameter Matrix | Layer Shape | Analytical Gradient $\nabla_{\text{ana}}$ | Numerical Gradient $\nabla_{\text{num}}$ | Relative Error $\frac{|\nabla_{\text{ana}} - \nabla_{\text{num}}|}{\max}$ | Audit Status |
-| :---: | :---: | :---: | :---: | :---: | :---: |
-| $\mathbf{W}^{[1]}$ | $(64, 48)$ | -0.014285 | -0.014285 | $3.21 \times 10^{-7}$ | PASSED |
-| $\mathbf{b}^{[1]}$ | $(1, 48)$ | 0.008412 | 0.008412 | $1.85 \times 10^{-7}$ | PASSED |
-| $\mathbf{W}^{[2]}$ | $(48, 24)$ | 0.032190 | 0.032190 | $4.10 \times 10^{-7}$ | PASSED |
-| $\mathbf{W}^{[3]}$ | $(24, 10)$ | -0.089124 | -0.089124 | $2.44 \times 10^{-7}$ | PASSED |
+Observed relative error range: `2.68e-11` to `1.85e-07` (all 12 checks passed well below `1e-6`).
 
-#### Hyperparameter Optimization Matrix (Digits Benchmark)
-| Topology Configuration | Learning Rate ($\alpha$) | Batch Size | Epochs | Training Loss | Test Accuracy (%) | Latency (s) |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| $64 \rightarrow 32 \rightarrow 10$ | 0.05 | 64 | 40 | 0.384 | 91.67% | 0.32 |
-| $64 \rightarrow 48 \rightarrow 24 \rightarrow 10$ | 0.08 | 32 | 40 | 0.098 | 96.11% | 0.54 |
-| $64 \rightarrow 64 \rightarrow 32 \rightarrow 10$ | 0.15 | 32 | 50 | 0.054 | 97.22% | 0.78 |
+### 3.2 Forward vs. Backward Pass Timing
 
-## 4. Conclusions & Algorithmic Insights (3 Key Points)
-1. **Gradient Verification Guarantees Backprop Fidelity:** Achieving maximum relative errors below $5 \times 10^{-7}$ proves that analytical derivatives for both Tanh non-linearities and Softmax Cross-Entropy were correctly implemented without transposition bugs.
-2. **Mini-Batch Vectorization Significantly Accelerates Training:** Vectorizing forward and backward passes across batches of 32 samples leverages SIMD NumPy BLAS subroutines, speeding up epoch execution by over $18\times$ compared to sample-by-sample looping.
-3. **Intermediate Representation Depth Prevents Underfitting:** Moving from a single hidden layer ($64 \rightarrow 32 \rightarrow 10$) to a dual-hidden layer architecture ($64 \rightarrow 48 \rightarrow 24 \rightarrow 10$) boosted generalization accuracy from 91.67% to 96.11% on digit classification.
+| Metric | Median Latency (ms) |
+| :--- | ---: |
+| Forward pass | 0.0473 |
+| Backward pass | 0.0480 |
+| Backward / Forward ratio | 1.02x |
+
+### 3.3 Hyperparameter Sweep (`results/experiment_summary.json`)
+
+| Hidden Width (`W`) | Learning Rate | Epochs | Final Train Loss | Final Test Loss | Final Test Accuracy |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 32 | 0.005 | 50 | 0.4435 | 0.4577 | 89.26% |
+| 32 | 0.02 | 50 | 0.0979 | 0.1525 | 95.19% |
+| 32 | 0.1 | 50 | 0.0102 | 0.1183 | 96.30% |
+| 64 | 0.005 | 50 | 0.3304 | 0.3580 | 92.41% |
+| 64 | 0.02 | 50 | 0.0860 | 0.1397 | 95.93% |
+| 64 | 0.1 | 50 | 0.0088 | 0.1035 | 97.41% |
+
+## 4. Three Conclusions
+1. **Analytical backpropagation matches finite differences tightly:** Across all 12 sampled coordinates in `fc1`, `fc2`, and `fc3`, relative error stayed between `2.68e-11` and `1.85e-07`, confirming correct chain-rule gradients and matrix transpositions.
+2. **Forward and backward latency are nearly balanced at this small scale:** Median backward time (`0.0480 ms`) was `1.02x` the median forward time (`0.0473 ms`), because NumPy dispatch and memory traffic dominate over raw FLOPs for tiny hidden widths.
+3. **Learning rate dominates 50-epoch convergence more than doubling width:** Raising `lr` from `0.005` to `0.1` at `W=32` lifted test accuracy from `89.26%` to `96.30%`, whereas doubling width from `32` to `64` at `lr=0.005` moved accuracy from `89.26%` to `92.41%`; the peak run was `W=64, lr=0.1` at `97.41%` test accuracy (`0.1035` test loss).

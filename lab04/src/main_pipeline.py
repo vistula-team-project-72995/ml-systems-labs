@@ -11,7 +11,14 @@ from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_score
-from core_engine.vector_ops import VectorizedTransformer
+import sys
+from pathlib import Path
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+RESULTS_DIR = SCRIPT_DIR.parent / "results"
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+sys.path.insert(0, str(SCRIPT_DIR))
+from vector_ops import VectorizedTransformer
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger("UmudPipeline")
@@ -39,7 +46,7 @@ def main():
         f"- Duplicate conflict rows: {(confl > 1).sum()} feature combinations detected.",
         "- Retention: 100% rows preserved without silent deletion."
     ]
-    with open("documentation/validation_report.md", "w", encoding="utf-8") as f:
+    with open(RESULTS_DIR / "validation_report.md", "w", encoding="utf-8") as f:
         f.write("\n".join(val_text) + "\n")
 
     # Split 70/30 stratified BEFORE cleaning
@@ -65,7 +72,7 @@ def main():
     X_train_clean = X_train.pipe(engine.pipe_clean)
     X_test_clean = X_test.pipe(engine.pipe_clean)
 
-    joblib.dump(engine, "artifacts/preprocessor.joblib")
+    joblib.dump(engine, RESULTS_DIR / "preprocessor.joblib")
 
     # Baseline Model Evaluation
     ohe = OneHotEncoder(handle_unknown="ignore", sparse_output=False)
@@ -115,7 +122,7 @@ def main():
             "f1_gain": round(m2["f1"] - m1["f1"], 4)
         }
     }
-    with open("artifacts/benchmark_results.json", "w", encoding="utf-8") as f:
+    with open(RESULTS_DIR / "benchmark_results.json", "w", encoding="utf-8") as f:
         json.dump(benchmark_out, f, indent=4)
 
     tr_hash = hashlib.sha256(pd.concat([X_train_clean, y_train], axis=1).to_csv(index=False).encode("utf-8")).hexdigest()
@@ -133,7 +140,7 @@ def main():
         },
         "evaluation": benchmark_out
     }
-    with open("config_env/pipeline_config.yaml", "w", encoding="utf-8") as f:
+    with open(RESULTS_DIR / "pipeline_config.yaml", "w", encoding="utf-8") as f:
         yaml.dump(cfg, f, default_flow_style=False, sort_keys=False)
     logger.info("Vectorized pipeline execution completed.")
 

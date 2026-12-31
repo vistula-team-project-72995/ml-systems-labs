@@ -1,26 +1,50 @@
 {
-    "MLP": {
-        "parameters": 235146,
-        "thop_macs": 234752,
-        "thop_flops": 469504,
-        "median_latency_b1_ms": 0.08929998148232698,
-        "median_latency_b128_ms": 0.3758000675588846,
-        "test_accuracy": 87.93
-    },
-    "CNN": {
-        "parameters": 20490,
-        "thop_macs": 1031744,
-        "thop_flops": 2063488,
-        "median_latency_b1_ms": 0.12889993377029896,
-        "median_latency_b128_ms": 5.765500012785196,
-        "test_accuracy": 89.47
-    },
-    "Attention": {
-        "parameters": 70794,
-        "thop_macs": 591488,
-        "thop_flops": 1182976,
-        "median_latency_b1_ms": 1.4032500330358744,
-        "median_latency_b128_ms": 3.6724999081343412,
-        "test_accuracy": 83.73
-    }
+  "MLP": {
+    "class_name": "UmudDenseNetwork",
+    "parameters": 219250,
+    "trainable_parameters": 219250,
+    "param_memory_mb": 0.8364,
+    "thop_macs": 219600,
+    "thop_flops": 439200,
+    "mflops": 0.4392,
+    "median_latency_b1_ms": 0.0482,
+    "p95_latency_b1_ms": 0.0486,
+    "median_latency_b128_ms": 0.2873,
+    "process_rss_mb": 661.73,
+    "test_accuracy": 88.01,
+    "epochs": 5,
+    "seed": 42
+  },
+  "CNN": {
+    "class_name": "UmudConvClassifier",
+    "parameters": 49434,
+    "trainable_parameters": 49434,
+    "param_memory_mb": 0.1886,
+    "thop_macs": 1853280,
+    "thop_flops": 3706560,
+    "mflops": 3.7066,
+    "median_latency_b1_ms": 0.2279,
+    "p95_latency_b1_ms": 0.2866,
+    "median_latency_b128_ms": 9.9169,
+    "process_rss_mb": 867.55,
+    "test_accuracy": 87.32,
+    "epochs": 5,
+    "seed": 42
+  },
+  "ViT": {
+    "class_name": "UmudPatchTransformer",
+    "parameters": 71946,
+    "trainable_parameters": 71946,
+    "param_memory_mb": 0.2745,
+    "thop_macs": 595584,
+    "thop_flops": 1191168,
+    "mflops": 1.1912,
+    "median_latency_b1_ms": 0.5476,
+    "p95_latency_b1_ms": 0.6108,
+    "median_latency_b128_ms": 12.9786,
+    "process_rss_mb": 890.52,
+    "test_accuracy": 86.13,
+    "epochs": 5,
+    "seed": 42
+  }
 }

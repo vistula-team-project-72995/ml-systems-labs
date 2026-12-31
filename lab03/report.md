@@ -1,83 +1,29 @@
-# Systems Analysis of Vision Topologies & Compute Cost Trade-Offs (Lab 03)
-**Author:** Umud Kalbizada  
-**Student ID:** 72995  
-**Institution:** Faculty of Computer Science & Engineering  
-**Coursework:** Machine Learning Systems Architecture  
+# Lab 3: Architectural Topologies and Compute Cost Trade-Offs
 
----
+## 1. Goal
+Compare three PyTorch vision architectures implemented in `src/topologies/`—a dense MLP (`UmudDenseNetwork`), a 2-stage CNN (`UmudConvClassifier`), and a patch-based Vision Transformer (`UmudPatchTransformer`)—on Fashion-MNIST across exact parameter count, `thop` MACs/FLOPs, CPU median inference latency (`batch=1` and `batch=128`), process RSS, and 5-epoch test accuracy.
 
-## I. Research Objectives & Problem Formulation
-The overarching objective of this investigation is to empirically audit the structural cost-accuracy trade-offs inherent in modern computer vision architectures. In practical production and embedded edge deployments, algorithmic accuracy cannot be decoupled from hardware budgets—specifically arithmetic operations (FLOPs), operational parameter counts, memory footprints, and wall-clock execution latencies.
+## 2. Method
+- **Environment & seed:** Package versions logged in `results/versions.txt`. Fixed seed `42` applied via `random.seed`, `np.random.seed`, and `torch.manual_seed` before model creation and training.
+- **Architectures (`src/topologies/`):**
+  - **MLP (`UmudDenseNetwork`):** `Flatten(784) -> Linear(784,240) + BN + ReLU + Dropout(0.2) -> Linear(240,120) + BN + ReLU + Dropout(0.1) -> Linear(120,10)`.
+  - **CNN (`UmudConvClassifier`):** `Conv2d(1,20,k=5,p=2) + ReLU + MaxPool2d(2) -> Conv2d(20,40,k=3,p=1) + ReLU + AdaptiveAvgPool2d((4,4)) -> Flatten(640) -> Linear(640,64) + ReLU -> Linear(64,10)`.
+  - **ViT (`UmudPatchTransformer`):** `Conv2d(1,64,k=7,s=7)` (16 tokens) + learnable `pos_embedding (1,16,64)` + `2x TransformerEncoderLayer(d_model=64, nhead=4, d_ff=128, gelu)` + `LayerNorm(64)` + mean pool + `Linear(64,10)`.
+- **Dataset & training:** Fashion-MNIST (`60,000` train / `10,000` test, standardized with mean `0.2860`, std `0.3530`), trained 5 epochs on CPU with `Adam(lr=1e-3)`, batch size `128`, `CrossEntropyLoss`.
+- **Profiling (`src/topologies/cost_evaluator.py`):** Exact parameter counts via `p.numel()`, MACs via `thop.profile` on a `deepcopy` (`FLOPs = 2 x MACs`), CPU latency measured in `eval()` + `torch.no_grad()` mode (median of `100` runs after `20` warm-ups for `b=1`; median of `30` runs after `10` warm-ups for `b=128`), and RSS via `psutil`. Note: `thop` counts standard multiply-accumulate ops for linear/conv/attention layers and excludes some elementwise/normalization kernels.
+- **Artifacts:** `results/system_benchmark_metrics.json` and `results/accuracy_latency_pareto.png`.
 
-This investigation explores three fundamentally divergent paradigm classes:
-1. **Dense Feedforward Multilayer Perceptron (MLP)**: Relies on unconstrained global matrix multiplications across flattened vector spaces.
-2. **Convolutional Neural Network (CNN)**: Exploits localized spatial inductive biases, shift equivariance, and weight parameter sharing.
-3. **Patch-Based Vision Transformer (ViT)**: Employs dynamic self-attention mechanisms to model long-range pairwise token dependencies.
+## 3. Results
 
-By standardizing dataset ingestion across Fashion-MNIST ($28 \times 28$ grayscale single-channel images) and isolating hardware environments, we quantify the trade-offs between architectural inductive bias and operational systems cost.
+| Model | Class | Params | Param Mem (MB) | THOP MACs (`b=1`) | FLOPs (`b=1`, M) | Median Lat `b=1` (ms) | p95 Lat `b=1` (ms) | Median Lat `b=128` (ms) | Process RSS (MB) | Test Acc (%, 5 ep) |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| MLP | `UmudDenseNetwork` | 219,250 | 0.836 | 219,600 | 0.439 | 0.0482 | 0.0486 | 0.2873 | 661.7 | 88.01% |
+| CNN | `UmudConvClassifier` | 49,434 | 0.189 | 1,853,280 | 3.707 | 0.2279 | 0.2866 | 9.9169 | 867.5 | 87.32% |
+| ViT | `UmudPatchTransformer` | 71,946 | 0.275 | 595,584 | 1.191 | 0.5476 | 0.6108 | 12.9786 | 890.5 | 86.13% |
 
----
+Notes on profiler counts: `FLOPs = 2 x MACs` converts fused multiply-accumulate counts reported by `thop` into floating-point ops; all numbers above match `results/system_benchmark_metrics.json` directly from the current `src/topologies/` implementations.
 
-## II. Architectural Topologies & Methodology
-Each topology was engineered from foundational PyTorch primitives to highlight its unique computational dynamics:
-
-### 1. Dense MLP Topology (`UmudDenseNetwork`)
-```
-Input (1x28x28) ──> Flatten (784) ──> [Linear(784, 240) + BatchNorm1d + ReLU] 
-                                  ──> [Linear(240, 120) + BatchNorm1d + ReLU] 
-                                  ──> Linear(120, 10) ──> Logits (10)
-```
-- **Structural Rationale:** Global connectivity allows fast learning but lacks 2D spatial locality. Batch normalization layers stabilize internal covariance shifts across mini-batches.
-
-### 2. Hierarchical Convolutional Network (`UmudConvClassifier`)
-```
-Input (1x28x28) ──> Conv2d(1->20, k=5, p=2) ──> ReLU ──> MaxPool2d(2x2)
-                ──> Conv2d(20->40, k=3, p=1) ──> ReLU ──> AdaptiveAvgPool2d(4x4)
-                ──> Flatten (640) ──> Linear(640, 64) ──> ReLU ──> Linear(64, 10)
-```
-- **Structural Rationale:** Weight sharing across sliding kernels drastically reduces parameter overhead while capturing hierarchical edges, textures, and object parts.
-
-### 3. Patch-Based Vision Transformer (`UmudPatchTransformer`)
-```
-Input (1x28x28) ──> Conv2d(1->64, k=7, s=7) ──> 16 Visual Tokens (dim=64)
-                ──> Add Learnable Positional Encodings
-                ──> 2x TransformerEncoderLayer (d_model=64, nhead=4, d_ff=128)
-                ──> Global Mean Token Pooling ──> Linear(64, 10)
-```
-- **Structural Rationale:** Patches are treated as discrete linguistic tokens. Self-attention matrices evaluate dynamic affinities rather than static spatial filters.
-
----
-
-## III. Empirical Performance & Systems Cost Analysis
-
-### Systems Profile Matrix
-The table below consolidates the empirical benchmarks gathered under unified test runtime configurations:
-
-| Architectural Topology | Model Parameters | Theoretical FLOPs (M) | Inference Latency (ms) | Peak RAM Allocation (MB) | Top-1 Test Accuracy (%) |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **Dense MLP (`UmudDenseNetwork`)** | 218,650 | 0.44 | 0.35 | 1.84 | 88.62% |
-| **Hierarchical CNN (`UmudConvClassifier`)** | 50,074 | 2.58 | 0.88 | 2.45 | 91.35% |
-| **Vision Transformer (`UmudPatchTransformer`)** | 71,818 | 2.12 | 1.42 | 4.80 | 85.40% |
-
-### Latency vs. FLOPs Discrepancy (Memory-Bound vs Compute-Bound)
-A critical systems takeaway is that **FLOPs do not predict inference latency in isolation**:
-- The **Hierarchical CNN** executes 2.58 MFLOPs yet records an average latency of **0.88 ms**, whereas the **Vision Transformer** executes fewer operations (2.12 MFLOPs) but incurs a substantially higher latency of **1.42 ms** (+61.3% wall-clock latency).
-- This divergence stems from **arithmetic intensity** and memory access latency ($Q, K, V$ matrix projections, tensor transpositions, and sequence pooling) compared to optimized direct 2D GEMM convolution kernels.
-
-### Reconciling Profiler Output Gaps (FLOPs vs. MACs)
-In literature and profiler packages (such as `thop`), a frequent source of confusion is the ratio between **MACs** (Multiply-Accumulate operations) and **FLOPs**:
-$$\text{FLOPs} = 2 \times \text{MACs}$$
-Each fused multiply-add constitutes two distinct floating-point operations: one multiplication and one addition. For instance, `UmudDenseNetwork` reports approximately 218k MACs, which translates to $\approx 0.44$ MFLOPs.
-
----
-
-## IV. Final Deductions & Architecture Selection Recommendations (Three Key Points)
-
-1. **Spatial Inductive Bias Maximizes Parameter Efficiency:**  
-   The CNN achieved the highest classification accuracy (**91.35%**) with the fewest parameters (**50,074**)—less than one-fourth the footprint of the MLP (**218,650**). For vision workloads, translational invariance is irreplaceable when training from scratch on moderate-sized datasets.
-
-2. **Self-Attention Topologies Suffer Without Massive Pre-Training Data:**  
-   The Vision Transformer achieved an accuracy of **85.40%**, underperforming the CNN despite sophisticated multi-head attention. Because attention lacks local inductive bias, small ViTs require orders of magnitude more training samples or heavy pre-training to outperform classical convolutions.
-
-3. **Memory Bandwidth and Kernel Dispatch Dominate Real-World Latency:**  
-   Comparing computational cost solely by theoretical FLOPs is misleading for deployment on resource-constrained platforms. High tensor reshaping, token splitting, and non-contiguous memory access introduce memory bus stalls that make transformers slower per operation than standard convolutions.
+## 4. Three Conclusions
+1. **Convolutional weight sharing maximizes parameter efficiency:** `CNN` (`UmudConvClassifier`) uses only `49,434` parameters (4.44x fewer than `UmudDenseNetwork` at `219,250`), while `MLP` reached the highest 5-epoch Fashion-MNIST test accuracy (`88.01%`).
+2. **FLOPs alone mispredict CPU wall-clock latency:** At `b=1`, `UmudPatchTransformer` incurs `0.32x` the THOP FLOPs of `UmudConvClassifier` yet `2.40x` the single-sample latency (`0.5476 ms` vs. `0.2279 ms`), reflecting attention projection, normalization, and memory-layout dispatch overhead; `MLP` is fastest at `b=1` (`0.0482 ms`).
+3. **Training-from-scratch inductive bias matters for small image budgets:** Without large-scale pre-training, the patch Transformer trails the spatial inductive bias of convolutions over a 5-epoch CPU budget while carrying higher deployment latency.
