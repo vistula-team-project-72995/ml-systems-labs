@@ -1,6 +1,6 @@
 # Individual Project Proposal: compact on-device clothing classifier
 
-**Student:** Umud Kalbizada  **Student ID:** 72995  **Course:** Machine Learning Systems (Lab 6)  **Status:** draft, not yet approved
+**Student:** Umud Kalbizada  **Student ID:** 72995  **Course:** Machine Learning Systems (Lab 6)  **Status:** archived initial Fashion-MNIST draft (superseded by the approved `ARMammadli/azerbaijani-cuisine` project in `../project/report.md` and `../project/data_card.md`)
 
 ## 1. Problem
 Retail and wardrobe apps need to recognise garment categories (shirt, sneaker, bag, ...) directly on the phone, for

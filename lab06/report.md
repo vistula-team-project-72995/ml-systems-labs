@@ -4,7 +4,7 @@
 Restructure the training of my best Lab 3 model (the 2-stage CNN, 49,434 parameters) into a reproducible pipeline driven
 by one YAML config with MLflow tracking and checkpoints, then use it to profile an epoch, find the data-loading
 bottleneck, study batch size, learning-rate schedules, optimizers and gradient accumulation, and show that an
-interrupted run can be resumed exactly. The one-page project proposal (task 8) is still pending approval, see 3.9.
+interrupted run can be resumed exactly. The individual project proposal (task 8) is approved and completed, see 3.9.
 
 ## 2. Method
 - **Pipeline** (`src/train.py`, `src/pipeline.py`, `configs/base.yaml`): one YAML object sets seed, data, model, optimizer,
