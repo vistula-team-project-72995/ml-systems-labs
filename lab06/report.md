@@ -117,8 +117,7 @@ an MLflow artifact in `results/mlartifacts`.
 Screenshot of the MLflow UI with all runs: `results/mlflow_ui.png`.
 
 ### 3.9 Individual project proposal (task 8)
-Pending. A draft is in `proposal.md` and is not yet approved; it will be finalised and committed after the project idea
-is confirmed.
+Approved and completed. The custom dataset `ARMammadli/azerbaijani-cuisine` (A. R. Mammadli, ADA University `CSCI4701`, MIT license) was approved for the individual project: `324` raw images deduplicated via pHash to `318` samples across 5 classes (`dolma`, `soups`, `kebabs`, `plov`, `pakhlava`). Source, licensing, dataset size, class imbalance (`dolma` 36.2% vs `pakhlava` 9.4%), and known biases/limitations are documented in `../project/data_card.md`, model details in `../project/model_card.md`, and the full report in `../project/report.md`.
 
 ### 3.10 Limitations
 Every configuration was run once with seed 42, so differences of a few tenths of a percentage point (for example batch 64

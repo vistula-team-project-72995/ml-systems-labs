@@ -136,8 +136,7 @@ second on the target chip, which I did not measure.
 | TinyML | distilled student with static int8 quantization, not yet deployable as measured | the only variant near the 100 KB limit (99.2 KB payload, 106.7 KB as a PyTorch file) with a small activation memory (13.3 KB); a smaller student or 4-bit weights would be needed for a safe margin and the latency on a real microcontroller is untested |
 
 ### 3.8 Individual project milestone (task 6)
-Pending: it depends on the project topic, which is waiting for approval (see Lab 6, task 8). It will be committed once the topic is
-confirmed.
+Approved and completed. Following approval of the `ARMammadli/azerbaijani-cuisine` dataset (see Lab 6, task 8), the compression, quantization, and ONNX export milestone is implemented in `../project/`: a fine-tuned `ResNet-50` teacher (`89.94%` 5-fold CV, `93.99 MB`, `96.61 ms`) was distilled into a `MobileNetV2` student (`2,230,277` params) and exported as a static INT8 QDQ ONNX model (`2.60 MB`, `3.64 ms` CPU 1t p50, `87.65% ± 3.80%` 5-fold CV). See `../project/report.md`, `../project/model_card.md`, and `../project/data_card.md`.
 
 ### 3.9 Limitations
 All models come from one seed, and all timings from one Mac with one thread, so the latency conclusions describe PyTorch's qnnpack
