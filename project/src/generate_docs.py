@@ -64,7 +64,7 @@ python -c "from huggingface_hub import snapshot_download; snapshot_download('{ds
 python project/src/prepare_data.py
 {F}
 """
-    (proj / "DATA_CARD.md").write_text(text.strip() + "\n", encoding="utf-8")
+    (proj / "data_card.md").write_text(text.strip() + "\n", encoding="utf-8")
 
 
 def write_model_card(proj: Path, ds: dict, m: dict, per_class_table: str) -> None:
@@ -109,7 +109,7 @@ def write_model_card(proj: Path, ds: dict, m: dict, per_class_table: str) -> Non
 - Latency measured on Apple Silicon ARM64 CPU via ONNX Runtime — real mid-range phones will differ.
 - **Input:** float32 `input` `[1, 3, 224, 224]` (RGB resize 256, center-crop 224, `[0,1]`, ImageNet norm). **Output:** `logits` `[1, 5]` ordered `{classes}`.
 """
-    (proj / "MODEL_CARD.md").write_text(text.strip() + "\n", encoding="utf-8")
+    (proj / "model_card.md").write_text(text.strip() + "\n", encoding="utf-8")
 
 
 def build_report_tables(m: dict) -> tuple[str, str]:
@@ -184,7 +184,7 @@ def write_report(proj: Path, ds: dict, tm: dict, m: dict, main_table: str, paire
 FP32 students passed the `-2 pp` gap (`{s_f32_nokd['paired_delta_vs_teacher']['acc_delta_pp_mean']:+.2f}` no KD, `{s_f32_kd['paired_delta_vs_teacher']['acc_delta_pp_mean']:+.2f}` +KD); static `MinMax` INT8 pushed it just past `-2 pp`.
 
 ## 2. Dataset Audit & Setup
-- pHash (`d ≤ {ds['phash_threshold']}`) removed `{ds['n_removed']}` near-duplicates (`4` crossed original splits), leaving `{ds['n_dedup']}` images in stratified 5-fold CV (`splits/splits.json`, seed `{ds['seed']}`). See [`DATA_CARD.md`](DATA_CARD.md) and [`MODEL_CARD.md`](MODEL_CARD.md).
+- pHash (`d ≤ {ds['phash_threshold']}`) removed `{ds['n_removed']}` near-duplicates (`4` crossed original splits), leaving `{ds['n_dedup']}` images in stratified 5-fold CV (`splits/splits.json`, seed `{ds['seed']}`). See [`data_card.md`](data_card.md) and [`model_card.md`](model_card.md).
 - Dropped optional Wikimedia Baku landmarks; skipped extra dish photos since teacher (`{t['acc_mean']*100:.2f}%`) stayed below the 97% ceiling trigger; used ImageNet normalization for pretrained backbones.
 - **Models:** Frozen `MobileNetV2` linear probe; `ResNet-50` teacher (`{t['params']:,}` params, 3+12 epochs); `MobileNetV2` students (`{best['params']:,}` params, 5 folds × 3 seeds, 3+17 epochs) with/without KD (`T={m['kd']['temp']}, α={m['kd']['alpha']}`); ONNX opset 17 (`parity={t['parity_max_abs_diff']:.2e}` teacher, `{s_f32_nokd['parity_max_abs_diff']:.2e}` student); static INT8 QDQ on `64` train-only images/fold.
 
@@ -249,7 +249,7 @@ def main():
     write_data_card(proj, ds, classes)
     write_model_card(proj, ds, m, per_class_table)
     write_report(proj, ds, tm, m, main_table, paired_table, per_class_table, conf_table)
-    print("Wrote project/DATA_CARD.md, project/MODEL_CARD.md, project/report.md")
+    print("Wrote project/data_card.md, project/model_card.md, project/report.md")
 
 
 if __name__ == "__main__":

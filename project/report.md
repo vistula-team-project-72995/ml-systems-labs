@@ -15,7 +15,7 @@
 FP32 students passed the `-2 pp` gap (`-1.36` no KD, `-1.78` +KD); static `MinMax` INT8 pushed it just past `-2 pp`.
 
 ## 2. Dataset Audit & Setup
-- pHash (`d ≤ 6`) removed `6` near-duplicates (`4` crossed original splits), leaving `318` images in stratified 5-fold CV (`splits/splits.json`, seed `42`). See [`DATA_CARD.md`](DATA_CARD.md) and [`MODEL_CARD.md`](MODEL_CARD.md).
+- pHash (`d ≤ 6`) removed `6` near-duplicates (`4` crossed original splits), leaving `318` images in stratified 5-fold CV (`splits/splits.json`, seed `42`). See [`data_card.md`](data_card.md) and [`model_card.md`](model_card.md).
 - Dropped optional Wikimedia Baku landmarks; skipped extra dish photos since teacher (`89.94%`) stayed below the 97% ceiling trigger; used ImageNet normalization for pretrained backbones.
 - **Models:** Frozen `MobileNetV2` linear probe; `ResNet-50` teacher (`23,518,277` params, 3+12 epochs); `MobileNetV2` students (`2,230,277` params, 5 folds × 3 seeds, 3+17 epochs) with/without KD (`T=4.0, α=0.5`); ONNX opset 17 (`parity=3.34e-06` teacher, `1.00e-05` student); static INT8 QDQ on `64` train-only images/fold.
 
