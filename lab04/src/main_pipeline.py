@@ -1,3 +1,7 @@
+import random
+import numpy as np
+random.seed(42)
+np.random.seed(42)
 import logging
 import os
 import json
@@ -54,7 +58,7 @@ def main():
     X = raw.drop(columns=["income"])
 
     X_train, X_test, y_train, y_test = train_test_split(
-        X, y, test_size=0.30, random_state=72995, stratify=y
+        X, y, test_size=0.30, random_state=42, stratify=y
     )
 
     # Deduplicate train only
@@ -84,7 +88,7 @@ def main():
     num_tr = scaler1.fit_transform(X_train_clean[num_cols])
     num_te = scaler1.transform(X_test_clean[num_cols])
 
-    clf1 = LogisticRegression(max_iter=1000, random_state=72995)
+    clf1 = LogisticRegression(max_iter=1000, random_state=42)
     clf1.fit(np.hstack([num_tr, cat_tr]), y_train)
     p1 = clf1.predict(np.hstack([num_te, cat_te]))
 
@@ -103,7 +107,7 @@ def main():
     num_tr_eng = scaler2.fit_transform(X_tr_eng[num_eng_cols])
     num_te_eng = scaler2.transform(X_te_eng[num_eng_cols])
 
-    clf2 = LogisticRegression(max_iter=1000, random_state=72995)
+    clf2 = LogisticRegression(max_iter=1000, random_state=42)
     clf2.fit(np.hstack([num_tr_eng, cat_tr]), y_train)
     p2 = clf2.predict(np.hstack([num_te_eng, cat_te]))
 
@@ -132,7 +136,7 @@ def main():
         "pipeline_config": {
             "author": "Umud Kalbizada",
             "student_id": 72995,
-            "seed": 72995
+            "seed": 42
         },
         "data_hashes": {
             "train_sha256": tr_hash,

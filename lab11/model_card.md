@@ -65,3 +65,10 @@
 ## Recommendations & Caveats
 - **Confidence gating:** High-confidence errors (`>= 0.80`) fell from `17/37` to `15/38` (`mean_err_conf=0.7402`), but ~39% of remaining errors still occur at `>= 0.80` confidence; consider temperature scaling or an abstention threshold in user-facing apps.
 - **Promotion decision:** Recommend promoting the hardened recipe for general field/mobile deployments where robustness matters (`+8.81 pp` at `noise=0.20`, `+1.57 pp` mean corrupted accuracy, `+6.61 pp` worst-case floor) for a `-0.31 pp` (1-image) clean cost, provided overexposure (`brightness >= 1.5x`) is rare or addressed via follow-up augmentation/white-balance normalization. Keep `project/` artifacts untouched as the Labs 01–10 reproducible baseline.
+
+## Ethical Considerations
+
+- **Academic scope only (no high-stakes decisions):** Both the Fashion-MNIST classifier and the UCI Adult income model are coursework benchmarks, not certified systems for employment, lending, medical, or safety-critical decisions.
+- **Fairness & historical bias:** UCI Adult reflects 1994 U.S. Census socioeconomic disparities; removing `sex` and `race` fails to remove proxy bias, and single-metric reweighting trades demographic parity against equalized odds (`sex` DP dropped `0.1782 -> 0.0892`, while `sex` EO rose `0.0877 -> 0.1273`). Small groups (`Amer-Indian-Eskimo` `n=129`, `Other` `n=134`) require cautious interpretation.
+- **Security & misuse awareness:** FGSM evaluation shows standard CNNs are fragile under small imperceptible perturbations (`0.9241 -> 0.1678` at `eps=0.10`), so untrusted public deployments require input validation, rate limiting, and monitoring rather than relying on clean accuracy alone.
+- **Privacy & cultural representation:** No personally identifiable user photos should be stored without consent in the dish classifier demo; cultural food predictions should communicate confidence and avoid presenting guesses over unfamiliar or mixed dishes as authoritative.

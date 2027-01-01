@@ -1,0 +1,42 @@
+{
+  "seed": 42,
+  "split": "55000/5000/10000",
+  "models": {
+    "MLP": {
+      "params_torchinfo": 235146,
+      "thop_macs": 234752,
+      "thop_2x_flops": 469504,
+      "hand_layer": "Linear(784->256)",
+      "hand_layer_flops": 401408,
+      "hand_model_flops": 469504,
+      "lat_b1_ms": 0.0285,
+      "lat_b128_ms": 0.1061,
+      "val_acc": 0.8836,
+      "test_acc": 0.8772
+    },
+    "CNN": {
+      "params_torchinfo": 20490,
+      "thop_macs": 1031744,
+      "thop_2x_flops": 2063488,
+      "hand_layer": "Conv2d(1->16,3x3)",
+      "hand_layer_flops": 225792,
+      "hand_model_flops": 2063488,
+      "lat_b1_ms": 0.2273,
+      "lat_b128_ms": 4.7773,
+      "val_acc": 0.8996,
+      "test_acc": 0.8933
+    },
+    "Attention": {
+      "params_torchinfo": 70794,
+      "thop_macs": 591488,
+      "thop_2x_flops": 1182976,
+      "hand_layer": "1 EncLayer (QKV+attn+out+FFN)",
+      "hand_layer_flops": 1114112,
+      "hand_model_flops": 2329856,
+      "lat_b1_ms": 0.4653,
+      "lat_b128_ms": 6.008,
+      "val_acc": 0.8436,
+      "test_acc": 0.8366
+    }
+  }
+}

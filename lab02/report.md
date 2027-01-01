@@ -1,54 +1,46 @@
-# Lab 2: Vectorized Neural Network from Scratch (NumPy)
+# Lab 2: Neural Network From Scratch
 
-## 1. Goal
-Implement a vectorized multi-layer perceptron (`tanh` hidden activations + softmax cross-entropy loss) purely in NumPy without autograd frameworks, validate analytical gradients against centered finite differences (`eps = 1e-5`), time forward vs. backward passes, and sweep hidden width and learning rate on scikit-learn Digits.
+## Goal
 
-## 2. Method
-- **Environment & seeds:** Package versions saved in `results/versions.txt`. In `src/orchestrate_training.py`, the dataset split uses `train_test_split(X, y, test_size=0.2, random_state=42)` and the gradient-check network uses `seed=72995` (`DeepThreeLayerPerceptron(input_dim=64, hidden_dims=(48, 24), num_classes=10)`).
-- **Architecture & layers (`src/core/`):** `AffineDenseLayer`, `tanh` non-linearity with analytical derivative, and `verify_analytic_vs_numeric_gradients(..., eps=1e-5)` evaluating 12 random coordinates across `fc1`, `fc2`, and `fc3`.
-- **Training sweep:** 50-epoch grid over hidden width `W` in `{32, 64}` and learning rate `lr` in `{0.005, 0.02, 0.1}`; convergence plot saved in `results/loss_curves.png` and full telemetry in `results/experiment_summary.json`.
+Implement a two-hidden-layer ReLU MLP from scratch in NumPy on `load_digits` (`64 -> W -> ReLU -> W -> ReLU -> 10 -> softmax`) for `W=16` and `W=64`, verify analytical gradients via numerical gradient checking, compare learning rates `[0.001, 0.01, 0.1]`, and time forward vs. backward passes.
 
-## 3. Results
+## Method
 
-### 3.1 Centered Finite-Difference Gradient Check (`eps = 1e-5`, 12 Coordinates)
+- **Data and split:** `load_digits(return_X_y=True)`, scaled by `/ 16`, one-hot encoded, 70/30 stratified split (`random_state=42`, `1257` train / `540` test).
+- **Network:** Shapes `(64, W)`, `(W, W)`, `(W, 10)` with zero biases, `N(0, 0.01)` weights, seeds set to `42`.
+- **Checks and training:** Verified shape `(32, 10)`, row-sum error `< 1e-6`, untrained loss vs. `ln(10) = 2.302585`, central-difference gradient check (`eps=1e-5`, 10 random weights at `N(0, 0.01)` and `N(0, 0.1)`), 50-epoch mini-batch SGD (`bs=32`), and 100-run median forward/backward timings after 1 warm-up. Versions saved in `results/versions.txt`.
 
-| Layer | Coordinate | Analytical Gradient | Numerical Gradient | Relative Error |
-| :--- | :--- | ---: | ---: | ---: |
-| `fc1` | `(36, 27)` | 4.376580e-03 | 4.376580e-03 | 1.87e-09 |
-| `fc1` | `(62, 0)` | -8.047382e-06 | -8.047385e-06 | 1.85e-07 |
-| `fc1` | `(35, 10)` | 5.412109e-03 | 5.412108e-03 | 1.05e-09 |
-| `fc1` | `(7, 24)` | -9.457066e-05 | -9.457066e-05 | 2.06e-08 |
-| `fc2` | `(29, 18)` | -2.307360e-02 | -2.307360e-02 | 1.04e-10 |
-| `fc2` | `(13, 25)` | 6.496972e-05 | 6.496972e-05 | 2.62e-08 |
-| `fc2` | `(8, 0)` | -3.810087e-04 | -3.810087e-04 | 1.34e-08 |
-| `fc2` | `(27, 6)` | 3.338800e-02 | 3.338800e-02 | 6.41e-11 |
-| `fc3` | `(11, 6)` | 4.979795e-03 | 4.979795e-03 | 2.96e-09 |
-| `fc3` | `(21, 8)` | 2.569105e-03 | 2.569105e-03 | 7.35e-10 |
-| `fc3` | `(10, 9)` | 8.149553e-03 | 8.149553e-03 | 2.68e-11 |
-| `fc3` | `(7, 5)` | 2.177293e-04 | 2.177293e-04 | 2.96e-08 |
+## Results
 
-Observed relative error range: `2.68e-11` to `1.85e-07` (all 12 checks passed well below `1e-6`).
+### Sanity and Gradient Checks
 
-### 3.2 Forward vs. Backward Pass Timing
+| Width `W` | Params | Max Row-Sum Err | Untrained Loss | Grad Check `N(0,0.01)` | Grad Check `N(0,0.1)` |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| 16 | 1,482 | 2.22e-16 | 2.302595 | 8/10 (`1.00e-05`) | 10/10 (`1.12e-07`) |
+| 64 | 8,970 | 3.33e-16 | 2.302623 | 6/10 (`1.07e-05`) | 10/10 (`8.39e-07`) |
 
-| Metric | Median Latency (ms) |
-| :--- | ---: |
-| Forward pass | 0.0473 |
-| Backward pass | 0.0480 |
-| Backward / Forward ratio | 1.02x |
+### Training Grid (`50` Epochs, Batch `32`, Seed `42`)
 
-### 3.3 Hyperparameter Sweep (`results/experiment_summary.json`)
+| Width `W` | LR | Epoch-1 Loss | Final Loss | Test Acc |
+| :---: | :---: | :---: | :---: | :---: |
+| 16 | 0.001 | 2.3026 | 2.3026 | 0.1019 |
+| 16 | 0.01 | 2.3027 | 2.3026 | 0.1019 |
+| 16 | 0.1 | 2.3039 | 1.0352 | 0.3981 |
+| 64 | 0.001 | 2.3026 | 2.3025 | 0.1019 |
+| 64 | 0.01 | 2.3027 | 2.3025 | 0.1019 |
+| 64 | 0.1 | 2.3039 | 0.1482 | 0.8037 |
 
-| Hidden Width (`W`) | Learning Rate | Epochs | Final Train Loss | Final Test Loss | Final Test Accuracy |
-| ---: | ---: | ---: | ---: | ---: | ---: |
-| 32 | 0.005 | 50 | 0.4435 | 0.4577 | 89.26% |
-| 32 | 0.02 | 50 | 0.0979 | 0.1525 | 95.19% |
-| 32 | 0.1 | 50 | 0.0102 | 0.1183 | 96.30% |
-| 64 | 0.005 | 50 | 0.3304 | 0.3580 | 92.41% |
-| 64 | 0.02 | 50 | 0.0860 | 0.1397 | 95.93% |
-| 64 | 0.1 | 50 | 0.0088 | 0.1035 | 97.41% |
+Loss curves saved to `results/loss_curves.png`.
 
-## 4. Three Conclusions
-1. **Analytical backpropagation matches finite differences tightly:** Across all 12 sampled coordinates in `fc1`, `fc2`, and `fc3`, relative error stayed between `2.68e-11` and `1.85e-07`, confirming correct chain-rule gradients and matrix transpositions.
-2. **Forward and backward latency are nearly balanced at this small scale:** Median backward time (`0.0480 ms`) was `1.02x` the median forward time (`0.0473 ms`), because NumPy dispatch and memory traffic dominate over raw FLOPs for tiny hidden widths.
-3. **Learning rate dominates 50-epoch convergence more than doubling width:** Raising `lr` from `0.005` to `0.1` at `W=32` lifted test accuracy from `89.26%` to `96.30%`, whereas doubling width from `32` to `64` at `lr=0.005` moved accuracy from `89.26%` to `92.41%`; the peak run was `W=64, lr=0.1` at `97.41%` test accuracy (`0.1035` test loss).
+### Forward vs. Backward Timing (Batch `32`, Median of `100` Runs)
+
+| Width `W` | Forward (us) | Backward (us) | Backward / Forward |
+| :---: | :---: | :---: | :---: |
+| 16 | 20.42 | 18.00 | 0.88x |
+| 64 | 26.23 | 28.75 | 1.10x |
+
+## Three Conclusions in My Own Words
+
+1. **Analytical gradients match finite differences once float64 rounding is respected:** Row sums matched `1.0` to `~1e-16`, untrained loss matched `ln(10) = 2.3026`, and at well-conditioned `N(0, 0.1)` scale **10/10** random weights passed `< 1e-6` relative error at both widths. At `N(0, 0.01)` initialization, tiny early-layer slopes (`~1e-7`) suffer float64 cancellation in `L(+) - L(-)` at `eps=1e-5`.
+2. **Small `N(0, 0.01)` weights stall low learning rates under plain SGD:** Neither `lr=0.001` nor `lr=0.01` escaped the `ln(10)` plateau in 50 epochs, whereas `lr=0.1` reached `0.8037` test accuracy at `W=64`, showing wider layers propagate stronger gradients under small-variance initialization.
+3. **Matrix multiplications drive backward latency:** Forward does 3 matrix multiplies (`X@W1`, `a1@W2`, `a2@W3`) while backward does 5 (`dz3@W3.T`, `a2.T@dz3`, `dz2@W2.T`, `a1.T@dz2`, `X.T@dz1`) plus masks and reductions. Median ratios were `0.88x` (`W=16`) and `1.10x` (`W=64`), with small-batch Python/NumPy overhead softening the theoretical ~2x ratio.

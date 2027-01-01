@@ -1,6 +1,6 @@
 {
-  "seed": 72995,
-  "train_rows_dedup": 34168,
+  "seed": 42,
+  "train_rows_dedup": 34165,
   "test_rows": 14653,
   "model_features_excluded": [
     "sex",
@@ -8,216 +8,216 @@
   ],
   "mitigation": "Kamiran-Calders intersectional reweighting on (sex, race) computed from train split only",
   "weight_range": [
-    0.7171,
-    4.136
+    0.713,
+    4.3994
   ],
   "baseline": {
     "overall": {
-      "accuracy": 0.8587,
-      "f1": 0.675,
-      "precision": 0.7507,
-      "recall": 0.6132
+      "accuracy": 0.8585,
+      "f1": 0.6711,
+      "precision": 0.7562,
+      "recall": 0.6033
     },
     "groups": {
       "sex": [
         {
           "attribute": "sex",
           "group": "Female",
-          "count": 4723,
-          "pos_support": 509,
-          "neg_support": 4214,
-          "accuracy": 0.9335,
-          "positive_rate": 0.0747,
-          "tpr": 0.5383,
-          "fpr": 0.0187
+          "count": 4857,
+          "pos_support": 553,
+          "neg_support": 4304,
+          "accuracy": 0.9296,
+          "positive_rate": 0.0801,
+          "tpr": 0.5425,
+          "fpr": 0.0207
         },
         {
           "attribute": "sex",
           "group": "Male",
-          "count": 9930,
-          "pos_support": 2997,
-          "neg_support": 6933,
-          "accuracy": 0.8232,
-          "positive_rate": 0.2529,
-          "tpr": 0.626,
-          "fpr": 0.0916
+          "count": 9796,
+          "pos_support": 2953,
+          "neg_support": 6843,
+          "accuracy": 0.8233,
+          "positive_rate": 0.2458,
+          "tpr": 0.6146,
+          "fpr": 0.0867
         }
       ],
       "race": [
         {
           "attribute": "race",
           "group": "Amer-Indian-Eskimo",
-          "count": 129,
-          "pos_support": 13,
-          "neg_support": 116,
-          "accuracy": 0.938,
-          "positive_rate": 0.0543,
-          "tpr": 0.4615,
-          "fpr": 0.0086
+          "count": 138,
+          "pos_support": 21,
+          "neg_support": 117,
+          "accuracy": 0.8986,
+          "positive_rate": 0.0942,
+          "tpr": 0.4762,
+          "fpr": 0.0256
         },
         {
           "attribute": "race",
           "group": "Asian-Pac-Islander",
-          "count": 445,
-          "pos_support": 126,
-          "neg_support": 319,
-          "accuracy": 0.8292,
-          "positive_rate": 0.2652,
-          "tpr": 0.6667,
-          "fpr": 0.1066
+          "count": 461,
+          "pos_support": 127,
+          "neg_support": 334,
+          "accuracy": 0.833,
+          "positive_rate": 0.243,
+          "tpr": 0.6378,
+          "fpr": 0.0928
         },
         {
           "attribute": "race",
           "group": "Black",
-          "count": 1355,
-          "pos_support": 172,
-          "neg_support": 1183,
-          "accuracy": 0.9107,
-          "positive_rate": 0.0804,
-          "tpr": 0.4651,
-          "fpr": 0.0245
+          "count": 1471,
+          "pos_support": 188,
+          "neg_support": 1283,
+          "accuracy": 0.9137,
+          "positive_rate": 0.0972,
+          "tpr": 0.5426,
+          "fpr": 0.032
         },
         {
           "attribute": "race",
           "group": "Other",
-          "count": 134,
-          "pos_support": 19,
-          "neg_support": 115,
-          "accuracy": 0.9254,
-          "positive_rate": 0.097,
-          "tpr": 0.5789,
-          "fpr": 0.0174
+          "count": 128,
+          "pos_support": 14,
+          "neg_support": 114,
+          "accuracy": 0.8984,
+          "positive_rate": 0.0703,
+          "tpr": 0.3571,
+          "fpr": 0.0351
         },
         {
           "attribute": "race",
           "group": "White",
-          "count": 12590,
-          "pos_support": 3176,
-          "neg_support": 9414,
-          "accuracy": 0.8527,
-          "positive_rate": 0.2079,
-          "tpr": 0.62,
-          "fpr": 0.0688
+          "count": 12455,
+          "pos_support": 3156,
+          "neg_support": 9299,
+          "accuracy": 0.8521,
+          "positive_rate": 0.2023,
+          "tpr": 0.6074,
+          "fpr": 0.0648
         }
       ]
     },
     "fairness": {
       "sex": {
-        "dp_diff": 0.1782,
-        "tpr_diff": 0.0877,
-        "fpr_diff": 0.0729,
-        "eo_diff": 0.0877
+        "dp_diff": 0.1657,
+        "tpr_diff": 0.0721,
+        "fpr_diff": 0.066,
+        "eo_diff": 0.0721
       },
       "race": {
-        "dp_diff": 0.2109,
-        "tpr_diff": 0.2052,
-        "fpr_diff": 0.098,
-        "eo_diff": 0.2052
+        "dp_diff": 0.1727,
+        "tpr_diff": 0.2807,
+        "fpr_diff": 0.0672,
+        "eo_diff": 0.2807
       }
     }
   },
   "reweighted": {
     "overall": {
-      "accuracy": 0.8507,
-      "f1": 0.6451,
-      "precision": 0.7482,
-      "recall": 0.567
+      "accuracy": 0.8505,
+      "f1": 0.643,
+      "precision": 0.7499,
+      "recall": 0.5627
     },
     "groups": {
       "sex": [
         {
           "attribute": "sex",
           "group": "Female",
-          "count": 4723,
-          "pos_support": 509,
-          "neg_support": 4214,
-          "accuracy": 0.917,
-          "positive_rate": 0.1209,
-          "tpr": 0.6758,
-          "fpr": 0.0539
+          "count": 4857,
+          "pos_support": 553,
+          "neg_support": 4304,
+          "accuracy": 0.9154,
+          "positive_rate": 0.1239,
+          "tpr": 0.6727,
+          "fpr": 0.0534
         },
         {
           "attribute": "sex",
           "group": "Male",
-          "count": 9930,
-          "pos_support": 2997,
-          "neg_support": 6933,
-          "accuracy": 0.8192,
-          "positive_rate": 0.2101,
-          "tpr": 0.5485,
-          "fpr": 0.0638
+          "count": 9796,
+          "pos_support": 2953,
+          "neg_support": 6843,
+          "accuracy": 0.8183,
+          "positive_rate": 0.2071,
+          "tpr": 0.5422,
+          "fpr": 0.0625
         }
       ],
       "race": [
         {
           "attribute": "race",
           "group": "Amer-Indian-Eskimo",
-          "count": 129,
-          "pos_support": 13,
-          "neg_support": 116,
-          "accuracy": 0.9457,
-          "positive_rate": 0.0465,
-          "tpr": 0.4615,
-          "fpr": 0.0
+          "count": 138,
+          "pos_support": 21,
+          "neg_support": 117,
+          "accuracy": 0.8913,
+          "positive_rate": 0.087,
+          "tpr": 0.4286,
+          "fpr": 0.0256
         },
         {
           "attribute": "race",
           "group": "Asian-Pac-Islander",
-          "count": 445,
-          "pos_support": 126,
-          "neg_support": 319,
-          "accuracy": 0.827,
-          "positive_rate": 0.2404,
-          "tpr": 0.619,
-          "fpr": 0.0909
+          "count": 461,
+          "pos_support": 127,
+          "neg_support": 334,
+          "accuracy": 0.8091,
+          "positive_rate": 0.2148,
+          "tpr": 0.5433,
+          "fpr": 0.0898
         },
         {
           "attribute": "race",
           "group": "Black",
-          "count": 1355,
-          "pos_support": 172,
-          "neg_support": 1183,
-          "accuracy": 0.8996,
-          "positive_rate": 0.09,
-          "tpr": 0.4593,
-          "fpr": 0.0363
+          "count": 1471,
+          "pos_support": 188,
+          "neg_support": 1283,
+          "accuracy": 0.9007,
+          "positive_rate": 0.102,
+          "tpr": 0.5106,
+          "fpr": 0.0421
         },
         {
           "attribute": "race",
           "group": "Other",
-          "count": 134,
-          "pos_support": 19,
-          "neg_support": 115,
-          "accuracy": 0.9104,
-          "positive_rate": 0.097,
-          "tpr": 0.5263,
-          "fpr": 0.0261
+          "count": 128,
+          "pos_support": 14,
+          "neg_support": 114,
+          "accuracy": 0.8984,
+          "positive_rate": 0.0859,
+          "tpr": 0.4286,
+          "fpr": 0.0439
         },
         {
           "attribute": "race",
           "group": "White",
-          "count": 12590,
-          "pos_support": 3176,
-          "neg_support": 9414,
-          "accuracy": 0.8447,
-          "positive_rate": 0.1913,
-          "tpr": 0.5715,
-          "fpr": 0.0631
+          "count": 12455,
+          "pos_support": 3156,
+          "neg_support": 9299,
+          "accuracy": 0.8451,
+          "positive_rate": 0.1894,
+          "tpr": 0.5681,
+          "fpr": 0.0609
         }
       ]
     },
     "fairness": {
       "sex": {
-        "dp_diff": 0.0892,
-        "tpr_diff": 0.1273,
-        "fpr_diff": 0.0099,
-        "eo_diff": 0.1273
+        "dp_diff": 0.0832,
+        "tpr_diff": 0.1305,
+        "fpr_diff": 0.0091,
+        "eo_diff": 0.1305
       },
       "race": {
-        "dp_diff": 0.1939,
-        "tpr_diff": 0.1597,
-        "fpr_diff": 0.0909,
-        "eo_diff": 0.1597
+        "dp_diff": 0.1289,
+        "tpr_diff": 0.1395,
+        "fpr_diff": 0.0642,
+        "eo_diff": 0.1395
       }
     }
   }

@@ -1,21 +1,21 @@
 pipeline_config:
   author: Umud Kalbizada
   student_id: 72995
-  seed: 72995
+  seed: 42
 data_hashes:
-  train_sha256: d85c0ad60168543f048ee197efdbaef3053ba65390f3914a72c3644d5c409cf6
-  test_sha256: 7a5bfd8309a7d046bcc82814d1be76855de82f6e5f7d9a38ceef18a8f7031f60
+  train_sha256: 6ec56e2496cc2acf3cb2171b8d271a3fe6f523d9a3e17af85902ff3fcd3c8196
+  test_sha256: d2572923ef637a40d2c9256040efbd5202593a494f7b1de9c79f15df924a9f3a
 evaluation:
   base_model:
-    accuracy: 0.8539
-    f1: 0.6624
-    precision: 0.7407
-    recall: 0.599
+    accuracy: 0.8559
+    f1: 0.6658
+    precision: 0.7481
+    recall: 0.5998
   derived_features_model:
-    accuracy: 0.8566
-    f1: 0.6703
-    precision: 0.745
-    recall: 0.6092
+    accuracy: 0.8585
+    f1: 0.6712
+    precision: 0.7555
+    recall: 0.6038
   delta:
-    accuracy_gain: 0.0027
-    f1_gain: 0.0079
+    accuracy_gain: 0.0026
+    f1_gain: 0.0054

@@ -1,4 +1,83 @@
-# Lab 11 Report: Baseline Audit & Corruption-Invariance Hardening
+# Lab 11: Robust, Secure, and Responsible AI
+
+## Goal
+
+Measure robustness under common corruptions and FGSM attacks, evaluate 50/50 adversarial training, audit UCI Adult fairness with reweighting, analyze INT8 bit-flip sensitivity (stretch), document ethics in `model_card.md`, and harden the Azerbaijani cuisine classifier.
+
+## Method
+
+- **Task 1 (seed `42`):** Evaluated `lab07/results/checkpoints/baseline.pt` on Fashion-MNIST test (`n=10,000`) with Gaussian noise, blur, and brightness (`results/corruption_curves.png`).
+- **Task 2 (seed `42`):** FGSM (`eps=[0,0.01,0.02,0.05,0.1]` + `0.03`) and 5-epoch 50/50 adversarial fine-tuning (`eps=0.03`, `results/fgsm_tradeoff.png`, `results/flexcnn_adv_eps003.pt`).
+- **Task 3 (seed `42`, matching Lab 4):** UCI Adult split (`34,165` train / `14,653` test), `sex` & `race` evaluation-only, Kamiran-Calders train-only reweighting (`[0.713, 4.3994]`, `results/fairness_comparison.png`, `results/fairness_table.csv`).
+- **Task 4:** `lab11/model_card.md`. **Task 5:** preserved below. **Stretch:** `flip_fraction=0.001` per-channel INT8 bit-flips (`n=2,000`, `results/bitflip_sensitivity.png`). Versions in `results/versions.txt`.
+
+## Results
+
+### Task 1: Corruptions (Clean `0.9241`, `14.88 s`)
+
+| Corruption | Severity | Accuracy | Drop (pp) |
+| :--- | :---: | :---: | :---: |
+| Gaussian noise | 0.00 | 0.9241 | +0.00 |
+| Gaussian noise | 0.05 | 0.9048 | -1.93 |
+| Gaussian noise | 0.10 | 0.8582 | -6.59 |
+| Gaussian noise | 0.20 | 0.7258 | -19.83 |
+| Gaussian blur | 0.00 | 0.9241 | +0.00 |
+| Gaussian blur | 1.00 | 0.8671 | -5.70 |
+| Gaussian blur | 2.00 | 0.6136 | -31.05 |
+| Brightness | 0.50 | 0.8734 | -5.07 |
+| Brightness | 0.75 | 0.9148 | -0.93 |
+| Brightness | 1.00 | 0.9241 | +0.00 |
+| Brightness | 1.25 | 0.9177 | -0.64 |
+| Brightness | 1.50 | 0.9106 | -1.35 |
+
+### Task 2: FGSM Attack & Defense (`233.16 s`)
+
+| Epsilon | Baseline | Adv-Trained | Delta (pp) |
+| :--- | :---: | :---: | :---: |
+| 0.00 (clean) | 0.9241 | 0.9128 | -1.13 |
+| 0.01 | 0.8173 | 0.8771 | +5.98 |
+| 0.02 | 0.6875 | 0.8410 | +15.35 |
+| 0.03 (train eps) | 0.5710 | 0.8017 | +23.07 |
+| 0.05 | 0.4071 | 0.7161 | +30.90 |
+| 0.10 | 0.1678 | 0.4994 | +33.16 |
+
+Val epochs 1->5: clean `0.9000->0.9150`, FGSM `0.03` `0.7756->0.7984`.
+
+### Task 3: UCI Adult Fairness (`n=14,653`)
+
+Baseline: acc `0.8585`, F1 `0.6711`, P `0.7562`, R `0.6033`. Reweighted: acc `0.8505`, F1 `0.6430`, P `0.7499`, R `0.5627`.
+
+| Attr | Model | DP Diff | TPR Diff | FPR Diff | EO Diff |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| `sex` | Baseline | 0.1657 | 0.0721 | 0.0660 | 0.0721 |
+| `sex` | Reweighted | 0.0832 | 0.1305 | 0.0091 | 0.1305 |
+| `race` | Baseline | 0.1727 | 0.2807 | 0.0672 | 0.2807 |
+| `race` | Reweighted | 0.1289 | 0.1395 | 0.0642 | 0.1395 |
+
+| Attr | Group | Count (Pos) | Acc (B->RW) | PR (B->RW) | TPR (B->RW) | FPR (B->RW) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| `sex` | Female | 4857 (553+) | 0.9296->0.9154 | 0.0801->0.1239 | 0.5425->0.6727 | 0.0207->0.0534 |
+| `sex` | Male | 9796 (2953+) | 0.8233->0.8183 | 0.2458->0.2071 | 0.6146->0.5422 | 0.0867->0.0625 |
+| `race` | Amer-Indian-Eskimo | 138 (21+) | 0.8986->0.8913 | 0.0942->0.0870 | 0.4762->0.4286 | 0.0256->0.0256 |
+| `race` | Asian-Pac-Islander | 461 (127+) | 0.8330->0.8091 | 0.2430->0.2148 | 0.6378->0.5433 | 0.0928->0.0898 |
+| `race` | Black | 1471 (188+) | 0.9137->0.9007 | 0.0972->0.1020 | 0.5426->0.5106 | 0.0320->0.0421 |
+| `race` | Other | 128 (14+) | 0.8984->0.8984 | 0.0703->0.0859 | 0.3571->0.4286 | 0.0351->0.0439 |
+| `race` | White | 12455 (3156+) | 0.8521->0.8451 | 0.2023->0.1894 | 0.6074->0.5681 | 0.0648->0.0609 |
+
+### Optional Stretch: INT8 Bit-Flips (Clean INT8 `0.9210`)
+
+| Bit | Role | Flipped | Accuracy | Drop (pp) |
+| :--- | :---: | :---: | :---: | :---: |
+| 0 | `2^0` | 986 | 0.9210 | +0.00 |
+| 1 | `2^1` | 986 | 0.9210 | +0.00 |
+| 2 | `2^2` | 986 | 0.9210 | +0.00 |
+| 3 | `2^3` | 986 | 0.9200 | -0.10 |
+| 4 | `2^4` | 986 | 0.9205 | -0.05 |
+| 5 | `2^5` | 986 | 0.9195 | -0.15 |
+| 6 | `2^6` | 986 | 0.9205 | -0.05 |
+| 7 | `sign` | 986 | 0.9190 | -0.20 |
+
+### Task 5: Individual Project Audit & Hardening
 
 ## 1. Objective
 Audit the deployed Azerbaijani cuisine classifier (`MobileNetV2 + KD`, 5-fold CV, `n=318`) across synthetic corruptions, per-class metrics, confidence calibration, and image-statistic slices (`lab11/src/project_audit.py`), then apply a targeted hardening intervention (`lab11/src/project_harden.py`) and compare baseline vs. hardened **static INT8 QDQ ONNX** models apples-to-apples while preserving the `<= 5 MB` size and `<= 50 ms` 1-thread CPU latency budgets.
@@ -86,3 +165,9 @@ Notable quantization observation: static INT8 quantization dropped `pakhlava` (`
 3. **Validation gap:** Repeat hardening across multiple seeds (`42, 43, 44`) to separate true gains from 1–2 image (`0.31–0.63 pp`) fold noise before overwriting `project/models/final_student_mobilenetv2_int8.onnx`.
 
 *Artifacts:* `lab11/results/project_harden_comparison.json`, `lab11/results/project_harden_comparison.png`, `lab11/results/student_kd_hardened_f0_s42.pt`, `lab11/results/student_kd_hardened_f0_s42_int8.onnx`.
+
+## Three Conclusions in My Own Words
+
+1. **Blur hurts Fashion-MNIST sharpest, while 50/50 FGSM training buys large robustness for a small clean drop:** Blur `radius=2` lost `31.05 pp` vs. `19.83 pp` for noise `sigma=0.2` because smoothing erases thin garment edges. Adversarial training cost `1.13 pp` clean accuracy while gaining `+23.07 pp` at `eps=0.03` and `+33.16 pp` at `eps=0.10`.
+2. **Excluding sensitive columns leaves proxy bias, and reweighting trades fairness metrics:** Without `sex`/`race` in features, DP gaps still reached `0.1657` (`sex`) and `0.1727` (`race`). Reweighting shifted `sex` DP (`0.1657->0.0832`), `race` EO (`0.2807->0.1395`), and `sex` EO (`0.0721->0.1305`) at `-0.80 pp` overall accuracy, showing metrics must be tracked jointly.
+3. **Per-channel INT8 limits sparse bit-flip impact, while slice audits expose real weaknesses:** Flipping `0.1%` of weights in any single bit dropped accuracy by at most `0.20 pp` (sign bit). Combining synthetic fault/adversarial tests with Task 5 slice hardening is needed before deployment.

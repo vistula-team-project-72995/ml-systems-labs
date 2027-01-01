@@ -22,7 +22,7 @@ RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(REPO_ROOT / "lab04" / "src"))
 from vector_ops import VectorizedTransformer
 
-SEED = 72995
+SEED = 42
 NUM_COLS = ["age", "fnlwgt", "education-num", "capital-gain", "capital-loss", "hours-per-week"]
 ALL_CAT_COLS = ["workclass", "education", "marital-status", "occupation", "relationship", "race", "sex", "native-country"]
 SENSITIVE_COLS = ["sex", "race"]
