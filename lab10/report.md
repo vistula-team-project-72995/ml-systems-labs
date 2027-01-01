@@ -25,41 +25,7 @@ Deploy the finalized `FlexCNN` Fashion-MNIST model as a validated FastAPI REST s
 
 Recorded summary (`results/pytest_summary.txt`):
 
-```text
-============================= test session starts ==============================
-platform darwin -- Python 3.11.8, pytest-9.2.0, pluggy-1.7.0 -- /opt/anaconda3/envs/mlsys/bin/python
-cachedir: .pytest_cache
-rootdir: /Users/hopemiyagi/ml-systems-labs
-plugins: locust-2.49.0, anyio-4.16.0
-collecting ... collected 18 items
-
-lab10/tests/test_api.py::test_health_and_single_load PASSED              [  5%]
-lab10/tests/test_api.py::test_predict_schema_and_logging PASSED          [ 11%]
-lab10/tests/test_api.py::test_predict_bad_inputs_return_400 PASSED       [ 16%]
-lab10/tests/test_preprocessing.py::test_normalize_uint8_bounds_and_shape PASSED [ 22%]
-lab10/tests/test_preprocessing.py::test_validate_normalized_image_valid PASSED [ 27%]
-lab10/tests/test_preprocessing.py::test_validate_normalized_image_rejects_bad_inputs[not-a-list-nested list] PASSED [ 33%]
-lab10/tests/test_preprocessing.py::test_validate_normalized_image_rejects_bad_inputs[bad_img1-28 rows] PASSED [ 38%]
-lab10/tests/test_preprocessing.py::test_validate_normalized_image_rejects_bad_inputs[bad_img2-28 values] PASSED [ 44%]
-lab10/tests/test_preprocessing.py::test_validate_normalized_image_rejects_bad_inputs[bad_img3-row 5] PASSED [ 50%]
-lab10/tests/test_preprocessing.py::test_validate_normalized_image_rejects_bad_inputs[bad_img4-NaN or Inf] PASSED [ 55%]
-lab10/tests/test_preprocessing.py::test_validate_normalized_image_rejects_bad_inputs[bad_img5-NaN or Inf] PASSED [ 61%]
-lab10/tests/test_preprocessing.py::test_validate_normalized_image_rejects_bad_inputs[bad_img6-out of normalized range] PASSED [ 66%]
-lab10/tests/test_preprocessing.py::test_validate_normalized_image_rejects_bad_inputs[bad_img7-out of normalized range] PASSED [ 72%]
-lab10/tests/test_preprocessing.py::test_validate_normalized_image_rejects_bad_inputs[bad_img8-finite number] PASSED [ 77%]
-lab10/tests/test_preprocessing.py::test_validate_normalized_image_rejects_bad_inputs[bad_img9-finite number] PASSED [ 83%]
-lab10/tests/test_preprocessing.py::test_softmax_stability_and_sum PASSED [ 88%]
-lab10/tests/test_preprocessing.py::test_input_sha256_deterministic_and_sensitive PASSED [ 94%]
-lab10/tests/test_regression.py::test_regression_accuracy_fixed_1000 PASSED [100%]
-
-=============================== warnings summary ===============================
-../../../opt/anaconda3/envs/mlsys/lib/python3.11/site-packages/fastapi/testclient.py:1
-  /opt/anaconda3/envs/mlsys/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
-    from starlette.testclient import TestClient as TestClient  # noqa
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 18 passed, 1 warning in 1.02s =========================
-```
+**Automated test summary (`pytest`, Python 3.11.8, `pytest-9.2.0`):** 18 passed, 1 warning (Starlette `TestClient` deprecation) in 1.02 s — covering `test_api.py` (3/3: health + single model load, `/predict` schema + logging, HTTP 400 on bad inputs), `test_preprocessing.py` (14/14: normalization, shape/NaN/range/finiteness validation, softmax stability, SHA-256 hashing), and `test_regression.py` (1/1: accuracy on fixed 1,000 test images). Raw suite source lives under `lab10/tests/`.
 
 ### 3. Online Load Test (Locust) vs. Lab 9 Offline Latency
 
@@ -118,19 +84,4 @@ Full policy: `lab10/monitoring/retraining_policy.md`. Retraining triggers on **3
 
 ## Environment Versions
 
-```text
-python==3.11.8 (macOS-27.0.1-arm64-arm-64bit)
-fastapi==0.165.0
-uvicorn==0.55.0
-pydantic==2.14.4
-pytest==9.2.0
-httpx==0.29.0
-locust==2.49.0
-scipy==1.17.1
-numpy==2.4.6
-pandas==2.2.2
-torch==2.14.1
-torchvision==0.29.1
-onnx==1.23.2
-onnxruntime==1.32.0
-```
+**Automated test summary (`pytest`, Python 3.11.8, `pytest-9.2.0`):** 18 passed, 1 warning (Starlette `TestClient` deprecation) in 1.02 s — covering `test_api.py` (3/3: health + single model load, `/predict` schema + logging, HTTP 400 on bad inputs), `test_preprocessing.py` (14/14: normalization, shape/NaN/range/finiteness validation, softmax stability, SHA-256 hashing), and `test_regression.py` (1/1: accuracy on fixed 1,000 test images). Raw suite source lives under `lab10/tests/`.

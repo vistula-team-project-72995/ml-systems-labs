@@ -50,3 +50,7 @@ Launch the offline browser demo (uploads any dish photo and displays live INT8 O
 python project/src/app.py
 # Opens http://127.0.0.1:7860
 ```
+
+## Environment Note
+
+All labs ran in an isolated Python `3.11.8` Conda environment (`mlsys`) on macOS `27.0.1` ARM64. Because modern ARM64 builds differ from the manual's 2024 baseline pins, `requirements.txt` pins the verified versions used across Labs 01-11 and Lab 10 CI (per-lab runtime versions are recorded in each lab's `results/versions.txt`).

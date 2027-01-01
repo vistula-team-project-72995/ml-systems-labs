@@ -47,6 +47,12 @@ Merged after deduplication and split with `StratifiedKFold(n_splits=5, shuffle=T
 - Linear probe `StandardScaler` and INT8 calibration (`64` stratified images/fold) fit strictly inside each fold's training split.
 - **Limitations:** Small sample size (`n=318`, only `6` `pakhlava`/fold); class imbalance (`dolma` 36.2% vs `pakhlava` 9.4%, mitigated via `sqrt` inverse-frequency weights); domain shift vs. handheld phone photos; closed 5-class space (no rejection class). Optional Wikimedia Baku landmarks extension omitted to keep strictly 5 food classes.
 
+### Known Biases
+
+- **Web-sourced presentation bias:** Images collected from public food-photo sources skew toward professionally lit, centered restaurant/editorial plates rather than casual smartphone angles, dim lighting, takeout containers, or partially eaten dishes.
+- **Geographic and culinary coverage bias:** Only a fixed set of Azerbaijani dishes is represented; regional home-cooking variations, closely related dishes from neighboring cuisines (Turkish, Persian, Caucasian), and mixed plates/thalis fall outside the label space and trigger overconfident misclassifications.
+- **Sample-size and class-imbalance variance:** With `n=318` total deduplicated images across 5 folds, minority classes have small per-fold support, inflating variance in per-class accuracy/F1 and potentially masking rare failure modes.
+
 ## 5. Reproducibility
 ```bash
 python -c "from huggingface_hub import snapshot_download; snapshot_download('ARMammadli/azerbaijani-cuisine', repo_type='dataset', local_dir='project/data/raw')"
