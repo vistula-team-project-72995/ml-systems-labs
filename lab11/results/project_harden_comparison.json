@@ -1,0 +1,753 @@
+{
+  "recipe": {
+    "base_ckpt": "project/models/student_kd_f{0..4}_s42.pt",
+    "teacher": "project/models/teacher_resnet50_f{0..4}.pt (clean view, fold-locked)",
+    "epochs": 14,
+    "batch_size": 32,
+    "backbone_lr": 0.00015,
+    "head_lr": 0.0006,
+    "kd_temp": 4.0,
+    "kd_alpha": 0.5,
+    "class_weight_pow": 0.65,
+    "label_smoothing": 0.05,
+    "corruptions": "35% clean, 35% Gauss noise sigma~U(0.03,0.22), 18% Gauss blur r~U(0.5,2.0), 12% JPEG q in [10,50]; ColorJitter(0.45,0.30,0.35,0.04)",
+    "quantization": "static INT8 QDQ, per_channel=True, QUInt8 act, QInt8 weight, MinMax, 64 train-only stratified images/fold",
+    "final_train_loss_by_fold": [
+      0.5266,
+      0.5556,
+      0.5228,
+      0.5945,
+      0.594
+    ]
+  },
+  "before_int8_oof": {
+    "clean": {
+      "accuracy": 0.8836,
+      "macro_f1": 0.866
+    },
+    "corruptions": {
+      "gaussian_noise": [
+        {
+          "severity": 0.0,
+          "accuracy": 0.8836,
+          "macro_f1": 0.866,
+          "acc_drop_pp": 0.0
+        },
+        {
+          "severity": 0.05,
+          "accuracy": 0.8742,
+          "macro_f1": 0.8545,
+          "acc_drop_pp": -0.94
+        },
+        {
+          "severity": 0.1,
+          "accuracy": 0.8522,
+          "macro_f1": 0.8357,
+          "acc_drop_pp": -3.14
+        },
+        {
+          "severity": 0.2,
+          "accuracy": 0.7704,
+          "macro_f1": 0.77,
+          "acc_drop_pp": -11.32
+        }
+      ],
+      "gaussian_blur": [
+        {
+          "severity": 0.0,
+          "accuracy": 0.8836,
+          "macro_f1": 0.866,
+          "acc_drop_pp": 0.0
+        },
+        {
+          "severity": 1.0,
+          "accuracy": 0.8805,
+          "macro_f1": 0.8576,
+          "acc_drop_pp": -0.31
+        },
+        {
+          "severity": 2.0,
+          "accuracy": 0.8648,
+          "macro_f1": 0.8327,
+          "acc_drop_pp": -1.89
+        }
+      ],
+      "brightness": [
+        {
+          "severity": 0.5,
+          "accuracy": 0.8522,
+          "macro_f1": 0.8214,
+          "acc_drop_pp": -3.14
+        },
+        {
+          "severity": 0.75,
+          "accuracy": 0.8805,
+          "macro_f1": 0.858,
+          "acc_drop_pp": -0.31
+        },
+        {
+          "severity": 1.0,
+          "accuracy": 0.8836,
+          "macro_f1": 0.866,
+          "acc_drop_pp": 0.0
+        },
+        {
+          "severity": 1.25,
+          "accuracy": 0.8679,
+          "macro_f1": 0.8474,
+          "acc_drop_pp": -1.57
+        },
+        {
+          "severity": 1.5,
+          "accuracy": 0.8491,
+          "macro_f1": 0.8201,
+          "acc_drop_pp": -3.46
+        }
+      ],
+      "jpeg": [
+        {
+          "severity": 100,
+          "accuracy": 0.8836,
+          "macro_f1": 0.866,
+          "acc_drop_pp": 0.0
+        },
+        {
+          "severity": 50,
+          "accuracy": 0.8711,
+          "macro_f1": 0.8492,
+          "acc_drop_pp": -1.26
+        },
+        {
+          "severity": 20,
+          "accuracy": 0.8836,
+          "macro_f1": 0.8645,
+          "acc_drop_pp": 0.0
+        },
+        {
+          "severity": 10,
+          "accuracy": 0.8774,
+          "macro_f1": 0.8577,
+          "acc_drop_pp": -0.63
+        }
+      ]
+    },
+    "slices": {
+      "per_class": [
+        {
+          "class": "dolma",
+          "support": 115,
+          "errors": 4,
+          "precision": 0.874,
+          "recall": 0.9652,
+          "f1": 0.9174
+        },
+        {
+          "class": "kebabs",
+          "support": 48,
+          "errors": 13,
+          "precision": 0.7955,
+          "recall": 0.7292,
+          "f1": 0.7609
+        },
+        {
+          "class": "pakhlava",
+          "support": 30,
+          "errors": 6,
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.8889
+        },
+        {
+          "class": "plov",
+          "support": 45,
+          "errors": 9,
+          "precision": 0.878,
+          "recall": 0.8,
+          "f1": 0.8372
+        },
+        {
+          "class": "soups",
+          "support": 80,
+          "errors": 5,
+          "precision": 0.9146,
+          "recall": 0.9375,
+          "f1": 0.9259
+        }
+      ],
+      "confusion_matrix": [
+        [
+          111,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          35,
+          0,
+          1,
+          0
+        ],
+        [
+          3,
+          1,
+          24,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          0,
+          36,
+          6
+        ],
+        [
+          0,
+          2,
+          0,
+          3,
+          75
+        ]
+      ],
+      "image_slices": {
+        "mean_brightness": [
+          {
+            "bin": "low",
+            "range": [
+              0.1479,
+              0.4511
+            ],
+            "count": 106,
+            "accuracy": 0.8396,
+            "errors": 17
+          },
+          {
+            "bin": "mid",
+            "range": [
+              0.4522,
+              0.5795
+            ],
+            "count": 106,
+            "accuracy": 0.9245,
+            "errors": 8
+          },
+          {
+            "bin": "high",
+            "range": [
+              0.5798,
+              0.8768
+            ],
+            "count": 106,
+            "accuracy": 0.8868,
+            "errors": 12
+          }
+        ],
+        "contrast_std": [
+          {
+            "bin": "low",
+            "range": [
+              0.1091,
+              0.2099
+            ],
+            "count": 106,
+            "accuracy": 0.9434,
+            "errors": 6
+          },
+          {
+            "bin": "mid",
+            "range": [
+              0.2103,
+              0.2522
+            ],
+            "count": 106,
+            "accuracy": 0.8585,
+            "errors": 15
+          },
+          {
+            "bin": "high",
+            "range": [
+              0.2527,
+              0.341
+            ],
+            "count": 106,
+            "accuracy": 0.8491,
+            "errors": 16
+          }
+        ],
+        "sharpness_lapvar": [
+          {
+            "bin": "low",
+            "range": [
+              0.0002,
+              0.0027
+            ],
+            "count": 106,
+            "accuracy": 0.9245,
+            "errors": 8
+          },
+          {
+            "bin": "mid",
+            "range": [
+              0.0027,
+              0.0058
+            ],
+            "count": 106,
+            "accuracy": 0.9245,
+            "errors": 8
+          },
+          {
+            "bin": "high",
+            "range": [
+              0.0059,
+              0.0415
+            ],
+            "count": 106,
+            "accuracy": 0.8019,
+            "errors": 21
+          }
+        ],
+        "mean_saturation": [
+          {
+            "bin": "low",
+            "range": [
+              0.0607,
+              0.3611
+            ],
+            "count": 106,
+            "accuracy": 0.8491,
+            "errors": 16
+          },
+          {
+            "bin": "mid",
+            "range": [
+              0.3628,
+              0.5124
+            ],
+            "count": 106,
+            "accuracy": 0.8679,
+            "errors": 14
+          },
+          {
+            "bin": "high",
+            "range": [
+              0.5161,
+              0.8263
+            ],
+            "count": 106,
+            "accuracy": 0.934,
+            "errors": 7
+          }
+        ]
+      },
+      "fold_slices": [
+        {
+          "fold": 0,
+          "count": 64,
+          "accuracy": 0.8438,
+          "errors": 10
+        },
+        {
+          "fold": 1,
+          "count": 64,
+          "accuracy": 0.9219,
+          "errors": 5
+        },
+        {
+          "fold": 2,
+          "count": 64,
+          "accuracy": 0.8281,
+          "errors": 11
+        },
+        {
+          "fold": 3,
+          "count": 63,
+          "accuracy": 0.9048,
+          "errors": 6
+        },
+        {
+          "fold": 4,
+          "count": 63,
+          "accuracy": 0.9206,
+          "errors": 5
+        }
+      ],
+      "n_errors": 37,
+      "high_conf_errors_ge_080": 17,
+      "mean_error_conf": 0.7477,
+      "mean_correct_conf": 0.94
+    }
+  },
+  "after_int8_oof": {
+    "clean": {
+      "accuracy": 0.8805,
+      "macro_f1": 0.862
+    },
+    "corruptions": {
+      "gaussian_noise": [
+        {
+          "severity": 0.0,
+          "accuracy": 0.8805,
+          "macro_f1": 0.862,
+          "acc_drop_pp": 0.0
+        },
+        {
+          "severity": 0.05,
+          "accuracy": 0.8836,
+          "macro_f1": 0.8669,
+          "acc_drop_pp": 0.31
+        },
+        {
+          "severity": 0.1,
+          "accuracy": 0.8836,
+          "macro_f1": 0.8634,
+          "acc_drop_pp": 0.31
+        },
+        {
+          "severity": 0.2,
+          "accuracy": 0.8585,
+          "macro_f1": 0.8423,
+          "acc_drop_pp": -2.2
+        }
+      ],
+      "gaussian_blur": [
+        {
+          "severity": 0.0,
+          "accuracy": 0.8805,
+          "macro_f1": 0.862,
+          "acc_drop_pp": 0.0
+        },
+        {
+          "severity": 1.0,
+          "accuracy": 0.8774,
+          "macro_f1": 0.8589,
+          "acc_drop_pp": -0.31
+        },
+        {
+          "severity": 2.0,
+          "accuracy": 0.8774,
+          "macro_f1": 0.8601,
+          "acc_drop_pp": -0.31
+        }
+      ],
+      "brightness": [
+        {
+          "severity": 0.5,
+          "accuracy": 0.8774,
+          "macro_f1": 0.8529,
+          "acc_drop_pp": -0.31
+        },
+        {
+          "severity": 0.75,
+          "accuracy": 0.8931,
+          "macro_f1": 0.8751,
+          "acc_drop_pp": 1.26
+        },
+        {
+          "severity": 1.0,
+          "accuracy": 0.8805,
+          "macro_f1": 0.862,
+          "acc_drop_pp": 0.0
+        },
+        {
+          "severity": 1.25,
+          "accuracy": 0.8711,
+          "macro_f1": 0.8509,
+          "acc_drop_pp": -0.94
+        },
+        {
+          "severity": 1.5,
+          "accuracy": 0.8365,
+          "macro_f1": 0.8081,
+          "acc_drop_pp": -4.4
+        }
+      ],
+      "jpeg": [
+        {
+          "severity": 100,
+          "accuracy": 0.8805,
+          "macro_f1": 0.862,
+          "acc_drop_pp": 0.0
+        },
+        {
+          "severity": 50,
+          "accuracy": 0.8836,
+          "macro_f1": 0.8652,
+          "acc_drop_pp": 0.31
+        },
+        {
+          "severity": 20,
+          "accuracy": 0.8868,
+          "macro_f1": 0.8685,
+          "acc_drop_pp": 0.63
+        },
+        {
+          "severity": 10,
+          "accuracy": 0.8836,
+          "macro_f1": 0.8691,
+          "acc_drop_pp": 0.31
+        }
+      ]
+    },
+    "slices": {
+      "per_class": [
+        {
+          "class": "dolma",
+          "support": 115,
+          "errors": 6,
+          "precision": 0.872,
+          "recall": 0.9478,
+          "f1": 0.9083
+        },
+        {
+          "class": "kebabs",
+          "support": 48,
+          "errors": 11,
+          "precision": 0.8043,
+          "recall": 0.7708,
+          "f1": 0.7872
+        },
+        {
+          "class": "pakhlava",
+          "support": 30,
+          "errors": 7,
+          "precision": 1.0,
+          "recall": 0.7667,
+          "f1": 0.8679
+        },
+        {
+          "class": "plov",
+          "support": 45,
+          "errors": 10,
+          "precision": 0.8537,
+          "recall": 0.7778,
+          "f1": 0.814
+        },
+        {
+          "class": "soups",
+          "support": 80,
+          "errors": 4,
+          "precision": 0.9157,
+          "recall": 0.95,
+          "f1": 0.9325
+        }
+      ],
+      "confusion_matrix": [
+        [
+          109,
+          6,
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          37,
+          0,
+          1,
+          0
+        ],
+        [
+          4,
+          1,
+          23,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          0,
+          35,
+          6
+        ],
+        [
+          0,
+          0,
+          0,
+          4,
+          76
+        ]
+      ],
+      "image_slices": {
+        "mean_brightness": [
+          {
+            "bin": "low",
+            "range": [
+              0.1479,
+              0.4511
+            ],
+            "count": 106,
+            "accuracy": 0.8302,
+            "errors": 18
+          },
+          {
+            "bin": "mid",
+            "range": [
+              0.4522,
+              0.5795
+            ],
+            "count": 106,
+            "accuracy": 0.9245,
+            "errors": 8
+          },
+          {
+            "bin": "high",
+            "range": [
+              0.5798,
+              0.8768
+            ],
+            "count": 106,
+            "accuracy": 0.8868,
+            "errors": 12
+          }
+        ],
+        "contrast_std": [
+          {
+            "bin": "low",
+            "range": [
+              0.1091,
+              0.2099
+            ],
+            "count": 106,
+            "accuracy": 0.9245,
+            "errors": 8
+          },
+          {
+            "bin": "mid",
+            "range": [
+              0.2103,
+              0.2522
+            ],
+            "count": 106,
+            "accuracy": 0.8679,
+            "errors": 14
+          },
+          {
+            "bin": "high",
+            "range": [
+              0.2527,
+              0.341
+            ],
+            "count": 106,
+            "accuracy": 0.8491,
+            "errors": 16
+          }
+        ],
+        "sharpness_lapvar": [
+          {
+            "bin": "low",
+            "range": [
+              0.0002,
+              0.0027
+            ],
+            "count": 106,
+            "accuracy": 0.9057,
+            "errors": 10
+          },
+          {
+            "bin": "mid",
+            "range": [
+              0.0027,
+              0.0058
+            ],
+            "count": 106,
+            "accuracy": 0.9057,
+            "errors": 10
+          },
+          {
+            "bin": "high",
+            "range": [
+              0.0059,
+              0.0415
+            ],
+            "count": 106,
+            "accuracy": 0.8302,
+            "errors": 18
+          }
+        ],
+        "mean_saturation": [
+          {
+            "bin": "low",
+            "range": [
+              0.0607,
+              0.3611
+            ],
+            "count": 106,
+            "accuracy": 0.8491,
+            "errors": 16
+          },
+          {
+            "bin": "mid",
+            "range": [
+              0.3628,
+              0.5124
+            ],
+            "count": 106,
+            "accuracy": 0.8679,
+            "errors": 14
+          },
+          {
+            "bin": "high",
+            "range": [
+              0.5161,
+              0.8263
+            ],
+            "count": 106,
+            "accuracy": 0.9245,
+            "errors": 8
+          }
+        ]
+      },
+      "fold_slices": [
+        {
+          "fold": 0,
+          "count": 64,
+          "accuracy": 0.8125,
+          "errors": 12
+        },
+        {
+          "fold": 1,
+          "count": 64,
+          "accuracy": 0.9062,
+          "errors": 6
+        },
+        {
+          "fold": 2,
+          "count": 64,
+          "accuracy": 0.875,
+          "errors": 8
+        },
+        {
+          "fold": 3,
+          "count": 63,
+          "accuracy": 0.8889,
+          "errors": 7
+        },
+        {
+          "fold": 4,
+          "count": 63,
+          "accuracy": 0.9206,
+          "errors": 5
+        }
+      ],
+      "n_errors": 38,
+      "high_conf_errors_ge_080": 15,
+      "mean_error_conf": 0.7402,
+      "mean_correct_conf": 0.94
+    }
+  },
+  "deployment_budget": {
+    "baseline_mean_size_mb": 2.6,
+    "hardened_mean_size_mb": 2.6,
+    "baseline_f0_1t_p50_ms": 4.7602,
+    "baseline_f0_1t_p95_ms": 4.9958,
+    "hardened_f0_1t_p50_ms": 4.8196,
+    "hardened_f0_1t_p95_ms": 5.0967,
+    "size_pass_le_5mb": true,
+    "latency_pass_le_50ms": true
+  },
+  "artifact_policy": "Staged in lab11/results/student_kd_hardened_f0_s42_int8.onnx to preserve reproducible Labs 01-10 and project/ artifacts.",
+  "elapsed_s": 484.78
+}

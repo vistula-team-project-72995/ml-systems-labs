@@ -1,0 +1,65 @@
+{
+  "model": "lab07/results/checkpoints/baseline.pt",
+  "quantization": "simulated symmetric per-channel int8",
+  "flip_fraction": 0.001,
+  "n_eval": 2000,
+  "clean_int8_acc": 0.921,
+  "bits": [
+    {
+      "bit": 0,
+      "role": "2^0",
+      "n_flipped": 986,
+      "accuracy": 0.921,
+      "drop_pp": 0.0
+    },
+    {
+      "bit": 1,
+      "role": "2^1",
+      "n_flipped": 986,
+      "accuracy": 0.921,
+      "drop_pp": 0.0
+    },
+    {
+      "bit": 2,
+      "role": "2^2",
+      "n_flipped": 986,
+      "accuracy": 0.921,
+      "drop_pp": 0.0
+    },
+    {
+      "bit": 3,
+      "role": "2^3",
+      "n_flipped": 986,
+      "accuracy": 0.92,
+      "drop_pp": -0.1
+    },
+    {
+      "bit": 4,
+      "role": "2^4",
+      "n_flipped": 986,
+      "accuracy": 0.9205,
+      "drop_pp": -0.05
+    },
+    {
+      "bit": 5,
+      "role": "2^5",
+      "n_flipped": 986,
+      "accuracy": 0.9195,
+      "drop_pp": -0.15
+    },
+    {
+      "bit": 6,
+      "role": "2^6",
+      "n_flipped": 986,
+      "accuracy": 0.9205,
+      "drop_pp": -0.05
+    },
+    {
+      "bit": 7,
+      "role": "sign",
+      "n_flipped": 986,
+      "accuracy": 0.919,
+      "drop_pp": -0.2
+    }
+  ]
+}

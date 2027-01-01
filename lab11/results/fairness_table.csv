@@ -1,0 +1,15 @@
+model,attribute,group,count,pos_support,neg_support,accuracy,positive_rate,tpr,fpr
+baseline,sex,Female,4723,509,4214,0.9335,0.0747,0.5383,0.0187
+baseline,sex,Male,9930,2997,6933,0.8232,0.2529,0.626,0.0916
+reweighted,sex,Female,4723,509,4214,0.917,0.1209,0.6758,0.0539
+reweighted,sex,Male,9930,2997,6933,0.8192,0.2101,0.5485,0.0638
+baseline,race,Amer-Indian-Eskimo,129,13,116,0.938,0.0543,0.4615,0.0086
+baseline,race,Asian-Pac-Islander,445,126,319,0.8292,0.2652,0.6667,0.1066
+baseline,race,Black,1355,172,1183,0.9107,0.0804,0.4651,0.0245
+baseline,race,Other,134,19,115,0.9254,0.097,0.5789,0.0174
+baseline,race,White,12590,3176,9414,0.8527,0.2079,0.62,0.0688
+reweighted,race,Amer-Indian-Eskimo,129,13,116,0.9457,0.0465,0.4615,0.0
+reweighted,race,Asian-Pac-Islander,445,126,319,0.827,0.2404,0.619,0.0909
+reweighted,race,Black,1355,172,1183,0.8996,0.09,0.4593,0.0363
+reweighted,race,Other,134,19,115,0.9104,0.097,0.5263,0.0261
+reweighted,race,White,12590,3176,9414,0.8447,0.1913,0.5715,0.0631

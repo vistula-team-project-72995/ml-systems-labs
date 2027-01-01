@@ -1,0 +1,75 @@
+{
+  "model": "lab07/results/checkpoints/baseline.pt",
+  "dataset": "Fashion-MNIST test (n=10000)",
+  "seed": 42,
+  "clean_accuracy": 0.9241,
+  "corruptions": {
+    "gaussian_noise": [
+      {
+        "severity": 0.0,
+        "accuracy": 0.9241,
+        "drop_pp": 0.0
+      },
+      {
+        "severity": 0.05,
+        "accuracy": 0.9048,
+        "drop_pp": -1.93
+      },
+      {
+        "severity": 0.1,
+        "accuracy": 0.8582,
+        "drop_pp": -6.59
+      },
+      {
+        "severity": 0.2,
+        "accuracy": 0.7258,
+        "drop_pp": -19.83
+      }
+    ],
+    "gaussian_blur": [
+      {
+        "severity": 0.0,
+        "accuracy": 0.9241,
+        "drop_pp": 0.0
+      },
+      {
+        "severity": 1.0,
+        "accuracy": 0.8671,
+        "drop_pp": -5.7
+      },
+      {
+        "severity": 2.0,
+        "accuracy": 0.6136,
+        "drop_pp": -31.05
+      }
+    ],
+    "brightness": [
+      {
+        "severity": 0.5,
+        "accuracy": 0.8734,
+        "drop_pp": -5.07
+      },
+      {
+        "severity": 0.75,
+        "accuracy": 0.9148,
+        "drop_pp": -0.93
+      },
+      {
+        "severity": 1.0,
+        "accuracy": 0.9241,
+        "drop_pp": 0.0
+      },
+      {
+        "severity": 1.25,
+        "accuracy": 0.9177,
+        "drop_pp": -0.64
+      },
+      {
+        "severity": 1.5,
+        "accuracy": 0.9106,
+        "drop_pp": -1.35
+      }
+    ]
+  },
+  "elapsed_s": 14.88
+}
